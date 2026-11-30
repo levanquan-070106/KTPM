@@ -13,7 +13,7 @@
 <div class="modal-overlay" id="m-task">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title" id="m-task-title">➕ Thêm công việc</div>
+      <div class="modal-title" id="m-task-title">Thêm công việc</div>
       <button class="modal-close" onclick="closeModal('m-task')">✕</button>
     </div>
     <form onsubmit="saveTask(event)">
@@ -40,24 +40,24 @@
         <div class="form-group">
           <label class="form-label">Trạng thái</label>
           <select id="task-status" class="form-control">
-            <option value="todo">📋 Todo</option>
-            <option value="doing">🔄 Doing</option>
-            <option value="review">🔍 Review</option>
-            <option value="done">✅ Done</option>
+            <option value="todo">Todo</option>
+            <option value="doing">Doing</option>
+            <option value="review">Review</option>
+            <option value="done">Done</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">Ưu tiên</label>
           <select id="task-priority" class="form-control">
-            <option value="high">🔴 Cao</option>
-            <option value="medium">🟡 Trung bình</option>
-            <option value="low">🟢 Thấp</option>
+            <option value="high">Cao</option>
+            <option value="medium">Trung bình</option>
+            <option value="low">Thấp</option>
           </select>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-task')">Hủy</button>
-        <button type="submit" class="btn btn-primary">💾 Lưu</button>
+        <button type="submit" class="btn btn-primary">Lưu</button>
       </div>
     </form>
   </div>
@@ -81,10 +81,10 @@
 const user = initPage('Kanban Board', 'kanban');
 
 const COLS = [
-  { id:'todo',   label:'📋 Todo',   color:'var(--gray-400)' },
-  { id:'doing',  label:'🔄 Doing',  color:'var(--info)' },
-  { id:'review', label:'🔍 Review', color:'var(--warning)' },
-  { id:'done',   label:'✅ Done',   color:'var(--success)' },
+  { id:'todo',   label:'Todo',   color:'var(--gray-400)' },
+  { id:'doing',  label:'Doing',  color:'var(--info)' },
+  { id:'review', label:'Review', color:'var(--warning)' },
+  { id:'done',   label:'Done',   color:'var(--success)' },
 ];
 
 let group = null;
@@ -94,7 +94,7 @@ function render() {
   group = DB.groupOfUser(user.id);
 
   if (!group) {
-    el.innerHTML = '<div class="empty" style="padding:60px"><div class="empty-icon">👥</div><h3>Chưa có nhóm</h3></div>';
+    el.innerHTML = '<div class="empty" style="padding:60px"><div class="empty-icon"></div><h3>Chưa có nhóm</h3></div>';
     return;
   }
 
@@ -108,14 +108,14 @@ function render() {
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1>⬜ Kanban Board – ${group.name}</h1>
+        <h1>Kanban Board – ${group.name}</h1>
         <p class="page-desc">${tasks.length} công việc · Tiến độ cá nhân: ${myTasks.length?Math.round(done/myTasks.length*100):0}%
-          ${overdue.length?`<span class="text-danger"> · ⚠️ ${overdue.length} việc trễ hạn</span>`:''}
+          ${overdue.length?`<span class="text-danger"> · ${overdue.length} việc trễ hạn</span>`:''}
         </p>
       </div>
       <div class="flex gap-2">
-        <button class="btn btn-secondary btn-sm" onclick="renderStats()">📊 Thống kê</button>
-        ${isNT?`<button class="btn btn-primary" onclick="openTaskModal()">➕ Thêm công việc</button>`:''}
+        <button class="btn btn-secondary btn-sm" onclick="renderStats()">Thống kê</button>
+        ${isNT?`<button class="btn btn-primary" onclick="openTaskModal()">Thêm công việc</button>`:''}
       </div>
     </div>
 
@@ -161,7 +161,7 @@ function render() {
 function renderTaskCard(t, members) {
   const assignee = members.find(m=>m.id===t.assignee);
   const isOver = t.status!=='done' && t.deadline && new Date(t.deadline) < new Date();
-  const pri = {high:'🔴',medium:'🟡',low:'🟢'}[t.priority]||'';
+  const pri = {high:'',medium:'',low:''}[t.priority]||'';
   return `<div class="kanban-card ${isOver?'overdue':''}" 
     id="card-${t.id}"
     draggable="true"
@@ -170,9 +170,9 @@ function renderTaskCard(t, members) {
     <div class="kc-title">${pri} ${t.title}</div>
     <div class="kc-meta">
       ${assignee?`<div class="kc-assignee"><div class="avatar" style="width:18px;height:18px;font-size:8px;background:${avatarBg(assignee.name)}">${getInitials(assignee.name)}</div>${assignee.name.split(' ').pop()}</div>`:''}
-      ${t.deadline?`<span class="kc-due ${isOver?'overdue':''}">📅 ${fmtDate(t.deadline)}</span>`:''}
+      ${t.deadline?`<span class="kc-due ${isOver?'overdue':''}">${fmtDate(t.deadline)}</span>`:''}
     </div>
-    ${isOver?'<div class="text-xs text-danger mt-1 font-semibold">⚠️ Trễ hạn</div>':''}
+    ${isOver?'<div class="text-xs text-danger mt-1 font-semibold">Trễ hạn</div>':''}
   </div>`;
 }
 
@@ -188,7 +188,7 @@ window.dropTask = (e,status) => {
   const updates = { id:draggedId, status };
   if (status==='done') updates.doneAt = new Date().toISOString();
   DB.updateTask(updates);
-  showToast(`✅ Đã chuyển sang ${COLS.find(c=>c.id===status)?.label}`, 'success');
+  showToast(`Đã chuyển sang ${COLS.find(c=>c.id===status)?.label}`, 'success');
   draggedId=null;
   render();
 };
@@ -206,9 +206,9 @@ window.viewTask = function(id) {
   document.getElementById('m-tv-title').textContent = t.title;
   document.getElementById('m-tv-body').innerHTML = `
     <div class="flex gap-2 mb-3 flex-wrap">
-      <span class="badge badge-gray">${{todo:'📋 Todo',doing:'🔄 Doing',review:'🔍 Review',done:'✅ Done'}[t.status]}</span>
+      <span class="badge badge-gray">${{todo:'Todo',doing:'Doing',review:'Review',done:'Done'}[t.status]}</span>
       <span class="badge ${{'high':'badge-danger','medium':'badge-warning','low':'badge-success'}[t.priority]||'badge-gray'}">${t.priority==='high'?'Ưu tiên cao':t.priority==='medium'?'Trung bình':'Thấp'}</span>
-      ${isOver?'<span class="badge badge-danger">⚠️ Trễ hạn</span>':''}
+      ${isOver?'<span class="badge badge-danger">Trễ hạn</span>':''}
     </div>
     ${t.desc?`<div class="card card-sm" style="background:var(--gray-50);margin-bottom:12px"><div class="text-sm" style="line-height:1.7;white-space:pre-wrap">${t.desc}</div></div>`:''}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px">
@@ -223,20 +223,20 @@ window.viewTask = function(id) {
   actions.innerHTML = '';
   if (canEdit) {
     const editBtn = document.createElement('button');
-    editBtn.className='btn btn-secondary'; editBtn.textContent='✏️ Sửa';
+    editBtn.className='btn btn-secondary'; editBtn.textContent='Sửa';
     editBtn.onclick=()=>{closeModal('m-task-view');openTaskModal(id);};
     actions.appendChild(editBtn);
   }
   if (isNT) {
     const delBtn = document.createElement('button');
-    delBtn.className='btn btn-danger'; delBtn.textContent='🗑️ Xóa';
+    delBtn.className='btn btn-danger'; delBtn.textContent='Xóa';
     delBtn.onclick=()=>{ if(confirm('Xóa công việc này?')){DB.deleteTask(id);showToast('Đã xóa!','success');closeModal('m-task-view');render();} };
     actions.appendChild(delBtn);
   }
   if (t.status!=='done' && (isNT||t.assignee===user.id)) {
     const doneBtn = document.createElement('button');
-    doneBtn.className='btn btn-success'; doneBtn.textContent='✅ Đánh dấu Done';
-    doneBtn.onclick=()=>{ DB.updateTask({id,status:'done',doneAt:new Date().toISOString()}); showToast('✅ Đã hoàn thành!','success'); closeModal('m-task-view'); render(); };
+    doneBtn.className='btn btn-success'; doneBtn.textContent='Đánh dấu Done';
+    doneBtn.onclick=()=>{ DB.updateTask({id,status:'done',doneAt:new Date().toISOString()}); showToast('Đã hoàn thành!','success'); closeModal('m-task-view'); render(); };
     actions.appendChild(doneBtn);
   }
   openModal('m-task-view');
@@ -246,7 +246,7 @@ window.viewTask = function(id) {
 window.openTaskModal = function(id='', defaultStatus='todo') {
   const t = id ? DB.findTask(id) : null;
   const members = group.members.map(id=>DB.findUserById(id)).filter(Boolean);
-  document.getElementById('m-task-title').textContent = t ? '✏️ Sửa công việc' : '➕ Thêm công việc';
+  document.getElementById('m-task-title').textContent = t ? 'Sửa công việc' : 'Thêm công việc';
   document.getElementById('task-id').value = id;
   document.getElementById('task-title').value = t?.title||'';
   document.getElementById('task-desc').value = t?.desc||'';
@@ -276,10 +276,10 @@ window.saveTask = function(e) {
   };
   if (id) {
     DB.updateTask({id,...obj});
-    showToast('✅ Đã cập nhật công việc!','success');
+    showToast('Đã cập nhật công việc!','success');
   } else {
     DB.addTask({id:uid(),...obj,createdBy:user.id,createdAt:new Date().toISOString(),doneAt:null});
-    showToast('✅ Đã thêm công việc!','success');
+    showToast('Đã thêm công việc!','success');
   }
   closeModal('m-task');
   render();
@@ -291,7 +291,7 @@ window.renderStats = function() {
   const members = group.members.map(id=>DB.findUserById(id)).filter(Boolean);
   let html = `<div class="modal-overlay open" id="m-stats" onclick="if(event.target===this)this.remove()">
     <div class="modal modal-md">
-      <div class="modal-header"><div class="modal-title">📊 Thống kê tiến độ</div><button class="modal-close" onclick="document.getElementById('m-stats').remove()">✕</button></div>
+      <div class="modal-header"><div class="modal-title">Thống kê tiến độ</div><button class="modal-close" onclick="document.getElementById('m-stats').remove()">✕</button></div>
       <div class="table-wrap mt-2">
         <table>
           <thead><tr><th>Thành viên</th><th>Todo</th><th>Doing</th><th>Review</th><th>Done</th><th>Tiến độ</th></tr></thead>

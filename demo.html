@@ -79,13 +79,13 @@ let searchText = '';
 
 function statusBadge(status, hasUrl) {
   if (!hasUrl && (!status || status === 'none')) {
-    return '<span class="st-pill st-none">⚪ Chưa gắn link Demo</span>';
+    return '<span class="st-pill st-none">Chưa gắn link Demo</span>';
   }
   const map = {
-    pending:  '<span class="st-pill st-pending">⏳ Chờ Thầy xem</span>',
-    need_fix: '<span class="st-pill st-need_fix">🛠️ Thầy yêu cầu sửa</span>',
-    updated:  '<span class="st-pill st-updated">🔄 Đã sửa - Chờ Thầy xem lại</span>',
-    approved: '<span class="st-pill st-approved">✅ Thầy đã duyệt</span>'
+    pending:  '<span class="st-pill st-pending">Chờ Thầy xem</span>',
+    need_fix: '<span class="st-pill st-need_fix">Thầy yêu cầu sửa</span>',
+    updated:  '<span class="st-pill st-updated">Đã sửa - Chờ Thầy xem lại</span>',
+    approved: '<span class="st-pill st-approved">Thầy đã duyệt</span>'
   };
   return map[status] || map.pending;
 }
@@ -108,17 +108,17 @@ function renderCommentsHtml(comments) {
   return comments.map(c => {
     const isGV = c.authorRole === 'giaovien';
     const actionTag = c.actionType === 'request_fix'
-      ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-size:10px;margin-left:6px">🛠️ Yêu cầu sửa</span>'
+      ? '<span class="badge" style="background:#fee2e2;color:#991b1b;font-size:10px;margin-left:6px">Yêu cầu sửa</span>'
       : c.actionType === 'fixed_report'
-      ? '<span class="badge" style="background:#ede9fe;color:#5b21b6;font-size:10px;margin-left:6px">🔄 Báo đã sửa xong</span>'
+      ? '<span class="badge" style="background:#ede9fe;color:#5b21b6;font-size:10px;margin-left:6px">Báo đã sửa xong</span>'
       : c.actionType === 'approve'
-      ? '<span class="badge" style="background:#dcfce7;color:#166534;font-size:10px;margin-left:6px">✅ Duyệt đạt</span>'
+      ? '<span class="badge" style="background:#dcfce7;color:#166534;font-size:10px;margin-left:6px">Duyệt đạt</span>'
       : '';
     return `
       <div class="msg-item ${isGV ? 'msg-gv' : 'msg-sv'}">
         <div class="msg-meta">
           <div>
-            <strong>${isGV ? '👨‍🏫 ' : '👤 '}${escapeHtml(c.authorName)}</strong>
+            <strong>${isGV ? '' : ''}${escapeHtml(c.authorName)}</strong>
             <span class="text-muted">(${isGV ? 'Giảng viên' : (c.authorRole === 'nhomt' ? 'Nhóm trưởng' : 'Sinh viên')})</span>
             ${actionTag}
           </div>
@@ -144,7 +144,7 @@ function renderSV(el) {
   const group = DB.groupOfUser(user.id);
   if (!group) {
     el.innerHTML = `<div class="empty" style="padding:60px">
-      <div class="empty-icon">🚀</div>
+      <div class="empty-icon"></div>
       <h3>Bạn chưa tham gia nhóm dự án nào</h3>
       <p>Vui lòng tham gia hoặc tạo nhóm dự án trước khi gắn link Sản phẩm Demo.</p>
     </div>`;
@@ -160,7 +160,7 @@ function renderSV(el) {
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1 class="page-header" style="margin-bottom:2px">🚀 Sản phẩm Demo – ${escapeHtml(group.name)}</h1>
+        <h1 class="page-header" style="margin-bottom:2px">Sản phẩm Demo – ${escapeHtml(group.name)}</h1>
         <p class="text-secondary text-sm">${escapeHtml(cls?.name || '')} · ${escapeHtml(group.project)}</p>
       </div>
       <div>${statusBadge(demo?.status, hasUrl)}</div>
@@ -169,12 +169,12 @@ function renderSV(el) {
     <div class="demo-card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
         <div>
-          <h3 style="font-size:16px;font-weight:700;margin-bottom:2px">🔗 Thông tin Link Demo chạy thử</h3>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:2px">Thông tin Link Demo chạy thử</h3>
           <div class="text-xs text-muted">Gắn link website / app để Giảng viên vào thử trực tiếp và góp ý thường xuyên</div>
         </div>
         <div class="flex gap-2">
-          ${demo?.demoUrl ? `<a href="${escapeHtml(normalizeUrl(demo.demoUrl))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🌐 Mở thử Demo</a>` : ''}
-          ${demo?.repoUrl ? `<a href="${escapeHtml(normalizeUrl(demo.repoUrl))}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">💻 GitHub</a>` : ''}
+          ${demo?.demoUrl ? `<a href="${escapeHtml(normalizeUrl(demo.demoUrl))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở thử Demo</a>` : ''}
+          ${demo?.repoUrl ? `<a href="${escapeHtml(normalizeUrl(demo.repoUrl))}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>` : ''}
         </div>
       </div>
 
@@ -196,7 +196,7 @@ function renderSV(el) {
         ${isLeader ? `
           <div class="flex items-center justify-between flex-wrap gap-2">
             <span class="text-xs text-muted">${demo?.updatedAt ? `Cập nhật gần nhất: ${new Date(demo.updatedAt).toLocaleString('vi-VN')}` : 'Chưa cập nhật link'}</span>
-            <button type="submit" class="btn btn-primary">💾 Lưu & Cập nhật Link Demo</button>
+            <button type="submit" class="btn btn-primary">Lưu & Cập nhật Link Demo</button>
           </div>
         ` : `<div class="text-xs text-muted">Chỉ Nhóm trưởng mới có quyền chỉnh sửa link Demo của nhóm.</div>`}
       </form>
@@ -204,7 +204,7 @@ function renderSV(el) {
 
     <div class="demo-card">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h3 style="font-size:15px;font-weight:700">💬 Trao đổi & Nhận xét từ Giảng viên (${comments.length})</h3>
+        <h3 style="font-size:15px;font-weight:700">Trao đổi & Nhận xét từ Giảng viên (${comments.length})</h3>
         ${statusBadge(demo?.status, hasUrl)}
       </div>
       <div class="demo-thread" id="sv-thread-list">
@@ -215,8 +215,8 @@ function renderSV(el) {
         <label class="form-label">Phản hồi / Báo cáo lại cho Giảng viên</label>
         <textarea class="form-control" id="sv-reply-text" rows="2" placeholder="Nhập nội dung phản hồi hoặc mô tả những phần nhóm đã sửa theo yêu cầu của Thầy..." required></textarea>
         <div class="flex gap-2 mt-2 flex-wrap" style="justify-content:flex-end">
-          <button type="button" class="btn btn-secondary btn-sm" onclick="submitReply('${group.id}', 'comment', null)">💬 Gửi trao đổi</button>
-          <button type="button" class="btn btn-primary btn-sm" onclick="submitReply('${group.id}', 'fixed_report', 'updated')">✅ Đã sửa xong & Báo lại Thầy</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="submitReply('${group.id}', 'comment', null)">Gửi trao đổi</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="submitReply('${group.id}', 'fixed_report', 'updated')">Đã sửa xong & Báo lại Thầy</button>
         </div>
       </form>
     </div>
@@ -242,7 +242,7 @@ window.saveMyGroupDemo = function(e, groupId) {
     status: nextStatus,
     updatedBy: user.id
   });
-  showToast('✅ Đã lưu & cập nhật Link Demo cho Giảng viên theo dõi!', 'success');
+  showToast('Đã lưu & cập nhật Link Demo cho Giảng viên theo dõi!', 'success');
   render();
 };
 
@@ -267,7 +267,7 @@ window.submitReply = function(groupId, actionType, newStatus) {
     actionType,
     newStatus
   });
-  showToast(newStatus === 'updated' ? '✅ Đã báo lại Thầy: Nhóm đã sửa xong!' : '💬 Đã gửi phản hồi!', 'success');
+  showToast(newStatus === 'updated' ? 'Đã báo lại Thầy: Nhóm đã sửa xong!' : 'Đã gửi phản hồi!', 'success');
   render();
 };
 
@@ -278,13 +278,13 @@ function renderGV(el) {
   const demos = DB.demos();
 
   const totalGroups = groups.length;
-  const cntUpdated  = groups.filter(g => demos.find(d => d.groupId === g.id)?.status === 'updated').length;
-  const cntPending  = groups.filter(g => { const d = demos.find(x => x.groupId === g.id); return d && d.demoUrl && d.status === 'pending'; }).length;
-  const cntNeedFix  = groups.filter(g => demos.find(d => d.groupId === g.id)?.status === 'need_fix').length;
-  const cntApproved = groups.filter(g => demos.find(d => d.groupId === g.id)?.status === 'approved').length;
+  const cntUpdated  = groups.filter(g =>demos.find(d =>d.groupId === g.id)?.status === 'updated').length;
+  const cntPending  = groups.filter(g => { const d = demos.find(x =>x.groupId === g.id); return d && d.demoUrl && d.status === 'pending'; }).length;
+  const cntNeedFix  = groups.filter(g =>demos.find(d =>d.groupId === g.id)?.status === 'need_fix').length;
+  const cntApproved = groups.filter(g =>demos.find(d =>d.groupId === g.id)?.status === 'approved').length;
 
   let filtered = groups.filter(g => {
-    const d = demos.find(x => x.groupId === g.id);
+    const d = demos.find(x =>x.groupId === g.id);
     const hasUrl = Boolean(d && d.demoUrl);
     if (filterStatus === 'updated')  return d?.status === 'updated';
     if (filterStatus === 'pending')  return hasUrl && (!d.status || d.status === 'pending');
@@ -307,8 +307,8 @@ function renderGV(el) {
   // Sắp xếp ưu tiên nhóm vừa sửa xong hoặc đang chờ xem lên đầu
   const priorityOrder = { updated: 0, pending: 1, need_fix: 2, approved: 3 };
   filtered.sort((a, b) => {
-    const da = demos.find(d => d.groupId === a.id);
-    const db = demos.find(d => d.groupId === b.id);
+    const da = demos.find(d =>d.groupId === a.id);
+    const db = demos.find(d =>d.groupId === b.id);
     const pa = da && da.demoUrl ? (priorityOrder[da.status] ?? 1) : 4;
     const pb = db && db.demoUrl ? (priorityOrder[db.status] ?? 1) : 4;
     return pa - pb;
@@ -317,7 +317,7 @@ function renderGV(el) {
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1 class="page-header" style="margin-bottom:2px">🚀 Theo dõi Sản phẩm Demo</h1>
+        <h1 class="page-header" style="margin-bottom:2px">Theo dõi Sản phẩm Demo</h1>
         <p class="text-secondary text-sm">Mở thử link sản phẩm của các nhóm, để lại nhận xét trực tiếp và theo dõi phản hồi sửa đổi 2 chiều</p>
       </div>
     </div>
@@ -325,23 +325,23 @@ function renderGV(el) {
     <div class="card" style="margin-bottom:16px">
       <div class="flex items-center gap-3 flex-wrap" style="margin-bottom:10px">
         <div style="flex:1;min-width:220px">
-          <input class="form-control" id="gv-demo-search" placeholder="🔍 Tìm theo tên nhóm, đề tài, nhóm trưởng..." value="${escapeHtml(searchText)}" oninput="onDemoSearch(this.value)" autocomplete="off"/>
+          <input class="form-control" id="gv-demo-search" placeholder="Tìm theo tên nhóm, đề tài, nhóm trưởng..." value="${escapeHtml(searchText)}" oninput="onDemoSearch(this.value)" autocomplete="off"/>
         </div>
       </div>
       <div class="flex gap-2 flex-wrap">
         <button class="btn ${filterStatus === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('all')">Tất cả (${totalGroups})</button>
-        <button class="btn ${filterStatus === 'updated' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('updated')">🔄 Vừa sửa xong (${cntUpdated})</button>
-        <button class="btn ${filterStatus === 'pending' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('pending')">⏳ Chờ Thầy xem (${cntPending})</button>
-        <button class="btn ${filterStatus === 'need_fix' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('need_fix')">🛠️ Cần sửa (${cntNeedFix})</button>
-        <button class="btn ${filterStatus === 'approved' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('approved')">✅ Đã duyệt (${cntApproved})</button>
-        <button class="btn ${filterStatus === 'none' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('none')">⚪ Chưa gắn link</button>
+        <button class="btn ${filterStatus === 'updated' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('updated')">Vừa sửa xong (${cntUpdated})</button>
+        <button class="btn ${filterStatus === 'pending' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('pending')">Chờ Thầy xem (${cntPending})</button>
+        <button class="btn ${filterStatus === 'need_fix' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('need_fix')">Cần sửa (${cntNeedFix})</button>
+        <button class="btn ${filterStatus === 'approved' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('approved')">Đã duyệt (${cntApproved})</button>
+        <button class="btn ${filterStatus === 'none' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setDemoFilter('none')">Chưa gắn link</button>
       </div>
     </div>
 
-    ${filtered.length === 0 ? `<div class="empty"><div class="empty-icon">🚀</div><p>Không có nhóm nào phù hợp bộ lọc</p></div>` : filtered.map(g => {
+    ${filtered.length === 0 ? `<div class="empty"><div class="empty-icon"></div><p>Không có nhóm nào phù hợp bộ lọc</p></div>` : filtered.map(g => {
       const cls = DB.findClass(g.classId);
       const leader = DB.findUserById(g.leaderId);
-      const demo = demos.find(d => d.groupId === g.id);
+      const demo = demos.find(d =>d.groupId === g.id);
       const comments = DB.demoComments(g.id);
       const hasUrl = Boolean(demo && demo.demoUrl);
 
@@ -351,34 +351,34 @@ function renderGV(el) {
             <div style="flex:1;min-width:240px">
               <div class="flex items-center gap-2 flex-wrap" style="margin-bottom:4px">
                 <span style="font-size:16px;font-weight:800">${escapeHtml(g.name)}</span>
-                <span class="badge badge-outline">🏫 ${escapeHtml(cls?.name || '')}</span>
+                <span class="badge badge-outline">${escapeHtml(cls?.name || '')}</span>
                 ${statusBadge(demo?.status, hasUrl)}
               </div>
               <div style="font-size:13px;font-weight:600;color:var(--gray-900);margin-bottom:4px">${escapeHtml(g.project || 'Chưa có tên đề tài')}</div>
               <div class="text-xs text-muted">
-                👑 Nhóm trưởng: <strong>${escapeHtml(leader?.name || 'Chưa có')}</strong>
-                ${demo?.title ? ` · 📝 Phiên bản: <strong>${escapeHtml(demo.title)}</strong>` : ''}
-                ${demo?.updatedAt ? ` · 🕒 Cập nhật: ${new Date(demo.updatedAt).toLocaleString('vi-VN')}` : ''}
+                Nhóm trưởng: <strong>${escapeHtml(leader?.name || 'Chưa có')}</strong>
+                ${demo?.title ? ` · Phiên bản: <strong>${escapeHtml(demo.title)}</strong>` : ''}
+                ${demo?.updatedAt ? ` ·  Cập nhật: ${new Date(demo.updatedAt).toLocaleString('vi-VN')}` : ''}
               </div>
             </div>
             <div class="flex gap-2 flex-wrap">
-              ${hasUrl ? `<a href="${escapeHtml(normalizeUrl(demo.demoUrl))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">🌐 Mở thử Demo</a>` : '<span class="text-xs text-muted" style="align-self:center">Nhóm chưa gắn link</span>'}
-              ${demo?.repoUrl ? `<a href="${escapeHtml(normalizeUrl(demo.repoUrl))}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">💻 GitHub</a>` : ''}
+              ${hasUrl ? `<a href="${escapeHtml(normalizeUrl(demo.demoUrl))}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Mở thử Demo</a>` : '<span class="text-xs text-muted" style="align-self:center">Nhóm chưa gắn link</span>'}
+              ${demo?.repoUrl ? `<a href="${escapeHtml(normalizeUrl(demo.repoUrl))}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub</a>` : ''}
             </div>
           </div>
 
-          ${hasUrl ? `<div class="text-xs" style="margin-top:8px;color:var(--text-secondary)">🔗 URL: <a href="${escapeHtml(normalizeUrl(demo.demoUrl))}" target="_blank" rel="noopener" style="color:#2563eb;word-break:break-all">${escapeHtml(demo.demoUrl)}</a></div>` : ''}
+          ${hasUrl ? `<div class="text-xs" style="margin-top:8px;color:var(--text-secondary)">URL: <a href="${escapeHtml(normalizeUrl(demo.demoUrl))}" target="_blank" rel="noopener" style="color:#2563eb;word-break:break-all">${escapeHtml(demo.demoUrl)}</a></div>` : ''}
 
           <div class="demo-thread">
-            <div style="font-size:12px;font-weight:700;color:var(--gray-700);margin-bottom:8px">💬 Nhận xét & Trao đổi (${comments.length})</div>
+            <div style="font-size:12px;font-weight:700;color:var(--gray-700);margin-bottom:8px">Nhận xét & Trao đổi (${comments.length})</div>
             ${renderCommentsHtml(comments)}
 
             <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
               <textarea class="form-control" id="gv-msg-${g.id}" rows="2" placeholder="Nhập nhận xét sau khi thử link Demo của ${escapeHtml(g.name)}..."></textarea>
               <div class="flex gap-2 mt-2 flex-wrap" style="justify-content:flex-end">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="sendGvFeedback('${g.id}', 'comment', null)">💬 Gửi nhận xét</button>
-                <button type="button" class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca" onclick="sendGvFeedback('${g.id}', 'request_fix', 'need_fix')">🛠️ Yêu cầu nhóm sửa</button>
-                <button type="button" class="btn btn-sm" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-weight:700" onclick="sendGvFeedback('${g.id}', 'approve', 'approved')">✅ Duyệt đạt</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="sendGvFeedback('${g.id}', 'comment', null)">Gửi nhận xét</button>
+                <button type="button" class="btn btn-sm" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca" onclick="sendGvFeedback('${g.id}', 'request_fix', 'need_fix')">Yêu cầu nhóm sửa</button>
+                <button type="button" class="btn btn-sm" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-weight:700" onclick="sendGvFeedback('${g.id}', 'approve', 'approved')">Duyệt đạt</button>
               </div>
             </div>
           </div>
@@ -426,10 +426,10 @@ window.sendGvFeedback = function(groupId, actionType, newStatus) {
   });
 
   const msg = actionType === 'request_fix'
-    ? '🛠️ Đã gửi yêu cầu chỉnh sửa cho nhóm!'
+    ? 'Đã gửi yêu cầu chỉnh sửa cho nhóm!'
     : actionType === 'approve'
-    ? '✅ Đã duyệt đạt Sản phẩm Demo của nhóm!'
-    : '💬 Đã gửi nhận xét!';
+    ? 'Đã duyệt đạt Sản phẩm Demo của nhóm!'
+    : 'Đã gửi nhận xét!';
   showToast(msg, 'success');
   render();
 };

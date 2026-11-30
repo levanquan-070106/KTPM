@@ -153,11 +153,23 @@ img { max-width: 100%; }
 .sidebar-user .su-role { font-size: 10px; color: rgba(255,255,255,0.45); }
 .btn-logout {
   background: none; border: none;
-  color: rgba(255,255,255,0.4); font-size: 14px;
-  padding: 4px; border-radius: 4px;
+  color: rgba(255,255,255,0.65); font-size: 11px; font-weight: 600;
+  padding: 4px 6px; border-radius: 4px;
   transition: color var(--transition), background var(--transition);
 }
 .btn-logout:hover { color: #fca5a5; background: rgba(239,68,68,0.15); }
+
+/* Ẩn toàn bộ khung icon minh họa để hiển thị văn bản tối giản */
+.sidebar-logo .logo-mark,
+.nav-item .ni-icon,
+.stat-icon,
+.empty-icon,
+.file-item .fi-icon,
+.drop-zone .dz-icon,
+.drop-zone-xl .dz-icon,
+.file-zone .fz-icon {
+  display: none !important;
+}
 
 /* ── MAIN ── */
 .main { margin-left: var(--sidebar-w); display: flex; flex-direction: column; min-height: 100vh; }
@@ -187,11 +199,11 @@ img { max-width: 100%; }
 .topbar-class select option { background: var(--gray-900); }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 .topbar-icon-btn {
-  width: 34px; height: 34px;
+  width: auto; min-width: 34px; height: 34px; padding: 0 12px; gap: 6px;
   border: 1px solid var(--border); background: var(--bg);
   border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
-  font-size: 15px; cursor: pointer; color: var(--text-secondary);
+  font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--text-secondary);
   transition: border-color var(--transition), background var(--transition);
 }
 .topbar-icon-btn:hover { border-color: var(--gray-400); background: var(--gray-50); }

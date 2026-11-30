@@ -26,10 +26,10 @@ const _set = (k, v) => {
   } catch (err) {
     console.warn('localStorage quota error for ' + k + ':', err);
     if (k === K.REPORTS && Array.isArray(v)) {
-      const light = v.map(r => ({
+      const light = v.map(r =>({
         ...r,
         files: (r.files || []).map(f => {
-          if (f.dataUrl && f.dataUrl.length > 50000) {
+          if (f.dataUrl && f.dataUrl.length >50000) {
             const { dataUrl, ...rest } = f;
             return rest;
           }
@@ -42,8 +42,8 @@ const _set = (k, v) => {
 };
 // sessionStorage helpers – riêng biệt theo từng tab (hỗ trợ đăng nhập 2 tài khoản cùng lúc)
 const _ssGet = k => { try { return JSON.parse(sessionStorage.getItem(k)) || null; } catch { return null; } };
-const _ssSet = (k, v) => sessionStorage.setItem(k, JSON.stringify(v));
-const _ssDel = k => sessionStorage.removeItem(k);
+const _ssSet = (k, v) =>sessionStorage.setItem(k, JSON.stringify(v));
+const _ssDel = k =>sessionStorage.removeItem(k);
 
 // ── Server API sync helper ──────────────────────────────────
 const _api = async (url, method = 'GET', body = null) => {
@@ -98,7 +98,7 @@ const DB = {
       (u.mssv && (q.includes(u.mssv) || userPart === u.mssv || u.mssv.endsWith(userPart)))
     );
   },
-  findUserById(id) { return this.users().find(u => u.id === id); },
+  findUserById(id) { return this.users().find(u =>u.id === id); },
   userClassId(u) {
     if (!u) return null;
     if (typeof u === 'string') u = this.findUserById(u);
@@ -111,9 +111,9 @@ const DB = {
     return null;
   },
   studentsByClass(cid) {
-    const students = this.users().filter(u => u.role === 'sinhvien' || u.role === 'nhomt');
+    const students = this.users().filter(u =>u.role === 'sinhvien' || u.role === 'nhomt');
     if (!cid || cid === 'all') return students;
-    return students.filter(u => this.userClassId(u) === cid);
+    return students.filter(u =>this.userClassId(u) === cid);
   },
   addUser(u) {
     const arr = this.users(); arr.push(u); _set(K.USERS, arr);
@@ -121,18 +121,18 @@ const DB = {
   },
   updateUser(upd) {
     const arr = this.users();
-    const i = arr.findIndex(u => u.id === upd.id);
+    const i = arr.findIndex(u =>u.id === upd.id);
     if (i >= 0) { arr[i] = {...arr[i], ...upd}; _set(K.USERS, arr); }
     _api(`/api/users/${upd.id}`, 'PUT', upd);
   },
   deleteUser(id) {
-    _set(K.USERS, this.users().filter(u => u.id !== id));
+    _set(K.USERS, this.users().filter(u =>u.id !== id));
     // Tự động gỡ thành viên khỏi tất cả các nhóm khi xóa tài khoản
     const updatedGroups = this.groups().map(g => {
       let changed = false;
       let newMembers = g.members || [];
       if (newMembers.includes(id)) {
-        newMembers = newMembers.filter(m => m !== id);
+        newMembers = newMembers.filter(m =>m !== id);
         changed = true;
       }
       let newLeader = g.leaderId;
@@ -148,125 +148,125 @@ const DB = {
 
   // ─ Classes ─
   classes() { return _get(K.CLASSES); },
-  findClass(id) { return this.classes().find(c => c.id === id); },
+  findClass(id) { return this.classes().find(c =>c.id === id); },
   addClassroom(c) {
     const arr = this.classes(); arr.push(c); _set(K.CLASSES, arr);
     _api('/api/classes', 'POST', c);
   },
   updateClass(upd) {
     const arr = this.classes();
-    const i = arr.findIndex(c => c.id === upd.id);
+    const i = arr.findIndex(c =>c.id === upd.id);
     if (i >= 0) { arr[i] = {...arr[i], ...upd}; _set(K.CLASSES, arr); }
     _api(`/api/classes/${upd.id}`, 'PUT', upd);
   },
   deleteClass(id) {
     // 1. Xóa các sinh viên/nhóm trưởng thuộc lớp này để không còn bị trùng lặp tài khoản khi tạo lớp mới
-    const usersInClass = this.users().filter(u => u.role !== 'giaovien' && (u.classId === id || this.userClassId(u) === id));
+    const usersInClass = this.users().filter(u =>u.role !== 'giaovien' && (u.classId === id || this.userClassId(u) === id));
     usersInClass.forEach(u => {
       _api(`/api/users/${u.id}`, 'DELETE');
     });
-    _set(K.USERS, this.users().filter(u => u.role === 'giaovien' || (u.classId !== id && this.userClassId(u) !== id)));
+    _set(K.USERS, this.users().filter(u =>u.role === 'giaovien' || (u.classId !== id && this.userClassId(u) !== id)));
 
     // 2. Xóa các nhóm, công việc, báo cáo thuộc lớp này
-    const classGroupIds = this.groups().filter(g => g.classId === id).map(g => g.id);
+    const classGroupIds = this.groups().filter(g =>g.classId === id).map(g =>g.id);
     _set(K.TASKS, this.tasks().filter(t => !classGroupIds.includes(t.groupId)));
     _set(K.REPORTS, this.reports().filter(r => !classGroupIds.includes(r.groupId)));
     _set(K.GRADES, this.grades().filter(gr => !classGroupIds.includes(gr.groupId)));
-    _set(K.GROUPS, this.groups().filter(g => g.classId !== id));
+    _set(K.GROUPS, this.groups().filter(g =>g.classId !== id));
 
     // 3. Xóa lớp
-    _set(K.CLASSES, this.classes().filter(c => c.id !== id));
+    _set(K.CLASSES, this.classes().filter(c =>c.id !== id));
     _api(`/api/classes/${id}`, 'DELETE');
   },
 
   // ─ Groups ─
   groups() { return _get(K.GROUPS); },
-  groupsByClass(cid) { return this.groups().filter(g => g.classId === cid); },
-  findGroup(id) { return this.groups().find(g => g.id === id); },
-  groupOfUser(uid) { return this.groups().find(g => g.members.includes(uid)); },
+  groupsByClass(cid) { return this.groups().filter(g =>g.classId === cid); },
+  findGroup(id) { return this.groups().find(g =>g.id === id); },
+  groupOfUser(uid) { return this.groups().find(g =>g.members.includes(uid)); },
   addGroup(g) {
     const arr = this.groups(); arr.push(g); _set(K.GROUPS, arr);
     if (g.classId && Array.isArray(g.members)) {
-      const uArr = this.users().map(u => g.members.includes(u.id) ? {...u, classId: g.classId} : u);
+      const uArr = this.users().map(u =>g.members.includes(u.id) ? {...u, classId: g.classId} : u);
       _set(K.USERS, uArr);
     }
     _api('/api/groups', 'POST', g);
   },
   updateGroup(upd) {
     const arr = this.groups();
-    const i = arr.findIndex(g => g.id === upd.id);
+    const i = arr.findIndex(g =>g.id === upd.id);
     if (i >= 0) {
       arr[i] = {...arr[i], ...upd};
       _set(K.GROUPS, arr);
       const cid = arr[i].classId;
       if (cid && Array.isArray(arr[i].members)) {
-        const uArr = this.users().map(u => arr[i].members.includes(u.id) ? {...u, classId: cid} : u);
+        const uArr = this.users().map(u =>arr[i].members.includes(u.id) ? {...u, classId: cid} : u);
         _set(K.USERS, uArr);
       }
     }
     _api(`/api/groups/${upd.id}`, 'PUT', upd);
   },
   deleteGroup(id) {
-    _set(K.GROUPS, this.groups().filter(g => g.id !== id));
-    _set(K.REPORTS, this.reports().filter(r => r.groupId !== id));
-    _set(K.TASKS, this.tasks().filter(t => t.groupId !== id));
+    _set(K.GROUPS, this.groups().filter(g =>g.id !== id));
+    _set(K.REPORTS, this.reports().filter(r =>r.groupId !== id));
+    _set(K.TASKS, this.tasks().filter(t =>t.groupId !== id));
     _api(`/api/groups/${id}`, 'DELETE');
   },
 
   // ─ Reports ─
   reports() { return _get(K.REPORTS); },
-  reportsByGroup(gid) { return this.reports().filter(r => r.groupId === gid); },
-  reportByGroupWeek(gid, w) { return this.reports().find(r => r.groupId === gid && r.week === w); },
+  reportsByGroup(gid) { return this.reports().filter(r =>r.groupId === gid); },
+  reportByGroupWeek(gid, w) { return this.reports().find(r =>r.groupId === gid && r.week === w); },
   addReport(r) {
     const arr = this.reports(); arr.push(r); _set(K.REPORTS, arr);
     _api('/api/reports', 'POST', r);
   },
   updateReport(upd) {
     const arr = this.reports();
-    const i = arr.findIndex(r => r.id === upd.id);
+    const i = arr.findIndex(r =>r.id === upd.id);
     if (i >= 0) { arr[i] = {...arr[i], ...upd}; _set(K.REPORTS, arr); }
     _api(`/api/reports/${upd.id}`, 'PUT', upd);
   },
 
   // ─ Tasks (Kanban) ─
   tasks() { return _get(K.TASKS); },
-  tasksByGroup(gid) { return this.tasks().filter(t => t.groupId === gid); },
-  findTask(id) { return this.tasks().find(t => t.id === id); },
+  tasksByGroup(gid) { return this.tasks().filter(t =>t.groupId === gid); },
+  findTask(id) { return this.tasks().find(t =>t.id === id); },
   addTask(t) {
     const arr = this.tasks(); arr.push(t); _set(K.TASKS, arr);
     _api('/api/tasks', 'POST', t);
   },
   updateTask(upd) {
     const arr = this.tasks();
-    const i = arr.findIndex(t => t.id === upd.id);
+    const i = arr.findIndex(t =>t.id === upd.id);
     if (i >= 0) { arr[i] = {...arr[i], ...upd}; _set(K.TASKS, arr); }
     _api(`/api/tasks/${upd.id}`, 'PUT', upd);
   },
   deleteTask(id) {
-    _set(K.TASKS, this.tasks().filter(t => t.id !== id));
+    _set(K.TASKS, this.tasks().filter(t =>t.id !== id));
     _api(`/api/tasks/${id}`, 'DELETE');
   },
 
   // ─ Products ─
   products() { return _get(K.PRODUCTS); },
-  productByGroup(gid) { return this.products().find(p => p.groupId === gid); },
+  productByGroup(gid) { return this.products().find(p =>p.groupId === gid); },
   addProduct(p) {
     const arr = this.products(); arr.push(p); _set(K.PRODUCTS, arr);
     _api('/api/products', 'POST', p);
   },
   updateProduct(upd) {
     const arr = this.products();
-    const i = arr.findIndex(p => p.id === upd.id);
+    const i = arr.findIndex(p =>p.id === upd.id);
     if (i >= 0) { arr[i] = {...arr[i], ...upd}; _set(K.PRODUCTS, arr); }
     _api(`/api/products/${upd.id}`, 'PUT', upd);
   },
 
   // ─ Grades ─
   grades() { return _get(K.GRADES); },
-  gradeByGroup(gid) { return this.grades().find(g => g.groupId === gid) || null; },
+  gradeByGroup(gid) { return this.grades().find(g =>g.groupId === gid) || null; },
   setGrade(upd) {
     const arr = this.grades();
-    const i = arr.findIndex(g => g.groupId === upd.groupId);
+    const i = arr.findIndex(g =>g.groupId === upd.groupId);
     if (i >= 0) { arr[i] = {...arr[i], ...upd}; }
     else { arr.push(upd); }
     _set(K.GRADES, arr);
@@ -275,10 +275,10 @@ const DB = {
 
   // ─ Sản phẩm Demo & Trao đổi 2 chiều ─
   demos() { return _get(K.DEMOS); },
-  demoByGroup(gid) { return this.demos().find(d => d.groupId === gid) || null; },
+  demoByGroup(gid) { return this.demos().find(d =>d.groupId === gid) || null; },
   saveDemo(d) {
     const arr = this.demos();
-    const i = arr.findIndex(x => x.groupId === d.groupId);
+    const i = arr.findIndex(x =>x.groupId === d.groupId);
     const now = d.updatedAt || new Date().toISOString();
     const rec = { id: d.id || ('demo_' + Date.now()), ...d, updatedAt: now };
     if (i >= 0) { arr[i] = { ...arr[i], ...rec }; }
@@ -288,7 +288,7 @@ const DB = {
   },
   demoComments(gid) {
     const all = _get(K.DEMO_COMMENTS);
-    return gid ? all.filter(c => c.groupId === gid) : all;
+    return gid ? all.filter(c =>c.groupId === gid) : all;
   },
   addDemoComment(c) {
     const arr = _get(K.DEMO_COMMENTS);
@@ -298,7 +298,7 @@ const DB = {
     _set(K.DEMO_COMMENTS, arr);
     if (c.newStatus) {
       const demos = this.demos();
-      const idx = demos.findIndex(d => d.groupId === c.groupId);
+      const idx = demos.findIndex(d =>d.groupId === c.groupId);
       if (idx >= 0) {
         demos[idx].status = c.newStatus;
         demos[idx].updatedAt = now;
@@ -330,7 +330,7 @@ const DB = {
       );
 
       // Nếu hệ thống đã tải danh sách tài khoản mà tài khoản này không còn tồn tại (đã bị xóa)
-      if (allUsers.length > 0 && candidates.length === 0 && s.role !== 'giaovien') {
+      if (allUsers.length >0 && candidates.length === 0 && s.role !== 'giaovien') {
         this.clearSession();
         return null;
       }
@@ -371,7 +371,7 @@ const DB = {
 };
 
 // ── Utilities ───────────────────────────────────────────────
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const uid = () =>Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 
 const fmtDate = s => {
   if (!s) return '—';
@@ -381,12 +381,12 @@ const fmtDateTime = s => {
   if (!s) return '—';
   return new Date(s).toLocaleString('vi-VN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
 };
-const fmtBytes = b => b < 1024 ? b+'B' : b < 1048576 ? (b/1024).toFixed(1)+'KB' : (b/1048576).toFixed(1)+'MB';
+const fmtBytes = b =>b < 1024 ? b+'B' : b < 1048576 ? (b/1024).toFixed(1)+'KB' : (b/1048576).toFixed(1)+'MB';
 
 const fileIcon = name => {
-  if (!name) return '📄';
+  if (!name) return '';
   const ext = name.split('.').pop().toLowerCase();
-  return {docx:'📝',doc:'📝',pptx:'📊',ppt:'📊',pdf:'📋',xlsx:'📈',xls:'📈',zip:'📦',rar:'📦'}[ext] || '📄';
+  return {docx:'',doc:'',pptx:'',ppt:'',pdf:'',xlsx:'',xls:'',zip:'',rar:''}[ext] || '';
 };
 
 /* ════ UNIVERSAL FILE STORAGE & VIEWING HELPERS ════ */
@@ -397,9 +397,9 @@ const FileStore = (() => {
     return new Promise((res, rej) => {
       if (typeof indexedDB === 'undefined') return res(null);
       const req = indexedDB.open('ktpmud_files', 1);
-      req.onupgradeneeded = e => e.target.result.createObjectStore('files', { keyPath: 'key' });
+      req.onupgradeneeded = e =>e.target.result.createObjectStore('files', { keyPath: 'key' });
       req.onsuccess = e => { _db = e.target.result; res(_db); };
-      req.onerror = () => rej(req.error);
+      req.onerror = () =>rej(req.error);
     });
   }
   return {
@@ -409,7 +409,7 @@ const FileStore = (() => {
       return new Promise((res, rej) => {
         const tx = db.transaction('files', 'readwrite');
         tx.objectStore('files').put({ key, dataUrl });
-        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+        tx.oncomplete = res; tx.onerror = () =>rej(tx.error);
       });
     },
     async get(key) {
@@ -418,8 +418,8 @@ const FileStore = (() => {
       return new Promise((res, rej) => {
         const tx = db.transaction('files', 'readonly');
         const req = tx.objectStore('files').get(key);
-        req.onsuccess = () => res(req.result?.dataUrl || null);
-        req.onerror = () => rej(req.error);
+        req.onsuccess = () =>res(req.result?.dataUrl || null);
+        req.onerror = () =>rej(req.error);
       });
     },
     async del(key) {
@@ -428,7 +428,7 @@ const FileStore = (() => {
       return new Promise((res, rej) => {
         const tx = db.transaction('files', 'readwrite');
         tx.objectStore('files').delete(key);
-        tx.oncomplete = res; tx.onerror = () => rej(tx.error);
+        tx.oncomplete = res; tx.onerror = () =>rej(tx.error);
       });
     }
   };
@@ -442,13 +442,13 @@ function downloadFileUnified(f) {
     const fullUrl = f.path.startsWith('http') ? f.path : (location.origin + f.path);
     const a = document.createElement('a'); a.href = fullUrl; a.download = f.name; a.target = '_blank';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast(`⬇️ Đang tải ${f.name}...`, 'info');
+    showToast(`Đang tải ${f.name}...`, 'info');
     return;
   }
   if (f.dataUrl) {
     const a = document.createElement('a'); a.href = f.dataUrl; a.download = f.name;
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    showToast(`⬇️ Đang tải ${f.name}...`, 'info');
+    showToast(`Đang tải ${f.name}...`, 'info');
     return;
   }
   if (f.fileKey) {
@@ -456,11 +456,11 @@ function downloadFileUnified(f) {
       if (dataUrl) {
         const a = document.createElement('a'); a.href = dataUrl; a.download = f.name;
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        showToast(`⬇️ Đang tải ${f.name}...`, 'info');
+        showToast(`Đang tải ${f.name}...`, 'info');
       } else {
         generateSampleFileDownload(f);
       }
-    }).catch(() => generateSampleFileDownload(f));
+    }).catch(() =>generateSampleFileDownload(f));
     return;
   }
   generateSampleFileDownload(f);
@@ -481,7 +481,7 @@ function generateSampleFileDownload(f) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = f.name ? (f.name.endsWith('.txt') ? f.name : f.name + '.txt') : 'TaiLieu.txt';
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  showToast(`✅ Đã tải tài liệu: ${f.name}`, 'success');
+  showToast(`Đã tải tài liệu: ${f.name}`, 'success');
 }
 
 const _loadedScripts = {};
@@ -490,8 +490,8 @@ function loadScriptOnce(src) {
   _loadedScripts[src] = new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = src;
-    s.onload = () => resolve();
-    s.onerror = () => reject(new Error('Không thể tải thư viện xem tài liệu: ' + src));
+    s.onload = () =>resolve();
+    s.onerror = () =>reject(new Error('Không thể tải thư viện xem tài liệu: ' + src));
     document.head.appendChild(s);
   });
   return _loadedScripts[src];
@@ -564,13 +564,13 @@ async function viewFileUnified(f) {
           <span class="badge badge-gray" style="font-size:11px;flex-shrink:0">${fmtBytes(f.size || 0)}</span>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-          <button type="button" class="btn btn-primary btn-sm" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">⬇️ Tải về</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">Tải về</button>
           <button type="button" class="modal-close" onclick="closeModal('${modalId}')">✕</button>
         </div>
       </div>
       <div id="doc-viewer-body" style="flex:1;overflow:auto;background:#f3f4f6;border:1px solid var(--border);border-radius:8px;position:relative">
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--text-secondary);gap:8px">
-          <div style="font-size:28px">⏳</div>
+          <div style="font-size:28px"></div>
           <div style="font-size:13px;font-weight:600">Đang tải nội dung tài liệu...</div>
         </div>
       </div>
@@ -619,7 +619,7 @@ async function viewFileUnified(f) {
       const wb = window.XLSX.read(ab, { type: 'array' });
       const sheetsHtml = wb.SheetNames.map(name => `
         <div style="margin-bottom:20px">
-          <div style="font-weight:700;font-size:13px;margin-bottom:6px;color:#374151">📊 Sheet: ${escapeHtmlSafe(name)}</div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;color:#374151">Sheet: ${escapeHtmlSafe(name)}</div>
           <div style="overflow:auto;background:#fff;border:1px solid #e5e7eb;border-radius:6px;padding:10px">
             ${window.XLSX.utils.sheet_to_html(wb.Sheets[name])}
           </div>
@@ -654,7 +654,7 @@ async function viewFileUnified(f) {
       body.innerHTML = `
         <div style="display:flex;flex-direction:column;height:100%">
           <div style="background:#fffbeb;border-bottom:1px solid #fde68a;padding:6px 12px;font-size:12px;color:#92400e;display:flex;justify-content:space-between;align-items:center">
-            <span>Đang hiển thị qua trình xem Office Online. Nếu khung bên dưới không tải được, hãy bấm <strong>⬇️ Tải về</strong> ở góc trên.</span>
+            <span>Đang hiển thị qua trình xem Office Online. Nếu khung bên dưới không tải được, hãy bấm <strong>Tải về</strong>ở góc trên.</span>
           </div>
           <iframe src="${embedUrl}" style="flex:1;width:100%;min-height:64vh;border:none;background:#fff"></iframe>
         </div>
@@ -666,18 +666,18 @@ async function viewFileUnified(f) {
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:32px;text-align:center;gap:12px">
         <div style="font-size:42px">${fileIcon(f.name)}</div>
         <div style="font-weight:700;font-size:15px;color:#111827">Định dạng .${escapeHtmlSafe(ext)} chưa hỗ trợ xem trực tiếp ngoại tuyến</div>
-        <div style="font-size:13px;color:#6b7280;max-width:420px">Trình duyệt hiện hỗ trợ xem trực tiếp định dạng <strong>.docx, .pdf, .xlsx, ảnh, .txt</strong> (và <strong>.pptx/.doc</strong> khi chạy trực tuyến). Bạn có thể tải file về máy để mở bằng Office.</div>
-        <button type="button" class="btn btn-primary" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">⬇️ Tải ${escapeHtmlSafe(f.name)} về máy</button>
+        <div style="font-size:13px;color:#6b7280;max-width:420px">Trình duyệt hiện hỗ trợ xem trực tiếp định dạng <strong>.docx, .pdf, .xlsx, ảnh, .txt</strong>(và <strong>.pptx/.doc</strong>khi chạy trực tuyến). Bạn có thể tải file về máy để mở bằng Office.</div>
+        <button type="button" class="btn btn-primary" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">Tải ${escapeHtmlSafe(f.name)} về máy</button>
       </div>
     `;
   } catch (err) {
     console.error('Doc viewer error:', err);
     body.innerHTML = `
       <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:32px;text-align:center;gap:12px">
-        <div style="font-size:40px">⚠️</div>
+        <div style="font-size:40px"></div>
         <div style="font-weight:700;font-size:15px;color:#991b1b">Không thể hiển thị trực tiếp file này</div>
         <div style="font-size:13px;color:#6b7280;max-width:420px">${escapeHtmlSafe(err.message)} — Bạn vẫn có thể tải file về máy để xem.</div>
-        <button type="button" class="btn btn-primary" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">⬇️ Tải về máy</button>
+        <button type="button" class="btn btn-primary" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">Tải về máy</button>
       </div>
     `;
   }
@@ -695,7 +695,7 @@ function showFileSampleModal(f) {
   m.innerHTML = `
     <div class="modal modal-md">
       <div class="modal-header">
-        <div class="modal-title">📄 Chi tiết tài liệu: ${f.name}</div>
+        <div class="modal-title">Chi tiết tài liệu: ${f.name}</div>
         <button class="modal-close" onclick="closeModal('${modalId}')">✕</button>
       </div>
       <div style="background:var(--gray-50);padding:16px;border-radius:var(--radius-sm);margin-bottom:16px">
@@ -712,7 +712,7 @@ function showFileSampleModal(f) {
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('${modalId}')">Đóng</button>
-        <button type="button" class="btn btn-primary" onclick="generateSampleFileDownload({name:'${f.name}', size:${f.size || 512000}})">⬇️ Tải file về máy</button>
+        <button type="button" class="btn btn-primary" onclick="generateSampleFileDownload({name:'${f.name}', size:${f.size || 512000}})">Tải file về máy</button>
       </div>
     </div>
   `;
@@ -722,7 +722,7 @@ function showFileSampleModal(f) {
 function getInitials(name) {
   if (!name) return '?';
   const p = name.trim().split(' ');
-  return (p[0][0] + (p.length > 1 ? p[p.length-1][0] : '')).toUpperCase();
+  return (p[0][0] + (p.length >1 ? p[p.length-1][0] : '')).toUpperCase();
 }
 function avatarBg(name) {
   const palette = ['#111','#333','#555','#222','#444','#666'];
@@ -796,7 +796,7 @@ function weekDeadline(w, classOrId) {
 
 function isLate(submittedAt, w, classOrId) {
   if (!submittedAt) return false;
-  return new Date(submittedAt) > weekDeadline(w, classOrId);
+  return new Date(submittedAt) >weekDeadline(w, classOrId);
 }
 
 // Auth guard
@@ -812,11 +812,11 @@ function showToast(msg, type='info') {
   let stack = document.getElementById('toast-stack');
   if (!stack) { stack = document.createElement('div'); stack.id = 'toast-stack'; stack.className = 'toast-stack'; document.body.appendChild(stack); }
   const t = document.createElement('div');
-  const icons = {success:'✅', error:'❌', warning:'⚠️', info:'ℹ️'};
+  const icons = {success:'', error:'', warning:'', info:'ℹ️'};
   t.className = `toast toast-${type==='error'?'error':type==='success'?'success':type==='warning'?'warning':'info'}`;
   t.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
   stack.appendChild(t);
-  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 3500);
+  setTimeout(() => { t.style.opacity='0'; t.style.transition='opacity 0.3s'; setTimeout(() =>t.remove(), 300); }, 3500);
 }
 
 // Modal helpers
@@ -831,12 +831,12 @@ function navigate(url) { window.location.href = url; }
 function seedIfNeeded(force = false) {
   const users = DB.users();
   const classes = DB.classes();
-  const hasClasses = classes.length > 0;
-  const hasNewUser = users.some(u => u.email === 'gv1@edu.vn');
+  const hasClasses = classes.length >0;
+  const hasNewUser = users.some(u =>u.email === 'gv1@edu.vn');
 
   // Cập nhật tài khoản tác giả u3 (Lê Văn Quân) có email Google và MSSV nếu chưa có
   const existingUsers = DB.users();
-  const u3Idx = existingUsers.findIndex(u => u.id === 'u3');
+  const u3Idx = existingUsers.findIndex(u =>u.id === 'u3');
   if (u3Idx >= 0 && (!existingUsers[u3Idx].email.includes('gmail') || !existingUsers[u3Idx].mssv)) {
     existingUsers[u3Idx].email = 'lethiquan01@gmail.com';
     existingUsers[u3Idx].originalEmail = 'lethiquan01@gmail.com';
@@ -846,7 +846,7 @@ function seedIfNeeded(force = false) {
 
   // Nếu người dùng đã từng khởi tạo dữ liệu hoặc đã có lớp/người dùng, không tự động nạp lại mẫu gây trùng lặp
   const hasSeededBefore = localStorage.getItem('ktpmud_seeded');
-  if (!force && (hasSeededBefore || users.length > 0 || hasClasses)) return;
+  if (!force && (hasSeededBefore || users.length >0 || hasClasses)) return;
   localStorage.setItem('ktpmud_seeded', 'true');
 
   // Users (Phân tách rõ sinh viên thuộc từng lớp học: c1 = K68A, c2 = K68B)
@@ -970,7 +970,7 @@ function seedIfNeeded(force = false) {
     { groupId:'g2', processScore:7.0, midtermScore:6.5, finalScore:null, totalScore:null, note:'', gradedBy:'u1', gradedAt:null },
   ]);
 
-  console.log('✅ Seed data initialized');
+  console.log('Seed data initialized');
 }
 
 // Đồng bộ dữ liệu 2 chiều thông minh giữa Trình duyệt và SQLite Server
@@ -986,7 +986,7 @@ async function syncFromSQLite(silent = false) {
       const serverUsers = res.data.users || [];
       const localUsers = DB.users();
       const localMap = new Map();
-      localUsers.forEach(u => localMap.set(u.id, u));
+      localUsers.forEach(u =>localMap.set(u.id, u));
       serverUsers.forEach(su => {
         if (!localMap.has(su.id)) {
           localMap.set(su.id, {
@@ -999,7 +999,7 @@ async function syncFromSQLite(silent = false) {
           if (su.classId && !ex.classId) ex.classId = su.classId;
         }
       });
-      const normalizedLocalUsers = Array.from(localMap.values()).map(u => ({
+      const normalizedLocalUsers = Array.from(localMap.values()).map(u =>({
         ...u,
         classId: (u.role === 'sinhvien' || u.role === 'nhomt') ? (u.classId || DB.userClassId(u)) : null
       }));
@@ -1007,7 +1007,7 @@ async function syncFromSQLite(silent = false) {
 
       // Nếu Server vừa thức dậy sau ngủ đông (serverTs < localTs) và trình duyệt đang giữ bản lưu mới hơn:
       // Tự động đẩy ngược dữ liệu từ trình duyệt lên khôi phục lại SQLite Server!
-      if (localTs > serverTs && normalizedLocalUsers.length > 0) {
+      if (localTs >serverTs && normalizedLocalUsers.length >0) {
         await _api('/api/restore', 'POST', {
           updatedAt: localTs,
           data: {
@@ -1026,7 +1026,7 @@ async function syncFromSQLite(silent = false) {
         // Ngược lại, cập nhật dữ liệu mới nhất từ Server về trình duyệt
         _set(K.CLASSES, res.data.classes);
         _set(K.GROUPS, res.data.groups);
-        const normalizedServerUsers = (res.data.users || []).map(u => ({
+        const normalizedServerUsers = (res.data.users || []).map(u =>({
           ...u,
           classId: u.classId || ((u.role === 'sinhvien' || u.role === 'nhomt') ? DB.userClassId(u) : null)
         }));
@@ -1037,13 +1037,13 @@ async function syncFromSQLite(silent = false) {
         _set(K.GRADES, res.data.grades);
         if (Array.isArray(res.data.demos)) _set(K.DEMOS, res.data.demos);
         if (Array.isArray(res.data.demoComments)) _set(K.DEMO_COMMENTS, res.data.demoComments);
-        if (serverTs > 0) {
+        if (serverTs >0) {
           localStorage.setItem(K.UPDATED_AT, String(serverTs));
         }
 
         // Kiểm tra lớp hiện tại có còn tồn tại không
         const curCid = localStorage.getItem(K.CUR_CLASS);
-        if (!curCid || (curCid !== 'all' && !res.data.classes.some(c => c.id === curCid))) {
+        if (!curCid || (curCid !== 'all' && !res.data.classes.some(c =>c.id === curCid))) {
           const firstClass = res.data.classes[0]?.id || 'all';
           localStorage.setItem(K.CUR_CLASS, firstClass);
         }
@@ -1060,9 +1060,9 @@ async function syncFromSQLite(silent = false) {
         );
 
         // Nếu tài khoản đã bị Giảng viên xóa khỏi Server
-        if (serverUsers.length > 0 && candidates.length === 0 && curSess.role !== 'giaovien') {
+        if (serverUsers.length >0 && candidates.length === 0 && curSess.role !== 'giaovien') {
           DB.clearSession();
-          alert('⚠️ Tài khoản này đã bị xóa khỏi hệ thống bởi Giảng viên!');
+          alert('Tài khoản này đã bị xóa khỏi hệ thống bởi Giảng viên!');
           window.location.href = 'login.html';
           return;
         }

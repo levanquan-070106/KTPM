@@ -13,7 +13,7 @@
 <div class="modal-overlay" id="m-submit">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <div class="modal-title" id="m-sub-title">📝 Nộp báo cáo tuần</div>
+      <div class="modal-title" id="m-sub-title">Nộp báo cáo tuần</div>
       <button class="modal-close" onclick="closeModal('m-submit')">✕</button>
     </div>
     <form onsubmit="submitReport(event)">
@@ -30,11 +30,11 @@
       <!-- File Upload Zone -->
       <div class="form-group">
         <label class="form-label">
-          📎 File đính kèm <span class="text-muted text-xs">(Chấp nhận: .docx, .doc, .pptx, .ppt · Tối đa 20MB/file)</span>
+          File đính kèm <span class="text-muted text-xs">(Chấp nhận: .docx, .doc, .pptx, .ppt · Tối đa 20MB/file)</span>
         </label>
         <div class="file-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
           <input type="file" id="file-input" multiple accept=".docx,.doc,.pptx,.ppt,.pdf" onchange="handleFiles(this.files)" style="position:absolute;inset:0;opacity:0;cursor:pointer"/>
-          <div class="fz-icon">📁</div>
+          <div class="fz-icon"></div>
           <div class="fz-text">Kéo thả file vào đây hoặc <strong>click để chọn</strong></div>
           <div class="fz-hint">Hỗ trợ: .docx, .doc, .pptx, .ppt, .pdf</div>
         </div>
@@ -42,7 +42,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-submit')">Hủy</button>
-        <button type="submit" class="btn btn-primary">📤 Nộp báo cáo</button>
+        <button type="submit" class="btn btn-primary">Nộp báo cáo</button>
       </div>
     </form>
   </div>
@@ -52,7 +52,7 @@
 <div class="modal-overlay" id="m-grade">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title" id="m-grade-title">✍️ Chấm điểm báo cáo</div>
+      <div class="modal-title" id="m-grade-title">Chấm điểm báo cáo</div>
       <button class="modal-close" onclick="closeModal('m-grade')">✕</button>
     </div>
     <div id="m-grade-preview" style="margin-bottom:16px"></div>
@@ -74,7 +74,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-grade')">Hủy</button>
-        <button type="submit" class="btn btn-success">✅ Lưu điểm</button>
+        <button type="submit" class="btn btn-success">Lưu điểm</button>
       </div>
     </form>
   </div>
@@ -84,7 +84,7 @@
 <div class="modal-overlay" id="m-view">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <div class="modal-title" id="m-view-title">📋 Chi tiết báo cáo</div>
+      <div class="modal-title" id="m-view-title">Chi tiết báo cáo</div>
       <button class="modal-close" onclick="closeModal('m-view')">✕</button>
     </div>
     <div id="m-view-body"></div>
@@ -114,13 +114,13 @@ function renderGV(el) {
   if (!tbody) {
     el.innerHTML = `
       <div class="page-header-row">
-        <div><h1>📋 Báo cáo tuần</h1><p class="page-desc" id="report-page-desc">Quản lý và chấm điểm báo cáo</p></div>
+        <div><h1>Báo cáo tuần</h1><p class="page-desc" id="report-page-desc">Quản lý và chấm điểm báo cáo</p></div>
       </div>
       <div id="report-stats-wrap" class="stat-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px"></div>
 
       <div class="card" style="margin-bottom:16px">
         <div class="flex gap-3 flex-wrap items-center">
-          <input class="form-control" id="s-search" placeholder="🔍 Tìm kiếm theo tên nhóm, nội dung báo cáo..." style="flex:1;min-width:180px" autocomplete="off"/>
+          <input class="form-control" id="s-search" placeholder="Tìm kiếm theo tên nhóm, nội dung báo cáo..." style="flex:1;min-width:180px" autocomplete="off"/>
           <select class="form-control" id="s-group" style="min-width:140px"></select>
           <select class="form-control" id="s-status" style="min-width:130px">
             <option value="all">Tất cả TT</option>
@@ -164,9 +164,9 @@ function renderGV(el) {
 
   function updateReportsTable() {
     const cid = DB.curClassId();
-    const myClasses = DB.classes().filter(c => c.lecturerId === user.id);
-    const groups = cid ? DB.groupsByClass(cid) : DB.groups().filter(g => myClasses.some(c => c.id === g.classId));
-    let reports = DB.reports().filter(r => groups.some(g => g.id === r.groupId));
+    const myClasses = DB.classes().filter(c =>c.lecturerId === user.id);
+    const groups = cid ? DB.groupsByClass(cid) : DB.groups().filter(g =>myClasses.some(c =>c.id === g.classId));
+    let reports = DB.reports().filter(r =>groups.some(g =>g.id === r.groupId));
     const week = currentWeek(cid);
 
     // Cập nhật select nhóm
@@ -178,9 +178,9 @@ function renderGV(el) {
     }
 
     let filtered = reports;
-    if (fStatus !== 'all') filtered = filtered.filter(r => r.status === fStatus);
-    if (fGroup !== 'all')  filtered = filtered.filter(r => r.groupId === fGroup);
-    if (fWeek !== 'all')   filtered = filtered.filter(r => r.week === parseInt(fWeek));
+    if (fStatus !== 'all') filtered = filtered.filter(r =>r.status === fStatus);
+    if (fGroup !== 'all')  filtered = filtered.filter(r =>r.groupId === fGroup);
+    if (fWeek !== 'all')   filtered = filtered.filter(r =>r.week === parseInt(fWeek));
     if (search) {
       const q = search.toLowerCase().trim();
       filtered = filtered.filter(r => {
@@ -190,19 +190,19 @@ function renderGV(el) {
           (r.summary || '').toLowerCase().includes(q);
       });
     }
-    filtered.sort((a,b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+    filtered.sort((a,b) =>new Date(b.submittedAt) - new Date(a.submittedAt));
 
-    const pending = reports.filter(r => r.status === 'submitted').length;
-    const graded  = reports.filter(r => r.status === 'graded').length;
+    const pending = reports.filter(r =>r.status === 'submitted').length;
+    const graded  = reports.filter(r =>r.status === 'graded').length;
 
     // Cập nhật stats
     const statWrap = document.getElementById('report-stats-wrap');
     if (statWrap) {
       statWrap.innerHTML = `
-        <div class="stat-card"><div class="stat-icon si-black">📋</div><div><div class="stat-val">${reports.length}</div><div class="stat-lbl">Tổng báo cáo</div></div></div>
-        <div class="stat-card"><div class="stat-icon si-gray">⏳</div><div><div class="stat-val" style="${pending>0?'color:var(--warning)':''}">${pending}</div><div class="stat-lbl">Chờ chấm</div></div></div>
-        <div class="stat-card"><div class="stat-icon si-gray">✅</div><div><div class="stat-val" style="color:var(--success)">${graded}</div><div class="stat-lbl">Đã chấm</div></div></div>
-        <div class="stat-card"><div class="stat-icon si-white">📅</div><div><div class="stat-val">${week}</div><div class="stat-lbl">Tuần hiện tại</div></div></div>
+        <div class="stat-card"><div class="stat-icon si-black"></div><div><div class="stat-val">${reports.length}</div><div class="stat-lbl">Tổng báo cáo</div></div></div>
+        <div class="stat-card"><div class="stat-icon si-gray"></div><div><div class="stat-val" style="${pending>0?'color:var(--warning)':''}">${pending}</div><div class="stat-lbl">Chờ chấm</div></div></div>
+        <div class="stat-card"><div class="stat-icon si-gray"></div><div><div class="stat-val" style="color:var(--success)">${graded}</div><div class="stat-lbl">Đã chấm</div></div></div>
+        <div class="stat-card"><div class="stat-icon si-white"></div><div><div class="stat-val">${week}</div><div class="stat-lbl">Tuần hiện tại</div></div></div>
       `;
     }
 
@@ -211,7 +211,7 @@ function renderGV(el) {
     if (!rTbody) return;
 
     if (filtered.length === 0) {
-      rTbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="empty-icon">📭</div><p>Không có báo cáo nào phù hợp</p></div></td></tr>`;
+      rTbody.innerHTML = `<tr><td colspan="8"><div class="empty"><div class="empty-icon"></div><p>Không có báo cáo nào phù hợp</p></div></td></tr>`;
       return;
     }
 
@@ -223,12 +223,12 @@ function renderGV(el) {
         <td><div style="max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px">${r.summary || '—'}</div></td>
         <td>${(r.files||[]).map(f=>`<span class="chip" style="margin:2px">${fileIcon(f.name)} ${f.name.split('.').pop().toUpperCase()}</span>`).join('')||'<span class="text-muted text-xs">—</span>'}</td>
         <td class="td-muted">${fmtDateTime(r.submittedAt)}</td>
-        <td>${r.status==='graded'?'<span class="badge badge-success">✅ Đã chấm</span>':'<span class="badge badge-warning">⏳ Chờ chấm</span>'}</td>
+        <td>${r.status==='graded'?'<span class="badge badge-success">Đã chấm</span>':'<span class="badge badge-warning">Chờ chấm</span>'}</td>
         <td>${r.grade!==null&&r.grade!==undefined?`<span class="font-bold ${scoreClass(r.grade)}">${r.grade}</span>`:'<span class="text-muted">—</span>'}</td>
         <td>
           <div class="flex gap-1">
-            <button class="btn btn-ghost btn-sm" onclick="viewReport('${r.id}')" title="Xem chi tiết báo cáo">👁</button>
-            <button class="btn ${r.status==='graded'?'btn-warning':'btn-success'} btn-sm" onclick="openGrade('${r.id}')" title="Chấm điểm">✍️</button>
+            <button class="btn btn-ghost btn-sm" onclick="viewReport('${r.id}')" title="Xem chi tiết báo cáo">Xem</button>
+            <button class="btn ${r.status==='graded'?'btn-warning':'btn-success'} btn-sm" onclick="openGrade('${r.id}')" title="Chấm điểm"></button>
           </div>
         </td>
       </tr>`;
@@ -246,7 +246,7 @@ function renderGV(el) {
 /* ════ SINH VIÊN / NHÓM TRƯỞNG ════ */
 function renderGroup(el) {
   const group = DB.groupOfUser(user.id);
-  if (!group) { el.innerHTML='<div class="empty"><div class="empty-icon">👥</div><h3>Chưa có nhóm</h3></div>'; return; }
+  if (!group) { el.innerHTML='<div class="empty"><div class="empty-icon"></div><h3>Chưa có nhóm</h3></div>'; return; }
   const isNT = user.role === 'nhomt';
   const reports = DB.reportsByGroup(group.id);
   const week = currentWeek(group.classId);
@@ -255,9 +255,9 @@ function renderGroup(el) {
 
   el.innerHTML = `
     <div class="page-header-row">
-      <div><h1>📋 Báo cáo tuần – ${group.name}</h1>
+      <div><h1>Báo cáo tuần – ${group.name}</h1>
         <p class="page-desc">${reports.filter(r=>r.status!=='draft').length}/${week} tuần đã nộp · Điểm TB: ${avg??'—'}</p></div>
-      ${isNT?`<button class="btn btn-primary" onclick="openSubmit(${week})">📝 Nộp báo cáo tuần ${week}</button>`:''}
+      ${isNT?`<button class="btn btn-primary" onclick="openSubmit(${week})">Nộp báo cáo tuần ${week}</button>`:''}
     </div>
 
     <!-- Grid 16 tuần -->
@@ -265,12 +265,12 @@ function renderGroup(el) {
       ${Array.from({length:16},(_,i)=>{
         const w=i+1, r=reports.find(x=>x.week===w);
         const deadline = weekDeadline(w, group.classId);
-        const isOver = new Date() > deadline && w <= week;
+        const isOver = new Date() >deadline && w <= week;
         let statusBadge='', borderStyle='';
         if(w>week) { statusBadge='<span class="badge badge-gray">Chưa đến</span>'; }
-        else if(!r) { statusBadge='<span class="badge badge-danger">❌ Chưa nộp</span>'; borderStyle='border-color:#fecaca'; }
-        else if(r.status==='graded') { statusBadge=`<span class="badge badge-success">✅ ${r.grade}/10</span>`; borderStyle='border-color:#bbf7d0'; }
-        else { statusBadge='<span class="badge badge-warning">⏳ Chờ chấm</span>'; borderStyle='border-color:#fde68a'; }
+        else if(!r) { statusBadge='<span class="badge badge-danger">Chưa nộp</span>'; borderStyle='border-color:#fecaca'; }
+        else if(r.status==='graded') { statusBadge=`<span class="badge badge-success">${r.grade}/10</span>`; borderStyle='border-color:#bbf7d0'; }
+        else { statusBadge='<span class="badge badge-warning">Chờ chấm</span>'; borderStyle='border-color:#fde68a'; }
 
         return `<div class="card card-sm" style="${borderStyle}">
           <div class="flex items-center justify-between mb-2">
@@ -281,9 +281,9 @@ function renderGroup(el) {
           ${r?`<div class="text-xs text-muted">Nộp: ${fmtDate(r.submittedAt)}</div>`:''}
           ${r&&r.files?.length?`<div class="text-xs text-muted mt-1">${r.files.length} file đính kèm</div>`:''}
           <div class="flex gap-1 mt-2">
-            ${r?`<button class="btn btn-ghost btn-sm" style="flex:1" onclick="viewReport('${r.id}')">👁 Xem</button>`:''}
+            ${r?`<button class="btn btn-ghost btn-sm" style="flex:1" onclick="viewReport('${r.id}')">Xem</button>`:''}
             ${isNT&&(!r||r.status==='submitted')&&w<=week?`<button class="btn btn-primary btn-sm" style="flex:1" onclick="openSubmit(${w},'${r?.id||''}')">
-              ${r?'✏️ Sửa':'📝 Nộp'}</button>`:''}
+              ${r?'Sửa':'Nộp'}</button>`:''}
           </div>
         </div>`;
       }).join('')}
@@ -296,7 +296,7 @@ function renderGroup(el) {
 function readFileAsBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload  = e => resolve(e.target.result);
+    reader.onload  = e =>resolve(e.target.result);
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
@@ -307,7 +307,7 @@ window.handleFiles = function(files) {
   Array.from(files).forEach(async f => {
     const ext = f.name.split('.').pop().toLowerCase();
     if (!allowed.includes(ext)) { showToast(`File ${f.name} không được hỗ trợ!`, 'error'); return; }
-    if (f.size > 20*1024*1024) { showToast(`File ${f.name} quá lớn (>20MB)!`, 'error'); return; }
+    if (f.size >20*1024*1024) { showToast(`File ${f.name} quá lớn (>20MB)!`, 'error'); return; }
     if (pendingFiles.find(p=>p.name===f.name)) { showToast(`File ${f.name} đã được thêm!`, 'warning'); return; }
     showToast(`Đang đọc ${f.name}...`, 'info');
     const dataUrl = await readFileAsBase64(f);
@@ -352,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
 /* ════ OPEN SUBMIT MODAL ════ */
 window.openSubmit = function(week, rid='') {
   const r = rid ? DB.reports().find(x=>x.id===rid) : null;
-  document.getElementById('m-sub-title').textContent = `📝 Nộp báo cáo – Tuần ${week}`;
+  document.getElementById('m-sub-title').textContent = `Nộp báo cáo – Tuần ${week}`;
   document.getElementById('sub-week').value = week;
   document.getElementById('sub-rid').value = rid;
   document.getElementById('sub-summary').value = r?.summary||'';
@@ -371,7 +371,7 @@ window.submitReport = async function(e) {
   if (!summary) { showToast('Vui lòng nhập nội dung báo cáo!', 'error'); return; }
 
   // Chuẩn bị danh sách file
-  let uploadedFiles = pendingFiles.map(f => ({
+  let uploadedFiles = pendingFiles.map(f =>({
     name: f.name,
     size: f.size,
     type: f.type,
@@ -381,20 +381,20 @@ window.submitReport = async function(e) {
   }));
 
   // Nếu có file mới chọn (rawFile) và đang chạy trên server: upload lên /api/upload
-  const filesToUpload = pendingFiles.filter(f => f.rawFile);
-  if (location.protocol.startsWith('http') && filesToUpload.length > 0) {
+  const filesToUpload = pendingFiles.filter(f =>f.rawFile);
+  if (location.protocol.startsWith('http') && filesToUpload.length >0) {
     try {
       showToast('Đang tải file đính kèm lên máy chủ...', 'info');
       const fd = new FormData();
-      filesToUpload.forEach(f => fd.append('files', f.rawFile));
+      filesToUpload.forEach(f =>fd.append('files', f.rawFile));
       const res = await fetch('/api/upload', { method: 'POST', body: fd });
       const data = await res.json();
       if (data && data.success && Array.isArray(data.files)) {
         uploadedFiles = uploadedFiles.map(f => {
-          const match = data.files.find(df => df.originalName === f.name);
+          const match = data.files.find(df =>df.originalName === f.name);
           return match ? { ...f, path: match.path, dataUrl: null } : f;
         });
-        showToast('✅ Tải file lên máy chủ thành công!', 'success');
+        showToast('Tải file lên máy chủ thành công!', 'success');
       }
     } catch (err) {
       console.warn('Server upload failed, using local copy:', err);
@@ -403,7 +403,7 @@ window.submitReport = async function(e) {
 
   // Đảm bảo không nhét dataUrl quá nặng vào report object để tránh đầy localStorage
   uploadedFiles = uploadedFiles.map(f => {
-    if (f.dataUrl && f.dataUrl.length > 100000) {
+    if (f.dataUrl && f.dataUrl.length >100000) {
       const { dataUrl, ...rest } = f;
       return rest;
     }
@@ -419,10 +419,10 @@ window.submitReport = async function(e) {
 
   if (rid) {
     DB.updateReport({ id: rid, ...obj });
-    showToast(`✅ Đã cập nhật báo cáo tuần ${week}!`, 'success');
+    showToast(`Đã cập nhật báo cáo tuần ${week}!`, 'success');
   } else {
     DB.addReport({ id: uid(), ...obj });
-    showToast(`✅ Đã nộp báo cáo tuần ${week}!`, 'success');
+    showToast(`Đã nộp báo cáo tuần ${week}!`, 'success');
   }
   pendingFiles = [];
   closeModal('m-submit');
@@ -435,12 +435,12 @@ window.viewReport = function(rid) {
   if (!r) return;
   const g = DB.findGroup(r.groupId);
   const sub = DB.findUserById(r.submittedBy);
-  document.getElementById('m-view-title').textContent = `📋 ${g?.name} – Tuần ${r.week}`;
+  document.getElementById('m-view-title').textContent = `${g?.name} – Tuần ${r.week}`;
   document.getElementById('m-view-body').innerHTML = `
     <div class="flex items-center justify-between mb-3">
       <div class="flex gap-2 items-center">
         <span class="badge badge-gray">Tuần ${r.week}</span>
-        ${r.status==='graded'?'<span class="badge badge-success">✅ Đã chấm</span>':'<span class="badge badge-warning">⏳ Chờ chấm</span>'}
+        ${r.status==='graded'?'<span class="badge badge-success">Đã chấm</span>':'<span class="badge badge-warning">Chờ chấm</span>'}
         ${r.submittedAt&&isLate(r.submittedAt,r.week,g?.classId)?'<span class="badge badge-danger">Nộp muộn</span>':''}
       </div>
       <span class="text-xs text-muted">Nộp bởi ${sub?.name} · ${fmtDateTime(r.submittedAt)}</span>
@@ -452,9 +452,9 @@ window.viewReport = function(rid) {
     ${r.plan?`<div class="form-group"><label class="form-label">Kế hoạch tuần tới</label><div class="card card-sm" style="white-space:pre-wrap;font-size:13px;line-height:1.7;background:var(--gray-50)">${r.plan}</div></div>`:''}
     ${r.files?.length ? `
       <div class="form-group">
-        <label class="form-label">📎 File đính kèm (${r.files.length})</label>
+        <label class="form-label">File đính kèm (${r.files.length})</label>
         <div class="file-list">
-          ${r.files.map(f => renderFileItem(f)).join('')}
+          ${r.files.map(f =>renderFileItem(f)).join('')}
         </div>
       </div>`:''}}
     ${r.status==='graded'?`
@@ -469,7 +469,7 @@ window.viewReport = function(rid) {
       </div>`:''}
     ${user.role==='giaovien'&&r.status!=='graded'?`
       <div class="modal-footer" style="border:none;padding-top:8px">
-        <button class="btn btn-success" onclick="closeModal('m-view');openGrade('${r.id}')">✍️ Chấm điểm ngay</button>
+        <button class="btn btn-success" onclick="closeModal('m-view');openGrade('${r.id}')">Chấm điểm ngay</button>
       </div>`:''}`;
   openModal('m-view');
 };
@@ -478,7 +478,7 @@ window.viewReport = function(rid) {
 window.openGrade = function(rid) {
   const r = DB.reports().find(x=>x.id===rid);
   const g = DB.findGroup(r.groupId);
-  document.getElementById('m-grade-title').textContent = `✍️ Chấm điểm – ${g?.name} Tuần ${r.week}`;
+  document.getElementById('m-grade-title').textContent = `Chấm điểm – ${g?.name} Tuần ${r.week}`;
   document.getElementById('grade-rid').value = rid;
   document.getElementById('grade-score').value = r.grade ?? '';
   document.getElementById('grade-fb').value = r.feedback ?? '';
@@ -489,7 +489,7 @@ window.openGrade = function(rid) {
     <div class="card card-sm" style="background:var(--gray-50)">
       <div class="font-semibold text-sm mb-1">${g?.name} – Tuần ${r.week}</div>
       <div class="text-xs text-secondary" style="max-height:60px;overflow:hidden">${r.summary}</div>
-      ${r.files?.length?`<div class="text-xs text-muted mt-1">📎 ${r.files.length} file: ${r.files.map(f=>f.name).join(', ')}</div>`:''}
+      ${r.files?.length?`<div class="text-xs text-muted mt-1">${r.files.length} file: ${r.files.map(f=>f.name).join(', ')}</div>`:''}
     </div>`;
   openModal('m-grade');
 };
@@ -502,7 +502,7 @@ window.saveGrade = function(e) {
   if (isNaN(score)||score<0||score>10) { showToast('Điểm phải từ 0 đến 10!', 'error'); return; }
   if (!fb) { showToast('Vui lòng nhập nhận xét!', 'error'); return; }
   DB.updateReport({ id:rid, grade:score, feedback:fb, status:'graded', gradedAt:new Date().toISOString() });
-  showToast('✅ Đã lưu điểm!', 'success');
+  showToast('Đã lưu điểm!', 'success');
   closeModal('m-grade');
   render();
 };
@@ -520,8 +520,8 @@ function renderFileItem(f) {
       <span class="fi-name">${f.name}</span>
       <span class="fi-size">${fmtBytes(f.size || 0)}</span>
       <div style="display:flex;gap:4px;flex-shrink:0;align-items:center">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="viewFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">👁 Xem</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">⬇️ Tải file</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="viewFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">Xem</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">Tải file</button>
       </div>
     </div>`;
 }
@@ -534,9 +534,9 @@ window.viewFileDataUrl = function(encodedName, btn) {
 };
 
 window.viewFileByKey = async function(btn, name, fileKey) {
-  btn.textContent = '⏳'; btn.disabled = true;
+  btn.textContent = ''; btn.disabled = true;
   const dataUrl = await FileStore.get(fileKey);
-  btn.textContent = '👁 Xem'; btn.disabled = false;
+  btn.textContent = 'Xem'; btn.disabled = false;
   if (!dataUrl) { showToast('Không tìm thấy file trong kho lưu trữ!', 'error'); return; }
   viewFileData(name, dataUrl);
 };
@@ -567,7 +567,7 @@ function viewFileData(name, dataUrl) {
     window.open(url, '_blank');
   } else {
     const a = document.createElement('a'); a.href = url; a.download = name; a.click();
-    showToast(`✅ Đang tải ${name}. Mở bằng Office để xem nội dung.`, 'info');
+    showToast(`Đang tải ${name}. Mở bằng Office để xem nội dung.`, 'info');
   }
 }
 </script>

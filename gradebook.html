@@ -31,14 +31,14 @@ function renderGV(el) {
   const dist = {'A+':0,'A':0,'B+':0,'B':0,'C+':0,'C':0,'D+':0,'D':0,'F':0};
   grades.forEach(g=>{ if(g.totalScore!=null) dist[gradeLetterFromScore(g.totalScore)]++; });
   const maxD = Math.max(...Object.values(dist), 1);
-  const avg = grades.length > 0 ? (grades.reduce((s,g)=>s+(g.totalScore||0),0)/grades.length).toFixed(2) : null;
+  const avg = grades.length >0 ? (grades.reduce((s,g)=>s+(g.totalScore||0),0)/grades.length).toFixed(2) : null;
 
   el.innerHTML = `
     <div class="page-header-row">
-      <div><h1>📊 Bảng điểm tổng kết</h1><p class="page-desc">Tổng hợp điểm số các nhóm</p></div>
+      <div><h1>Bảng điểm tổng kết</h1><p class="page-desc">Tổng hợp điểm số các nhóm</p></div>
       <div class="flex gap-2">
-        <button class="btn btn-secondary" onclick="exportExcelAll()">📥 Xuất Excel (.xlsx)</button>
-        <button class="btn btn-primary" onclick="navigate('grading.html')">✍️ Nhập điểm</button>
+        <button class="btn btn-secondary" onclick="exportExcelAll()">Xuất Excel (.xlsx)</button>
+        <button class="btn btn-primary" onclick="navigate('grading.html')">Nhập điểm</button>
       </div>
     </div>
 
@@ -104,7 +104,7 @@ function renderGV(el) {
 
     <!-- Per-student table -->
     <div class="card">
-      <div class="card-header"><div class="card-title">🎓 Điểm chi tiết từng sinh viên</div></div>
+      <div class="card-header"><div class="card-title">Điểm chi tiết từng sinh viên</div></div>
       <div class="table-wrap mt-3">
         <table>
           <thead><tr><th>#</th><th>Sinh viên</th><th>Email</th><th>Vai trò</th><th>Nhóm</th><th>ĐQT</th><th>ĐGK</th><th>ĐCK</th><th>Tổng kết</th><th>Xếp loại</th></tr></thead>
@@ -132,7 +132,7 @@ function renderGV(el) {
 /* ═══ SINH VIÊN ═══ */
 function renderSV(el) {
   const group = DB.groupOfUser(user.id);
-  if (!group) { el.innerHTML='<div class="empty"><div class="empty-icon">👥</div><h3>Chưa có nhóm</h3></div>'; return; }
+  if (!group) { el.innerHTML='<div class="empty"><div class="empty-icon"></div><h3>Chưa có nhóm</h3></div>'; return; }
   const reports = DB.reportsByGroup(group.id);
   const graded = reports.filter(r=>r.status==='graded');
   const avg = graded.length>0?(graded.reduce((s,r)=>s+r.grade,0)/graded.length).toFixed(1):null;
@@ -140,7 +140,7 @@ function renderSV(el) {
   const cls = DB.findClass(group.classId);
 
   el.innerHTML = `
-    <div class="page-header"><h1>🏆 Điểm số – ${group.name}</h1><p class="page-desc">${cls?.name||''}</p></div>
+    <div class="page-header"><h1>Điểm số – ${group.name}</h1><p class="page-desc">${cls?.name||''}</p></div>
     <div class="grid-2">
       <div class="card">
         <div class="card-label">ĐIỂM TỔNG KẾT</div>
@@ -158,7 +158,7 @@ function renderSV(el) {
             </div>
           </div>
           ${grade.note?`<div class="card card-sm" style="background:var(--gray-50)"><div class="text-xs text-muted mb-1">Nhận xét giảng viên</div><div class="text-sm">${grade.note}</div></div>`:''}
-        ` : `<div class="empty" style="padding:32px"><div class="empty-icon">⏳</div><h3>Chưa có điểm tổng kết</h3><p>Giảng viên chưa nhập điểm</p></div>`}
+        ` : `<div class="empty" style="padding:32px"><div class="empty-icon"></div><h3>Chưa có điểm tổng kết</h3><p>Giảng viên chưa nhập điểm</p></div>`}
       </div>
       <div class="card">
         <div class="card-label">ĐIỂM BÁO CÁO TỪNG TUẦN</div>
@@ -182,7 +182,7 @@ function renderSV(el) {
                 <div class="text-sm font-semibold">Tuần ${r.week}</div>
                 <div class="text-xs text-muted">${fmtDate(r.submittedAt)}</div>
               </div>
-              ${r.grade!=null?`<span class="font-black ${scoreClass(r.grade)}" style="font-size:16px">${r.grade}/10</span>`:`<span class="badge badge-warning">⏳ Chờ</span>`}
+              ${r.grade!=null?`<span class="font-black ${scoreClass(r.grade)}" style="font-size:16px">${r.grade}/10</span>`:`<span class="badge badge-warning">Chờ</span>`}
             </div>`).join('')||'<div class="empty" style="padding:20px"><p>Chưa có báo cáo</p></div>'}
         </div>
       </div>
@@ -228,7 +228,7 @@ window.exportExcelAll = function() {
   XLSX.utils.book_append_sheet(wb, ws, 'Bảng điểm');
   const name=(cls?.name||'TatCaLop').replace(/[\\/:*?"<>|]/g,'_');
   XLSX.writeFile(wb, `BangDiem_${name}_${new Date().toISOString().split('T')[0]}.xlsx`);
-  showToast('✅ Đã xuất Excel!','success');
+  showToast('Đã xuất Excel!','success');
 };
 
 render();

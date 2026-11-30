@@ -13,7 +13,7 @@
 <div class="modal-overlay" id="m-product">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <div class="modal-title" id="m-prod-title">📦 Nộp sản phẩm cuối kỳ</div>
+      <div class="modal-title" id="m-prod-title">Nộp sản phẩm cuối kỳ</div>
       <button class="modal-close" onclick="closeModal('m-product')">✕</button>
     </div>
     <form onsubmit="saveProduct(event)">
@@ -47,10 +47,10 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">📎 Đính kèm tài liệu & Slide báo cáo (.docx, .pptx, .pdf, .zip)</label>
+        <label class="form-label">Đính kèm tài liệu & Slide báo cáo (.docx, .pptx, .pdf, .zip)</label>
         <div class="drop-zone" id="prod-drop-zone" onclick="document.getElementById('prod-file-input').click()" style="cursor:pointer">
           <input type="file" id="prod-file-input" multiple accept=".docx,.doc,.pptx,.ppt,.pdf,.xlsx,.zip,.rar" style="display:none" onchange="handleProdFiles(this.files)"/>
-          <div class="dz-icon">📁</div>
+          <div class="dz-icon"></div>
           <div class="dz-text">Kéo thả file Báo cáo (.docx, .pdf) & Slide (.pptx) vào đây hoặc <strong>click để chọn file</strong></div>
           <div class="dz-hint">Hỗ trợ: Word (.docx), PowerPoint (.pptx), PDF (.pdf), Nén (.zip, .rar) · Tối đa 50MB/file</div>
         </div>
@@ -58,7 +58,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-product')">Hủy</button>
-        <button type="submit" class="btn btn-primary">📤 Nộp sản phẩm</button>
+        <button type="submit" class="btn btn-primary">Nộp sản phẩm</button>
       </div>
     </form>
   </div>
@@ -68,7 +68,7 @@
 <div class="modal-overlay" id="m-grade-prod">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title" id="m-gp-title">✍️ Chấm điểm sản phẩm cuối kỳ</div>
+      <div class="modal-title" id="m-gp-title">Chấm điểm sản phẩm cuối kỳ</div>
       <button class="modal-close" onclick="closeModal('m-grade-prod')">✕</button>
     </div>
     <div id="m-gp-preview" style="margin-bottom:14px"></div>
@@ -91,7 +91,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-grade-prod')">Hủy</button>
-        <button type="submit" class="btn btn-success">✅ Lưu điểm cuối kỳ</button>
+        <button type="submit" class="btn btn-success">Lưu điểm cuối kỳ</button>
       </div>
     </form>
   </div>
@@ -116,14 +116,14 @@ function renderGV(el) {
   const groups = cid ? DB.groupsByClass(cid) : DB.groups();
   const products = DB.products();
 
-  const submittedCount = products.filter(p => groups.some(g => g.id === p.groupId)).length;
-  const gradedCount = products.filter(p => groups.some(g => g.id === p.groupId) && p.grade != null).length;
+  const submittedCount = products.filter(p =>groups.some(g =>g.id === p.groupId)).length;
+  const gradedCount = products.filter(p =>groups.some(g =>g.id === p.groupId) && p.grade != null).length;
   const pendingCount = submittedCount - gradedCount;
 
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1>📦 Sản phẩm cuối kỳ</h1>
+        <h1>Sản phẩm cuối kỳ</h1>
         <p class="page-desc">${cls ? cls.name + ' · ' : ''}Theo dõi và chấm điểm sản phẩm hoàn thiện của các nhóm</p>
       </div>
     </div>
@@ -131,37 +131,37 @@ function renderGV(el) {
     <!-- Bộ lọc theo Lớp học -->
     <div class="flex gap-2 mb-4" style="flex-wrap:wrap">
       <button class="btn ${!cid ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="DB.setCurClass('all'); render()">
-        🌐 Tất cả các lớp (${DB.groups().length} nhóm)
+        Tất cả các lớp (${DB.groups().length} nhóm)
       </button>
       ${classes.map(c => `
         <button class="btn ${cid === c.id ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="DB.setCurClass('${c.id}'); render()">
-          🏫 ${c.name} (${DB.groupsByClass(c.id).length} nhóm)
+          ${c.name} (${DB.groupsByClass(c.id).length} nhóm)
         </button>
       `).join('')}
     </div>
 
     <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
       <div class="stat-card">
-        <div class="stat-icon si-black">📦</div>
+        <div class="stat-icon si-black"></div>
         <div><div class="stat-val">${groups.length}</div><div class="stat-lbl">Tổng nhóm</div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-gray">📤</div>
+        <div class="stat-icon si-gray"></div>
         <div><div class="stat-val">${submittedCount}</div><div class="stat-lbl">Đã nộp</div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-white">⏳</div>
-        <div><div class="stat-val" style="${pendingCount > 0 ? 'color:var(--warning)' : ''}">${pendingCount}</div><div class="stat-lbl">Chờ chấm</div></div>
+        <div class="stat-icon si-white"></div>
+        <div><div class="stat-val" style="${pendingCount >0 ? 'color:var(--warning)' : ''}">${pendingCount}</div><div class="stat-lbl">Chờ chấm</div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-gray">✅</div>
+        <div class="stat-icon si-gray"></div>
         <div><div class="stat-val" style="color:var(--success)">${gradedCount}</div><div class="stat-lbl">Đã chấm</div></div>
       </div>
     </div>
 
     <div class="grid-auto">
       ${groups.map(g => {
-        const p = products.find(prod => prod.groupId === g.id);
+        const p = products.find(prod =>prod.groupId === g.id);
         const leader = DB.findUserById(g.leaderId);
         const grade = DB.gradeByGroup(g.id);
 
@@ -175,8 +175,8 @@ function renderGV(el) {
               <div>
                 ${p ? (
                   p.grade != null ?
-                    `<span class="badge badge-success">✅ ${p.grade}/10</span>` :
-                    '<span class="badge badge-warning">⏳ Chờ chấm</span>'
+                    `<span class="badge badge-success">${p.grade}/10</span>` :
+                    '<span class="badge badge-warning">Chờ chấm</span>'
                 ) : '<span class="badge badge-danger">Chưa nộp</span>'}
               </div>
             </div>
@@ -189,20 +189,20 @@ function renderGV(el) {
                 <div class="font-semibold text-xs mb-1">${p.name}</div>
                 <p class="text-xs text-secondary mb-2" style="max-height:55px;overflow:hidden;line-height:1.5">${p.description}</p>
                 <div class="flex gap-2 flex-wrap">
-                  ${p.github ? `<a href="${p.github}" target="_blank" class="chip">🔗 GitHub</a>` : ''}
-                  ${p.demo ? `<a href="${p.demo}" target="_blank" class="chip">🌐 Live Demo</a>` : ''}
-                  ${p.video ? `<a href="${p.video}" target="_blank" class="chip">▶️ Video</a>` : ''}
+                  ${p.github ? `<a href="${p.github}" target="_blank" class="chip">GitHub</a>` : ''}
+                  ${p.demo ? `<a href="${p.demo}" target="_blank" class="chip">Live Demo</a>` : ''}
+                  ${p.video ? `<a href="${p.video}" target="_blank" class="chip">Video</a>` : ''}
                 </div>
                 ${p.files ? renderProductFiles(p.files) : ''}
               </div>
               <div class="text-xs text-muted mb-3">Nộp lúc: ${fmtDateTime(p.submittedAt)}</div>
               <button class="btn ${p.grade != null ? 'btn-secondary' : 'btn-primary'} btn-sm w-full"
                 onclick="openGradeModal('${p.id}', '${g.id}')">
-                ${p.grade != null ? '✏️ Cập nhật điểm' : '✍️ Chấm điểm sản phẩm'}
+                ${p.grade != null ? 'Cập nhật điểm' : 'Chấm điểm sản phẩm'}
               </button>
             ` : `
               <div class="empty" style="padding:24px 0">
-                <div class="empty-icon" style="font-size:28px">📭</div>
+                <div class="empty-icon" style="font-size:28px"></div>
                 <p class="text-xs">Nhóm chưa nộp sản phẩm</p>
               </div>
             `}
@@ -217,23 +217,23 @@ function renderGV(el) {
 function renderGroup(el) {
   const group = DB.groupOfUser(user.id);
   if (!group) {
-    el.innerHTML = '<div class="empty" style="padding:60px"><div class="empty-icon">👥</div><h3>Chưa có nhóm</h3></div>';
+    el.innerHTML = '<div class="empty" style="padding:60px"><div class="empty-icon"></div><h3>Chưa có nhóm</h3></div>';
     return;
   }
 
   const isNT = user.role === 'nhomt' || group.leaderId === user.id;
-  const p = DB.products().find(prod => prod.groupId === group.id);
+  const p = DB.products().find(prod =>prod.groupId === group.id);
   const deadline = '2026-12-15';
   const cls = DB.findClass(group.classId);
 
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1>📦 Sản phẩm cuối kỳ – ${group.name}</h1>
+        <h1>Sản phẩm cuối kỳ – ${group.name}</h1>
         <p class="page-desc">${cls ? cls.name + ' · ' : ''}Hạn nộp sản phẩm & nghiệm thu: ${fmtDate(deadline)}</p>
       </div>
       ${isNT && !p ? `
-        <button class="btn btn-primary" onclick="openProductModal()">📤 Nộp sản phẩm ngay</button>
+        <button class="btn btn-primary" onclick="openProductModal()">Nộp sản phẩm ngay</button>
       ` : ''}
     </div>
 
@@ -241,7 +241,7 @@ function renderGroup(el) {
     <div class="card" style="margin-bottom:20px;background:var(--gray-50);border-color:${p ? 'var(--gray-900)' : 'var(--border)'}">
       <div class="flex items-center justify-between flex-wrap gap-3">
         <div class="flex items-center gap-3">
-          <div style="font-size:32px">${p ? '✅' : '📭'}</div>
+          <div style="font-size:32px">${p ? '' : ''}</div>
           <div>
             <div class="font-bold text-base">${p ? 'Đã nộp sản phẩm cuối kỳ' : 'Chưa nộp sản phẩm'}</div>
             <div class="text-xs text-muted">
@@ -256,7 +256,7 @@ function renderGroup(el) {
                 <div class="text-xs text-muted">Điểm đánh giá cuối kỳ</div>
                 <div class="font-black ${scoreClass(p.grade)}" style="font-size:28px">${p.grade} <span style="font-size:16px">/ 10</span></div>
               </div>
-            ` : '<span class="badge badge-warning" style="font-size:12px;padding:6px 12px">⏳ Đang chờ giảng viên chấm</span>'
+            ` : '<span class="badge badge-warning" style="font-size:12px;padding:6px 12px">Đang chờ giảng viên chấm</span>'
           ) : ''}
         </div>
       </div>
@@ -266,17 +266,17 @@ function renderGroup(el) {
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📋 Thông tin sản phẩm</div>
-            ${isNT ? `<button class="btn btn-secondary btn-sm" onclick="openProductModal('${p.id}')">✏️ Cập nhật</button>` : ''}
+            <div class="card-title">Thông tin sản phẩm</div>
+            ${isNT ? `<button class="btn btn-secondary btn-sm" onclick="openProductModal('${p.id}')">Cập nhật</button>` : ''}
           </div>
           <div style="font-size:16px;font-weight:800;margin-bottom:8px">${p.name}</div>
           <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-bottom:16px;white-space:pre-wrap">${p.description}</p>
 
           <div class="card-label">LIÊN KẾT DỰ ÁN</div>
           <div class="flex gap-2 flex-wrap mb-3">
-            ${p.github ? `<a href="${p.github}" target="_blank" class="btn btn-secondary btn-sm">🔗 GitHub / Source Code</a>` : ''}
-            ${p.demo ? `<a href="${p.demo}" target="_blank" class="btn btn-secondary btn-sm">🌐 Trực tiếp Demo</a>` : ''}
-            ${p.video ? `<a href="${p.video}" target="_blank" class="btn btn-secondary btn-sm">▶️ Video Thuyết trình</a>` : ''}
+            ${p.github ? `<a href="${p.github}" target="_blank" class="btn btn-secondary btn-sm">GitHub / Source Code</a>` : ''}
+            ${p.demo ? `<a href="${p.demo}" target="_blank" class="btn btn-secondary btn-sm">Trực tiếp Demo</a>` : ''}
+            ${p.video ? `<a href="${p.video}" target="_blank" class="btn btn-secondary btn-sm">Video Thuyết trình</a>` : ''}
           </div>
 
           ${p.files ? renderProductFiles(p.files) : ''}
@@ -286,7 +286,7 @@ function renderGroup(el) {
           ${p.grade != null ? `
             <div class="card" style="background:var(--success-bg);border-color:#bbf7d0">
               <div class="card-header">
-                <div class="card-title">🏆 Kết quả chấm điểm cuối kỳ</div>
+                <div class="card-title">Kết quả chấm điểm cuối kỳ</div>
                 <span class="font-black ${scoreClass(p.grade)}" style="font-size:22px">${p.grade}/10</span>
               </div>
               <p style="font-size:13px;color:var(--text-secondary);line-height:1.7;margin-top:6px">${p.feedback || 'Không có nhận xét thêm.'}</p>
@@ -317,13 +317,13 @@ function renderGroup(el) {
       </div>
     ` : `
       <div class="card" style="text-align:center;padding:60px">
-        <div style="font-size:48px;margin-bottom:12px;opacity:0.6">📦</div>
+        <div style="font-size:48px;margin-bottom:12px;opacity:0.6"></div>
         <h3 style="font-size:16px;margin-bottom:6px">Chưa nộp sản phẩm cuối kỳ</h3>
         <p class="text-secondary text-sm mb-4">
           Nhóm trưởng cần điền thông tin hệ thống, link GitHub, link Demo và tài liệu nghiệm thu trước hạn.
         </p>
         ${isNT ? `
-          <button class="btn btn-primary" onclick="openProductModal()">📤 Nộp sản phẩm cuối kỳ ngay</button>
+          <button class="btn btn-primary" onclick="openProductModal()">Nộp sản phẩm cuối kỳ ngay</button>
         ` : `
           <p class="text-xs text-muted">Vui lòng nhắc nhóm trưởng thực hiện việc nộp sản phẩm</p>
         `}
@@ -338,7 +338,7 @@ let pendingProdFiles = [];
 function readFileAsBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onload  = e => resolve(e.target.result);
+    reader.onload  = e =>resolve(e.target.result);
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
@@ -349,8 +349,8 @@ window.handleProdFiles = async function(files) {
   for (const f of Array.from(files)) {
     const ext = f.name.split('.').pop().toLowerCase();
     if (!allowed.includes(ext)) { showToast(`File ${f.name} không được hỗ trợ!`, 'error'); continue; }
-    if (f.size > 50*1024*1024) { showToast(`File ${f.name} quá lớn (>50MB)!`, 'error'); continue; }
-    if (pendingProdFiles.find(p => p.name === f.name)) { showToast(`File ${f.name} đã được thêm!`, 'warning'); continue; }
+    if (f.size >50*1024*1024) { showToast(`File ${f.name} quá lớn (>50MB)!`, 'error'); continue; }
+    if (pendingProdFiles.find(p =>p.name === f.name)) { showToast(`File ${f.name} đã được thêm!`, 'warning'); continue; }
     
     showToast(`Đang đọc file ${f.name}...`, 'info');
     let dataUrl = null;
@@ -395,13 +395,13 @@ function renderProductFiles(files) {
       const parsed = JSON.parse(files);
       arr = Array.isArray(parsed) ? parsed : [{ name: files }];
     } catch {
-      arr = files.split(',').map(s => ({ name: s.trim() })).filter(x => x.name);
+      arr = files.split(',').map(s =>({ name: s.trim() })).filter(x =>x.name);
     }
   }
   if (arr.length === 0) return '';
   return `
     <div class="mt-2 mb-2">
-      <div class="text-xs font-bold text-muted mb-1">📎 TÀI LIỆU & SLIDE BÁO CÁO:</div>
+      <div class="text-xs font-bold text-muted mb-1">TÀI LIỆU & SLIDE BÁO CÁO:</div>
       <div style="display:flex;flex-direction:column;gap:6px">
         ${arr.map(f => {
           const jsonStr = encodeURIComponent(JSON.stringify(f));
@@ -411,8 +411,8 @@ function renderProductFiles(files) {
               <span class="fi-name" style="font-size:12px">${f.name}</span>
               <span class="fi-size">${fmtBytes(f.size || 0)}</span>
               <div style="display:flex;gap:4px;margin-left:auto;align-items:center">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="viewFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">👁 Xem</button>
-                <button type="button" class="btn btn-ghost btn-sm" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">⬇️ Tải file</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="viewFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">Xem</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="downloadFileUnified(JSON.parse(decodeURIComponent('${jsonStr}')))">Tải file</button>
               </div>
             </div>`;
         }).join('')}
@@ -425,7 +425,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dz = document.getElementById('prod-drop-zone');
   if (!dz) return;
   dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
-  dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+  dz.addEventListener('dragleave', () =>dz.classList.remove('drag-over'));
   dz.addEventListener('drop', e => {
     e.preventDefault(); dz.classList.remove('drag-over');
     if (e.dataTransfer && e.dataTransfer.files) handleProdFiles(e.dataTransfer.files);
@@ -433,10 +433,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.openProductModal = function(id = '') {
-  const p = id ? DB.products().find(prod => prod.id === id) : null;
+  const p = id ? DB.products().find(prod =>prod.id === id) : null;
   const group = DB.groupOfUser(user.id);
 
-  document.getElementById('m-prod-title').textContent = p ? '✏️ Cập nhật sản phẩm cuối kỳ' : '📦 Nộp sản phẩm cuối kỳ';
+  document.getElementById('m-prod-title').textContent = p ? 'Cập nhật sản phẩm cuối kỳ' : 'Nộp sản phẩm cuối kỳ';
   document.getElementById('prod-id').value = id;
   document.getElementById('prod-name').value = p?.name || group?.project || '';
   document.getElementById('prod-desc').value = p?.description || group?.description || '';
@@ -453,7 +453,7 @@ window.openProductModal = function(id = '') {
       const parsed = JSON.parse(p.files);
       pendingProdFiles = Array.isArray(parsed) ? parsed : [{ name: p.files }];
     } catch {
-      pendingProdFiles = p.files.split(',').map(s => ({ name: s.trim() })).filter(x => x.name);
+      pendingProdFiles = p.files.split(',').map(s =>({ name: s.trim() })).filter(x =>x.name);
     }
   } else {
     pendingProdFiles = [];
@@ -477,7 +477,7 @@ window.saveProduct = async function(e) {
   if (!name || !desc) { showToast('Vui lòng nhập tên và mô tả sản phẩm!', 'error'); return; }
 
   // Chuẩn bị danh sách file
-  let uploadedFiles = pendingProdFiles.map(f => ({
+  let uploadedFiles = pendingProdFiles.map(f =>({
     name: f.name,
     size: f.size || 0,
     type: f.type || (f.name.split('.').pop().toLowerCase()),
@@ -486,20 +486,20 @@ window.saveProduct = async function(e) {
   }));
 
   // Upload lên server nếu có rawFile
-  const filesToUpload = pendingProdFiles.filter(f => f.rawFile);
-  if (location.protocol.startsWith('http') && filesToUpload.length > 0) {
+  const filesToUpload = pendingProdFiles.filter(f =>f.rawFile);
+  if (location.protocol.startsWith('http') && filesToUpload.length >0) {
     try {
       showToast('Đang tải file đính kèm lên máy chủ...', 'info');
       const fd = new FormData();
-      filesToUpload.forEach(f => fd.append('files', f.rawFile));
+      filesToUpload.forEach(f =>fd.append('files', f.rawFile));
       const res = await fetch('/api/upload', { method: 'POST', body: fd });
       const data = await res.json();
       if (data && data.success && Array.isArray(data.files)) {
         uploadedFiles = uploadedFiles.map(f => {
-          const match = data.files.find(df => df.originalName === f.name);
+          const match = data.files.find(df =>df.originalName === f.name);
           return match ? { ...f, path: match.path } : f;
         });
-        showToast('✅ Tải file lên máy chủ thành công!', 'success');
+        showToast('Tải file lên máy chủ thành công!', 'success');
       }
     } catch (err) {
       console.warn('Server upload failed, using local copy:', err);
@@ -513,10 +513,10 @@ window.saveProduct = async function(e) {
 
   if (id) {
     DB.updateProduct({ id, ...obj });
-    showToast('✅ Đã cập nhật thông tin sản phẩm!', 'success');
+    showToast('Đã cập nhật thông tin sản phẩm!', 'success');
   } else {
     DB.addProduct({ id: uid(), groupId: group.id, ...obj, grade: null, feedback: null, gradedAt: null });
-    showToast('✅ Đã nộp sản phẩm cuối kỳ thành công!', 'success');
+    showToast('Đã nộp sản phẩm cuối kỳ thành công!', 'success');
   }
 
   pendingProdFiles = [];
@@ -525,10 +525,10 @@ window.saveProduct = async function(e) {
 };
 
 window.openGradeModal = function(pid, gid) {
-  const p = DB.products().find(prod => prod.id === pid);
+  const p = DB.products().find(prod =>prod.id === pid);
   const g = DB.findGroup(gid);
 
-  document.getElementById('m-gp-title').textContent = `✍️ Chấm điểm – ${g?.name}`;
+  document.getElementById('m-gp-title').textContent = `Chấm điểm – ${g?.name}`;
   document.getElementById('gp-pid').value = pid;
   document.getElementById('gp-gid').value = gid;
   document.getElementById('gp-score').value = p?.grade ?? '';
@@ -540,9 +540,9 @@ window.openGradeModal = function(pid, gid) {
       <div class="font-bold text-sm mb-1">${p?.name}</div>
       <div class="text-xs text-secondary mb-2">${p?.description}</div>
       <div class="flex gap-2 flex-wrap">
-        ${p?.github ? `<a href="${p.github}" target="_blank" class="chip">🔗 GitHub</a>` : ''}
-        ${p?.demo ? `<a href="${p.demo}" target="_blank" class="chip">🌐 Live Demo</a>` : ''}
-        ${p?.video ? `<a href="${p.video}" target="_blank" class="chip">▶️ Video</a>` : ''}
+        ${p?.github ? `<a href="${p.github}" target="_blank" class="chip">GitHub</a>` : ''}
+        ${p?.demo ? `<a href="${p.demo}" target="_blank" class="chip">Live Demo</a>` : ''}
+        ${p?.video ? `<a href="${p.video}" target="_blank" class="chip">Video</a>` : ''}
       </div>
       ${p?.files ? renderProductFiles(p.files) : ''}
     </div>
@@ -558,7 +558,7 @@ window.saveProductGrade = function(e) {
   const score = parseFloat(document.getElementById('gp-score').value);
   const fb = document.getElementById('gp-fb').value.trim();
 
-  if (isNaN(score) || score < 0 || score > 10) { showToast('Điểm phải từ 0 đến 10!', 'error'); return; }
+  if (isNaN(score) || score < 0 || score >10) { showToast('Điểm phải từ 0 đến 10!', 'error'); return; }
   if (!fb) { showToast('Vui lòng nhập nhận xét!', 'error'); return; }
 
   DB.updateProduct({ id: pid, grade: score, feedback: fb, gradedAt: new Date().toISOString() });
@@ -570,7 +570,7 @@ window.saveProductGrade = function(e) {
   const total = parseFloat((proc * 0.3 + mid * 0.2 + score * 0.5).toFixed(2));
   DB.setGrade({ ...curGrade, groupId: gid, finalScore: score, totalScore: total, gradedBy: user.id, gradedAt: new Date().toISOString() });
 
-  showToast('✅ Đã lưu điểm cuối kỳ và cập nhật tổng kết!', 'success');
+  showToast('Đã lưu điểm cuối kỳ và cập nhật tổng kết!', 'success');
   closeModal('m-grade-prod');
   render();
 };

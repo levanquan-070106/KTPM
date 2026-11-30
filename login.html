@@ -41,7 +41,7 @@
 <body>
   <div class="login-wrap">
     <div class="login-logo">
-      <div class="mark">📐</div>
+      <div class="mark"></div>
       <h1>KTPMUD</h1>
       <p>Hệ thống Quản lý Tiến độ Project · ĐHBK Hà Nội</p>
     </div>
@@ -156,7 +156,7 @@
           return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]/g, ' ').trim().split(/\s+/).filter(Boolean).sort().join(' ');
         }
         const gNorm = normN(googleName);
-        u = DB.users().find(user => normN(user.name) === gNorm);
+        u = DB.users().find(user =>normN(user.name) === gNorm);
         if (u) {
           u.originalEmail = googleEmail;
           DB.updateUser(u);

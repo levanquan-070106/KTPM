@@ -13,7 +13,7 @@
 <div class="modal-overlay" id="m-edit-proj">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title">✏️ Cập nhật thông tin dự án</div>
+      <div class="modal-title">Cập nhật thông tin dự án</div>
       <button class="modal-close" onclick="closeModal('m-edit-proj')">✕</button>
     </div>
     <form onsubmit="saveProjectInfo(event)">
@@ -31,7 +31,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-edit-proj')">Hủy</button>
-        <button type="submit" class="btn btn-primary">💾 Lưu thông tin</button>
+        <button type="submit" class="btn btn-primary">Lưu thông tin</button>
       </div>
     </form>
   </div>
@@ -41,7 +41,7 @@
 <div class="modal-overlay" id="m-create-group">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <div class="modal-title">➕ Tạo nhóm dự án mới</div>
+      <div class="modal-title">Tạo nhóm dự án mới</div>
       <button class="modal-close" onclick="closeModal('m-create-group')">✕</button>
     </div>
     <form onsubmit="createNewGroup(event)">
@@ -64,7 +64,7 @@
         <input id="cg-tech" class="form-control" placeholder="VD: React, Node.js, PostgreSQL..."/>
       </div>
       <div class="form-group">
-        <label class="form-label">👥 Chọn thêm thành viên vào nhóm</label>
+        <label class="form-label">Chọn thêm thành viên vào nhóm</label>
         <div id="cg-members-list" style="max-height:170px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;background:var(--gray-50);display:flex;flex-direction:column;gap:6px">
         </div>
         <div class="form-hint">Bạn sẽ là Nhóm trưởng của nhóm này. Tích chọn các bạn sinh viên khác cùng nhóm.</div>
@@ -75,7 +75,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-create-group')">Hủy</button>
-        <button type="submit" class="btn btn-primary">🚀 Tạo nhóm ngay</button>
+        <button type="submit" class="btn btn-primary">Tạo nhóm ngay</button>
       </div>
     </form>
   </div>
@@ -85,7 +85,7 @@
 <div class="modal-overlay" id="m-add-mem">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title">➕ Thêm thành viên vào nhóm</div>
+      <div class="modal-title">Thêm thành viên vào nhóm</div>
       <button class="modal-close" onclick="closeModal('m-add-mem')">✕</button>
     </div>
     <form onsubmit="addMemberToGroup(event)">
@@ -96,7 +96,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-add-mem')">Hủy</button>
-        <button type="submit" class="btn btn-primary">➕ Thêm vào nhóm</button>
+        <button type="submit" class="btn btn-primary">Thêm vào nhóm</button>
       </div>
     </form>
   </div>
@@ -117,20 +117,20 @@ function render() {
     const allGroups = myCid ? DB.groupsByClass(myCid) : DB.groups();
     el.innerHTML = `
       <div class="card" style="text-align:center;padding:48px 24px;margin-bottom:24px">
-        <div style="font-size:48px;margin-bottom:12px">👥</div>
+        <div style="font-size:48px;margin-bottom:12px"></div>
         <h2 style="font-size:18px;font-weight:800;margin-bottom:6px">Bạn chưa tham gia nhóm dự án nào${myCls ? ' (' + myCls.name + ')' : ''}</h2>
         <p class="text-secondary text-sm" style="max-width:480px;margin:0 auto 20px">
           Bạn có thể tự khởi tạo một nhóm dự án mới (và thêm các bạn cùng lớp), hoặc chọn tham gia vào một nhóm thuộc lớp của bạn bên dưới.
         </p>
         <div class="flex gap-3 justify-center">
-          <button class="btn btn-primary" onclick="openCreateGroupModal()">➕ Tạo nhóm mới & Thêm thành viên</button>
+          <button class="btn btn-primary" onclick="openCreateGroupModal()">Tạo nhóm mới & Thêm thành viên</button>
         </div>
       </div>
 
-      ${allGroups.length > 0 ? `
+      ${allGroups.length >0 ? `
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🔗 Hoặc tham gia nhóm dự án trong lớp ${myCls ? myCls.name : ''} (${allGroups.length} nhóm)</div>
+            <div class="card-title">Hoặc tham gia nhóm dự án trong lớp ${myCls ? myCls.name : ''} (${allGroups.length} nhóm)</div>
           </div>
           <div class="grid-auto">
             ${allGroups.map(g => {
@@ -143,8 +143,8 @@ function render() {
                     <span class="badge badge-gray">${cls?.name || ''}</span>
                   </div>
                   <div class="text-xs font-semibold mb-1 truncate">${g.project}</div>
-                  <div class="text-xs text-muted mb-3">👑 NT: ${leader?.name || '—'} · 👥 ${g.members.length} thành viên</div>
-                  <button class="btn btn-secondary btn-sm w-full" onclick="joinGroup('${g.id}')">🔗 Tham gia nhóm này</button>
+                  <div class="text-xs text-muted mb-3">NT: ${leader?.name || '—'} · ${g.members.length} thành viên</div>
+                  <button class="btn btn-secondary btn-sm w-full" onclick="joinGroup('${g.id}')">Tham gia nhóm này</button>
                 </div>
               `;
             }).join('')}
@@ -158,33 +158,33 @@ function render() {
   const cls = DB.findClass(group.classId);
   const lecturer = cls ? DB.findUserById(cls.lecturerId) : null;
   const leader = DB.findUserById(group.leaderId);
-  const members = group.members.map(id => DB.findUserById(id)).filter(Boolean);
+  const members = group.members.map(id =>DB.findUserById(id)).filter(Boolean);
   const reports = DB.reportsByGroup(group.id);
   const tasks = DB.tasksByGroup(group.id);
   const week = currentWeek(group.classId);
   const isNT = user.role === 'nhomt' || group.leaderId === user.id;
 
-  const submittedReports = reports.filter(r => r.status !== 'draft').length;
-  const gradedReports = reports.filter(r => r.status === 'graded');
-  const avgReportScore = gradedReports.length > 0 ?
-    (gradedReports.reduce((s, r) => s + r.grade, 0) / gradedReports.length).toFixed(1) : null;
+  const submittedReports = reports.filter(r =>r.status !== 'draft').length;
+  const gradedReports = reports.filter(r =>r.status === 'graded');
+  const avgReportScore = gradedReports.length >0 ?
+    (gradedReports.reduce((s, r) =>s + r.grade, 0) / gradedReports.length).toFixed(1) : null;
   const grade = DB.gradeByGroup(group.id);
 
-  const doneTasks = tasks.filter(t => t.status === 'done').length;
-  const taskPct = tasks.length > 0 ? Math.round((doneTasks / tasks.length) * 100) : 0;
+  const doneTasks = tasks.filter(t =>t.status === 'done').length;
+  const taskPct = tasks.length >0 ? Math.round((doneTasks / tasks.length) * 100) : 0;
 
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1>👥 ${group.name} – ${cls ? cls.name : ''}</h1>
+        <h1>${group.name} – ${cls ? cls.name : ''}</h1>
         <p class="page-desc">${cls?.semester || 'Học kỳ 1 · 2026-2027'} · Tuần ${week}/16</p>
       </div>
       <div class="flex gap-2">
         ${isNT ? `
-          <button class="btn btn-secondary" onclick="openAddMemModal()">➕ Thêm thành viên</button>
-          <button class="btn btn-secondary" onclick="openEditProject()">✏️ Sửa đề tài</button>
+          <button class="btn btn-secondary" onclick="openAddMemModal()">Thêm thành viên</button>
+          <button class="btn btn-secondary" onclick="openEditProject()">Sửa đề tài</button>
         ` : ''}
-        <button class="btn btn-primary" onclick="navigate('kanban.html')">⬜ Bảng Kanban</button>
+        <button class="btn btn-primary" onclick="navigate('kanban.html')">Bảng Kanban</button>
       </div>
     </div>
 
@@ -193,7 +193,7 @@ function render() {
       <div class="flex items-start justify-between flex-wrap gap-2 mb-2">
         <div>
           <div style="font-size:18px;font-weight:800;color:var(--text-primary)">${group.project}</div>
-          <div class="chip mt-1">⚙️ ${group.tech || 'Chưa cập nhật công nghệ'}</div>
+          <div class="chip mt-1">${group.tech || 'Chưa cập nhật công nghệ'}</div>
         </div>
         ${grade?.totalScore != null ? `
           <div style="text-align:right">
@@ -232,19 +232,19 @@ function render() {
       <!-- Members List -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">👤 Thành viên nhóm (${members.length})</div>
+          <div class="card-title">Thành viên nhóm (${members.length})</div>
           <div class="flex gap-1">
             ${isNT ? `
-              <button class="btn btn-primary btn-sm" onclick="openAddMemModal()">➕ Thêm TV</button>
-              <button class="btn btn-ghost btn-sm" onclick="navigate('members.html')">Chi tiết ➔</button>
+              <button class="btn btn-primary btn-sm" onclick="openAddMemModal()">Thêm TV</button>
+              <button class="btn btn-ghost btn-sm" onclick="navigate('members.html')">Chi tiết </button>
             ` : ''}
           </div>
         </div>
         <div style="display:flex;flex-direction:column;gap:10px">
           ${members.map(m => {
-            const mTasks = tasks.filter(t => t.assignee === m.id);
-            const mDone = mTasks.filter(t => t.status === 'done').length;
-            const mPct = mTasks.length > 0 ? Math.round((mDone / mTasks.length) * 100) : 0;
+            const mTasks = tasks.filter(t =>t.assignee === m.id);
+            const mDone = mTasks.filter(t =>t.status === 'done').length;
+            const mPct = mTasks.length >0 ? Math.round((mDone / mTasks.length) * 100) : 0;
             const isMemberLeader = m.id === group.leaderId;
 
             return `
@@ -253,7 +253,7 @@ function render() {
                 <div style="flex:1;min-width:0">
                   <div class="flex items-center gap-2">
                     <span class="font-semibold text-sm truncate">${m.name}</span>
-                    ${isMemberLeader ? '<span class="badge badge-gray font-bold">👑 NT</span>' : '<span class="badge badge-outline">SV</span>'}
+                    ${isMemberLeader ? '<span class="badge badge-gray font-bold">NT</span>' : '<span class="badge badge-outline">SV</span>'}
                     ${m.id === user.id ? '<span class="badge badge-black" style="font-size:9px">Bạn</span>' : ''}
                   </div>
                   <div class="text-xs text-muted truncate">${m.email}</div>
@@ -274,13 +274,13 @@ function render() {
       <div style="display:flex;flex-direction:column;gap:16px">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📅 Tiến độ nộp báo cáo 16 tuần</div>
-            <button class="btn btn-ghost btn-sm" onclick="navigate('reports.html')">Xem báo cáo ➔</button>
+            <div class="card-title">Tiến độ nộp báo cáo 16 tuần</div>
+            <button class="btn btn-ghost btn-sm" onclick="navigate('reports.html')">Xem báo cáo </button>
           </div>
           <div class="week-row mt-2">
             ${Array.from({ length: 16 }, (_, i) => {
               const w = i + 1;
-              const r = reports.find(x => x.week === w);
+              const r = reports.find(x =>x.week === w);
               let cls = 'wd-future';
               if (w <= week) {
                 if (!r) cls = 'wd-missing';
@@ -302,12 +302,12 @@ function render() {
 
         <!-- Shortcut Card -->
         <div class="card">
-          <div class="card-title mb-2">⚡ Phím tắt nhanh</div>
+          <div class="card-title mb-2">Phím tắt nhanh</div>
           <div class="flex gap-2 flex-wrap">
-            <button class="btn btn-secondary btn-sm" onclick="navigate('kanban.html')">⬜ Bảng công việc</button>
-            <button class="btn btn-secondary btn-sm" onclick="navigate('reports.html')">📋 Báo cáo tuần</button>
-            <button class="btn btn-secondary btn-sm" onclick="navigate('product.html')">📦 Sản phẩm cuối kỳ</button>
-            <button class="btn btn-secondary btn-sm" onclick="navigate('grades.html')">🏆 Bảng điểm</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('kanban.html')">Bảng công việc</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('reports.html')">Báo cáo tuần</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('product.html')">Sản phẩm cuối kỳ</button>
+            <button class="btn btn-secondary btn-sm" onclick="navigate('grades.html')">Bảng điểm</button>
           </div>
         </div>
       </div>
@@ -318,10 +318,10 @@ function render() {
 // ── Tạo nhóm dự án mới ──
 window.openCreateGroupModal = function() {
   const myCid = DB.userClassId(user);
-  const classes = myCid ? DB.classes().filter(c => c.id === myCid) : DB.classes();
+  const classes = myCid ? DB.classes().filter(c =>c.id === myCid) : DB.classes();
   const cSel = document.getElementById('cg-class');
   cSel.innerHTML = classes.map(c => `<option value="${c.id}">${c.name} (${c.semester})</option>`).join('');
-  cSel.onchange = () => renderCreateGroupStudentList(cSel.value);
+  cSel.onchange = () =>renderCreateGroupStudentList(cSel.value);
 
   renderCreateGroupStudentList(cSel.value);
   openModal('m-create-group');
@@ -331,7 +331,7 @@ function renderCreateGroupStudentList(cid) {
   const allGroups = DB.groups();
   const freeStudents = DB.studentsByClass(cid).filter(u =>
     u.id !== user.id &&
-    !allGroups.some(g => g.members.includes(u.id))
+    !allGroups.some(g =>g.members.includes(u.id))
   );
 
   const listEl = document.getElementById('cg-members-list');
@@ -359,7 +359,7 @@ window.createNewGroup = function(e) {
     return;
   }
 
-  const checkedIds = Array.from(document.querySelectorAll('.cg-mem-cb:checked')).map(cb => cb.value);
+  const checkedIds = Array.from(document.querySelectorAll('.cg-mem-cb:checked')).map(cb =>cb.value);
   const members = [user.id, ...checkedIds];
 
   // Cập nhật user hiện tại thành Nhóm trưởng
@@ -379,7 +379,7 @@ window.createNewGroup = function(e) {
     createdAt: new Date().toISOString()
   });
 
-  showToast(`✅ Đã tạo ${name} thành công với ${members.length} thành viên!`, 'success');
+  showToast(`Đã tạo ${name} thành công với ${members.length} thành viên!`, 'success');
   closeModal('m-create-group');
   location.reload();
 };
@@ -391,7 +391,7 @@ window.joinGroup = function(gid) {
 
   const updated = [...g.members, user.id];
   DB.updateGroup({ id: gid, members: updated });
-  showToast(`✅ Bạn đã tham gia ${g.name}!`, 'success');
+  showToast(`Bạn đã tham gia ${g.name}!`, 'success');
   render();
 };
 
@@ -401,7 +401,7 @@ window.openAddMemModal = function() {
   if (!group) return;
   const allGroups = DB.groups();
   const freeUsers = DB.studentsByClass(group.classId).filter(u =>
-    !allGroups.some(g => g.members.includes(u.id))
+    !allGroups.some(g =>g.members.includes(u.id))
   );
 
   const sel = document.getElementById('am-select');
@@ -419,7 +419,7 @@ window.addMemberToGroup = function(e) {
   if (!group) return;
 
   DB.updateGroup({ id: group.id, members: [...group.members, uidVal] });
-  showToast('✅ Đã thêm thành viên vào nhóm!', 'success');
+  showToast('Đã thêm thành viên vào nhóm!', 'success');
   closeModal('m-add-mem');
   render();
 };
@@ -444,7 +444,7 @@ window.saveProjectInfo = function(e) {
   if (!project) { showToast('Vui lòng nhập tên dự án!', 'error'); return; }
 
   DB.updateGroup({ id: group.id, project, tech, description });
-  showToast('✅ Đã cập nhật thông tin dự án!', 'success');
+  showToast('Đã cập nhật thông tin dự án!', 'success');
   closeModal('m-edit-proj');
   render();
 };

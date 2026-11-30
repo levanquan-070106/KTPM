@@ -13,7 +13,7 @@
 <div class="modal-overlay" id="m-class">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title" id="m-class-title">🏫 Tạo lớp học mới</div>
+      <div class="modal-title" id="m-class-title">Tạo lớp học mới</div>
       <button class="modal-close" onclick="closeModal('m-class')">✕</button>
     </div>
     <form onsubmit="saveClass(event)">
@@ -48,7 +48,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-class')">Hủy</button>
-        <button type="submit" class="btn btn-primary">💾 Lưu lớp học</button>
+        <button type="submit" class="btn btn-primary">Lưu lớp học</button>
       </div>
     </form>
   </div>
@@ -61,7 +61,7 @@
     <p style="font-size:14px;color:var(--text-secondary)">Xóa lớp học này sẽ xóa toàn bộ nhóm và dữ liệu liên quan. Bạn có chắc không?</p>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeModal('m-del')">Hủy</button>
-      <button class="btn btn-danger" id="del-confirm-btn">🗑️ Xóa</button>
+      <button class="btn btn-danger" id="del-confirm-btn">Xóa</button>
     </div>
   </div>
 </div>
@@ -74,23 +74,23 @@ if (user.role !== 'giaovien') navigate('dashboard.html');
 
 function render() {
   const el = document.getElementById('page-content');
-  const classes = DB.classes().filter(c => c.lecturerId === user.id);
+  const classes = DB.classes().filter(c =>c.lecturerId === user.id);
 
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1>🏫 Lớp học của tôi</h1>
+        <h1>Lớp học của tôi</h1>
         <p class="page-desc">${classes.length} lớp đang quản lý</p>
       </div>
-      <button class="btn btn-primary" onclick="openClassModal()">➕ Tạo lớp mới</button>
+      <button class="btn btn-primary" onclick="openClassModal()">Tạo lớp mới</button>
     </div>
 
-    ${classes.length === 0 ? `<div class="empty" style="padding:60px"><div class="empty-icon">🏫</div><h3>Chưa có lớp học</h3><p>Hãy tạo lớp học đầu tiên của bạn</p><button class="btn btn-primary mt-3" onclick="openClassModal()">➕ Tạo lớp ngay</button></div>` :
+    ${classes.length === 0 ? `<div class="empty" style="padding:60px"><div class="empty-icon"></div><h3>Chưa có lớp học</h3><p>Hãy tạo lớp học đầu tiên của bạn</p><button class="btn btn-primary mt-3" onclick="openClassModal()">Tạo lớp ngay</button></div>` :
     `<div class="grid-auto">
       ${classes.map(cls => {
         const groups = DB.groupsByClass(cls.id);
         const totalSV = groups.reduce((s,g)=>s+g.members.length,0);
-        const reports = DB.reports().filter(r => groups.some(g=>g.id===r.groupId));
+        const reports = DB.reports().filter(r =>groups.some(g=>g.id===r.groupId));
         const pending = reports.filter(r=>r.status==='submitted').length;
         const isCur = DB.curClassId() === cls.id;
 
@@ -128,8 +128,8 @@ function render() {
             <button class="btn btn-primary btn-sm" style="flex:1" onclick="switchClass('${cls.id}');navigate('dashboard.html')">
               ${isCur?'✓ Đang xem':'Chuyển sang lớp này'}
             </button>
-            <button class="btn btn-secondary btn-sm" onclick="openClassModal('${cls.id}')">✏️</button>
-            <button class="btn btn-danger btn-sm" onclick="confirmDelete('${cls.id}')">🗑️</button>
+            <button class="btn btn-secondary btn-sm" onclick="openClassModal('${cls.id}')">Sửa</button>
+            <button class="btn btn-danger btn-sm" onclick="confirmDelete('${cls.id}')">Xóa</button>
           </div>
         </div>`;
       }).join('')}
@@ -138,7 +138,7 @@ function render() {
 
 window.openClassModal = function(id='') {
   const cls = id ? DB.findClass(id) : null;
-  document.getElementById('m-class-title').textContent = cls ? '✏️ Sửa lớp học' : '🏫 Tạo lớp học mới';
+  document.getElementById('m-class-title').textContent = cls ? 'Sửa lớp học' : 'Tạo lớp học mới';
   document.getElementById('cls-id').value = id;
   document.getElementById('cls-name').value = cls?.name || '';
   document.getElementById('cls-code').value = cls?.code || '';
@@ -166,12 +166,12 @@ window.saveClass = function(e) {
   };
   if (id) {
     DB.updateClass({id, ...obj});
-    showToast('✅ Đã cập nhật lớp học!', 'success');
+    showToast('Đã cập nhật lớp học!', 'success');
   } else {
     const newId = uid();
     DB.addClassroom({id: newId, ...obj, createdAt: new Date().toISOString()});
     if (!DB.curClassId()) DB.setCurClass(newId);
-    showToast('✅ Đã tạo lớp học mới!', 'success');
+    showToast('Đã tạo lớp học mới!', 'success');
   }
   closeModal('m-class');
   render();
@@ -185,7 +185,7 @@ window.confirmDelete = function(id) {
       if (remaining[0]) DB.setCurClass(remaining[0].id);
       else localStorage.removeItem('ktpmud_cur_class');
     }
-    showToast('✅ Đã xóa lớp học!', 'success');
+    showToast('Đã xóa lớp học!', 'success');
     closeModal('m-del');
     render();
   };

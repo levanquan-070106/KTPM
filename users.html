@@ -30,7 +30,7 @@
 <div class="modal-overlay" id="m-user">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title" id="m-user-title">➕ Thêm tài khoản</div>
+      <div class="modal-title" id="m-user-title">Thêm tài khoản</div>
       <button class="modal-close" onclick="closeModal('m-user')">✕</button>
     </div>
     <form onsubmit="saveUser(event)">
@@ -61,9 +61,9 @@
         <div class="form-group">
           <label class="form-label">Vai trò <span class="form-required">*</span></label>
           <select id="u-role" class="form-control" onchange="toggleRoleFields(this.value)" required>
-            <option value="sinhvien">🎓 Sinh viên</option>
-            <option value="nhomt">👑 Nhóm trưởng</option>
-            <option value="giaovien">👨‍🏫 Giảng viên</option>
+            <option value="sinhvien">Sinh viên</option>
+            <option value="nhomt">Nhóm trưởng</option>
+            <option value="giaovien">Giảng viên</option>
           </select>
         </div>
       </div>
@@ -71,12 +71,12 @@
       <!-- Chọn Lớp học & Nhóm dự án (dành cho Sinh viên / Nhóm trưởng) -->
       <div class="form-row" id="u-class-group-wrap">
         <div class="form-group">
-          <label class="form-label">🏫 Thuộc Lớp học <span class="form-required">*</span></label>
+          <label class="form-label">Thuộc Lớp học <span class="form-required">*</span></label>
           <select id="u-class" class="form-control" onchange="onUserClassChange(this.value)">
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">👥 Phân vào nhóm (cùng lớp)</label>
+          <label class="form-label">Phân vào nhóm (cùng lớp)</label>
           <select id="u-group" class="form-control">
             <option value="">-- Chưa phân nhóm --</option>
           </select>
@@ -85,7 +85,7 @@
 
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-user')">Hủy</button>
-        <button type="submit" class="btn btn-primary">💾 Lưu tài khoản</button>
+        <button type="submit" class="btn btn-primary">Lưu tài khoản</button>
       </div>
     </form>
   </div>
@@ -95,7 +95,7 @@
 <div class="modal-overlay" id="m-import">
   <div class="modal" style="max-width:760px;width:95%">
     <div class="modal-header">
-      <div class="modal-title">📥 Import tài khoản từ file Excel</div>
+      <div class="modal-title">Import tài khoản từ file Excel</div>
       <button class="modal-close" onclick="closeModal('m-import')">✕</button>
     </div>
     <div style="padding:0 4px">
@@ -103,18 +103,18 @@
       <!-- Bước 1: Chọn lớp & Upload file -->
       <div id="import-step1">
         <div class="form-group" style="margin-bottom:16px">
-          <label class="form-label">🏫 Thêm tài khoản vào lớp học <span class="form-required">*</span></label>
+          <label class="form-label">Thêm tài khoản vào lớp học <span class="form-required">*</span></label>
           <select id="import-class" class="form-control" style="max-width:340px">
           </select>
         </div>
         <div class="form-group">
           <label class="form-label" style="margin-bottom:8px">
-            📄 Chọn file Excel
+            Chọn file Excel
             <span class="form-hint">(.xlsx, .xls – gồm: <strong>Họ và tên</strong>, <strong>MSSV</strong>, <strong>Nhóm/STT nhóm</strong>, <strong>Tên đề tài</strong>)</span>
           </label>
           <div class="drop-zone-xl" id="import-dropzone" onclick="document.getElementById('import-file').click()">
             <input type="file" id="import-file" accept=".xlsx,.xls" onchange="handleImportFile(this.files[0])"/>
-            <div style="font-size:32px;margin-bottom:8px">📊</div>
+            <div style="font-size:32px;margin-bottom:8px"></div>
             <div style="font-weight:600;color:#374151;margin-bottom:4px">Kéo thả file Excel vào đây hoặc click để chọn</div>
             <div style="font-size:12px;color:#9ca3af">Định dạng hỗ trợ: .xlsx, .xls</div>
           </div>
@@ -122,7 +122,7 @@
 
         <!-- Hướng dẫn định dạng file -->
         <div class="card card-sm" style="background:#fffbeb;border-color:#fcd34d;margin-top:12px">
-          <div style="font-weight:600;font-size:12px;margin-bottom:6px;color:#92400e">📋 Định dạng file Excel yêu cầu (có nhóm & đề tài):</div>
+          <div style="font-weight:600;font-size:12px;margin-bottom:6px;color:#92400e">Định dạng file Excel yêu cầu (có nhóm & đề tài):</div>
           <table style="font-size:11px;width:100%;border-collapse:collapse">
             <tr style="background:#fef3c7">
               <th style="padding:4px 8px;border:1px solid #fcd34d;text-align:left">Họ và tên</th>
@@ -144,9 +144,9 @@
             </tr>
           </table>
           <div style="font-size:11px;color:#78350f;margin-top:6px;line-height:1.5">
-            • <strong>Tài khoản & Cập nhật bổ sung:</strong> Hỗ trợ import cả sinh viên <strong>đã có email</strong> lẫn sinh viên <strong>chưa điền email</strong>. Khi bạn cập nhật bổ sung email vào file Excel và import lại, hệ thống sẽ <strong>tự động đối chiếu với danh sách chờ</strong> để ghép và kích hoạt tài khoản đăng nhập ngay!<br/>
-            • <strong>Đăng nhập Google:</strong> Sinh viên dùng Google có email/MSSV/họ tên khớp với danh sách lớp đã import sẽ được tự động cho vào lớp ngay lập tức.<br/>
-            • <strong>Phân quyền & Nhóm:</strong> Người xuất hiện <strong>đầu tiên</strong> trong mỗi nhóm sẽ là <strong>👑 Nhóm trưởng</strong>, các bạn phía sau là <strong>🎓 Thành viên</strong>.
+            • <strong>Tài khoản & Cập nhật bổ sung:</strong>Hỗ trợ import cả sinh viên <strong>đã có email</strong>lẫn sinh viên <strong>chưa điền email</strong>. Khi bạn cập nhật bổ sung email vào file Excel và import lại, hệ thống sẽ <strong>tự động đối chiếu với danh sách chờ</strong>để ghép và kích hoạt tài khoản đăng nhập ngay!<br/>
+            • <strong>Đăng nhập Google:</strong>Sinh viên dùng Google có email/MSSV/họ tên khớp với danh sách lớp đã import sẽ được tự động cho vào lớp ngay lập tức.<br/>
+            • <strong>Phân quyền & Nhóm:</strong>Người xuất hiện <strong>đầu tiên</strong>trong mỗi nhóm sẽ là <strong>Nhóm trưởng</strong>, các bạn phía sau là <strong>Thành viên</strong>.
           </div>
         </div>
       </div>
@@ -183,7 +183,7 @@
       <button type="button" class="btn btn-secondary" id="import-btn-back"
         style="display:none" onclick="resetImport()">← Chọn file khác</button>
       <button type="button" class="btn btn-primary" id="import-btn-confirm"
-        style="display:none" onclick="confirmImport()">✅ Tạo tài khoản hàng loạt</button>
+        style="display:none" onclick="confirmImport()">Tạo tài khoản hàng loạt</button>
     </div>
   </div>
 </div>
@@ -192,7 +192,7 @@
 <div class="modal-overlay" id="m-approve-user">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title">🏫 Phê duyệt sinh viên vào lớp học</div>
+      <div class="modal-title">Phê duyệt sinh viên vào lớp học</div>
       <button class="modal-close" onclick="closeModal('m-approve-user')">✕</button>
     </div>
     <form onsubmit="confirmApproveUser(event)">
@@ -203,7 +203,7 @@
         <div>Mã số sinh viên (MSSV): <strong id="appr-mssv"></strong></div>
         <div>Tài khoản Google: <code id="appr-email" style="background:#fff;padding:2px 6px;border-radius:4px;border:1px solid var(--border);font-family:monospace"></code></div>
         <div class="mt-2" style="padding:10px 12px;background:#fef3c7;border:1px solid #fde68a;border-radius:6px;color:#92400e;font-size:13px">
-          📌 <strong>Nguyện vọng của sinh viên:</strong> Xin vào lớp <strong id="appr-req-class" style="text-decoration:underline"></strong>
+           <strong>Nguyện vọng của sinh viên:</strong>Xin vào lớp <strong id="appr-req-class" style="text-decoration:underline"></strong>
         </div>
       </div>
 
@@ -223,7 +223,7 @@
 
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-approve-user')">Hủy</button>
-        <button type="submit" class="btn btn-primary">✅ Xác nhận duyệt vào lớp</button>
+        <button type="submit" class="btn btn-primary">Xác nhận duyệt vào lớp</button>
       </div>
     </form>
   </div>
@@ -263,14 +263,14 @@ function render() {
     el.innerHTML = `
       <div class="page-header-row">
         <div>
-          <h1>⚙️ Quản lý tài khoản</h1>
+          <h1>Quản lý tài khoản</h1>
           <p class="page-desc" id="page-desc-stats">Đang tải tài khoản...</p>
         </div>
         <div class="flex gap-2">
-          <button class="btn btn-secondary" id="btn-manual-sync" onclick="manualSync()">🔄 Làm mới</button>
-          <button class="btn btn-secondary" onclick="exportCurrentUsers()">📤 Xuất Excel</button>
-          <button class="btn btn-secondary" onclick="openImportModal()">📥 Import từ Excel</button>
-          <button class="btn btn-primary" onclick="openUserModal()">➕ Thêm tài khoản</button>
+          <button class="btn btn-secondary" id="btn-manual-sync" onclick="manualSync()">Làm mới</button>
+          <button class="btn btn-secondary" onclick="exportCurrentUsers()">Xuất Excel</button>
+          <button class="btn btn-secondary" onclick="openImportModal()">Import từ Excel</button>
+          <button class="btn btn-primary" onclick="openUserModal()">Thêm tài khoản</button>
         </div>
       </div>
 
@@ -283,7 +283,7 @@ function render() {
       <div class="card" style="margin-bottom:16px">
         <div class="flex items-center gap-3 flex-wrap">
           <div style="flex:1;min-width:200px">
-            <input class="form-control" id="search-input" placeholder="🔍 Tìm theo họ tên, email, nhóm..." autocomplete="off"/>
+            <input class="form-control" id="search-input" placeholder="Tìm theo họ tên, email, nhóm..." autocomplete="off"/>
           </div>
           <div class="flex gap-2" id="role-filter-wrap"></div>
         </div>
@@ -329,9 +329,9 @@ function updateTableAndFilters() {
   const classes = DB.classes();
 
   const totalAll = users.length;
-  const totalGV = users.filter(u => u.role === 'giaovien').length;
-  const totalNT = users.filter(u => u.role === 'nhomt').length;
-  const totalSV = users.filter(u => u.role === 'sinhvien').length;
+  const totalGV = users.filter(u =>u.role === 'giaovien').length;
+  const totalNT = users.filter(u =>u.role === 'nhomt').length;
+  const totalSV = users.filter(u =>u.role === 'sinhvien').length;
 
   // Cập nhật mô tả & stat cards
   const descEl = document.getElementById('page-desc-stats');
@@ -341,40 +341,40 @@ function updateTableAndFilters() {
   if (statWrap) {
     statWrap.innerHTML = `
       <div class="stat-card">
-        <div class="stat-icon si-black">👥</div>
+        <div class="stat-icon si-black"></div>
         <div><div class="stat-val">${totalAll}</div><div class="stat-lbl">Tổng tài khoản</div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-gray">👨‍🏫</div>
+        <div class="stat-icon si-gray"></div>
         <div><div class="stat-val">${totalGV}</div><div class="stat-lbl">Giảng viên</div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-gray">👑</div>
+        <div class="stat-icon si-gray"></div>
         <div><div class="stat-val">${totalNT}</div><div class="stat-lbl">Nhóm trưởng</div></div>
       </div>
       <div class="stat-card">
-        <div class="stat-icon si-white">🎓</div>
+        <div class="stat-icon si-white"></div>
         <div><div class="stat-val">${totalSV}</div><div class="stat-lbl">Sinh viên</div></div>
       </div>
     `;
   }
 
   // Cập nhật bộ lọc lớp học
-  const unassignedCount = DB.users().filter(u => u.role !== 'giaovien' && !DB.userClassId(u)).length;
+  const unassignedCount = DB.users().filter(u =>u.role !== 'giaovien' && !DB.userClassId(u)).length;
   const cfWrap = document.getElementById('class-filter-wrap');
   if (cfWrap) {
     cfWrap.innerHTML = `
       <button class="btn ${filterClassId === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setClassFilter('all')">
-        🌐 Tất cả các lớp (${totalAll})
+        Tất cả các lớp (${totalAll})
       </button>
       ${classes.map(c => {
         const cnt = DB.studentsByClass(c.id).length;
         return `<button class="btn ${filterClassId === c.id ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setClassFilter('${c.id}')">
-          🏫 ${c.name} (${cnt} SV)
+          ${c.name} (${cnt} SV)
         </button>`;
       }).join('')}
-      <button class="btn ${filterClassId === 'unassigned' ? 'btn-primary' : 'btn-secondary'} btn-sm" style="${unassignedCount > 0 ? 'border-color:var(--warning);color:var(--warning-dark)' : ''}" onclick="setClassFilter('unassigned')">
-        ⏳ Chờ duyệt lớp (${unassignedCount})
+      <button class="btn ${filterClassId === 'unassigned' ? 'btn-primary' : 'btn-secondary'} btn-sm" style="${unassignedCount >0 ? 'border-color:var(--warning);color:var(--warning-dark)' : ''}" onclick="setClassFilter('unassigned')">
+        Chờ duyệt lớp (${unassignedCount})
       </button>
     `;
   }
@@ -395,34 +395,34 @@ function updateTableAndFilters() {
 
   // Đếm trạng thái đăng nhập (theo lớp hiện tại nếu đang chọn lớp)
   const scopeUsers = filterClassId === 'unassigned'
-    ? users.filter(u => u.role !== 'giaovien' && !DB.userClassId(u))
-    : (filterClassId !== 'all' ? users.filter(u => u.role !== 'giaovien' && DB.userClassId(u) === filterClassId) : users.filter(u => u.role !== 'giaovien'));
-  const cntLoggedIn   = scopeUsers.filter(u => getLoginStatus(u) === 'logged_in').length;
-  const cntReadyGmail = scopeUsers.filter(u => getLoginStatus(u) === 'ready_gmail').length;
-  const cntNoGmail    = scopeUsers.filter(u => getLoginStatus(u) === 'no_gmail').length;
+    ? users.filter(u =>u.role !== 'giaovien' && !DB.userClassId(u))
+    : (filterClassId !== 'all' ? users.filter(u =>u.role !== 'giaovien' && DB.userClassId(u) === filterClassId) : users.filter(u =>u.role !== 'giaovien'));
+  const cntLoggedIn   = scopeUsers.filter(u =>getLoginStatus(u) === 'logged_in').length;
+  const cntReadyGmail = scopeUsers.filter(u =>getLoginStatus(u) === 'ready_gmail').length;
+  const cntNoGmail    = scopeUsers.filter(u =>getLoginStatus(u) === 'no_gmail').length;
 
   const lfWrap = document.getElementById('login-filter-wrap');
   if (lfWrap) {
     lfWrap.innerHTML = `
       <span class="text-xs text-muted" style="align-self:center;margin-right:4px">Trạng thái vào hệ thống:</span>
       <button class="btn ${filterLoginStatus === 'all' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setLoginFilter('all')">Tất cả</button>
-      <button class="btn ${filterLoginStatus === 'logged_in' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setLoginFilter('logged_in')">🟢 Đã đăng nhập (${cntLoggedIn})</button>
-      <button class="btn ${filterLoginStatus === 'ready_gmail' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setLoginFilter('ready_gmail')">🔵 Có Gmail - Chưa vào (${cntReadyGmail})</button>
-      <button class="btn ${filterLoginStatus === 'no_gmail' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setLoginFilter('no_gmail')">⚪ Chưa có Gmail (${cntNoGmail})</button>
+      <button class="btn ${filterLoginStatus === 'logged_in' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setLoginFilter('logged_in')">Đã đăng nhập (${cntLoggedIn})</button>
+      <button class="btn ${filterLoginStatus === 'ready_gmail' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setLoginFilter('ready_gmail')">Có Gmail - Chưa vào (${cntReadyGmail})</button>
+      <button class="btn ${filterLoginStatus === 'no_gmail' ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="setLoginFilter('no_gmail')">Chưa có Gmail (${cntNoGmail})</button>
     `;
   }
 
   // Lọc danh sách theo vai trò, lớp học & trạng thái đăng nhập
   if (filterRole !== 'all') {
-    users = users.filter(u => u.role === filterRole);
+    users = users.filter(u =>u.role === filterRole);
   }
   if (filterLoginStatus !== 'all') {
-    users = users.filter(u => getLoginStatus(u) === filterLoginStatus);
+    users = users.filter(u =>getLoginStatus(u) === filterLoginStatus);
   }
   if (filterClassId === 'unassigned') {
-    users = users.filter(u => u.role !== 'giaovien' && !DB.userClassId(u));
+    users = users.filter(u =>u.role !== 'giaovien' && !DB.userClassId(u));
   } else if (filterClassId !== 'all') {
-    users = users.filter(u => u.role === 'giaovien' || DB.userClassId(u) === filterClassId);
+    users = users.filter(u =>u.role === 'giaovien' || DB.userClassId(u) === filterClassId);
   }
   if (searchText) {
     const q = searchText.toLowerCase().trim();
@@ -441,7 +441,7 @@ function updateTableAndFilters() {
   if (!tbody) return;
 
   if (users.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="12"><div class="empty"><div class="empty-icon">👤</div><p>Không tìm thấy tài khoản nào</p></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="12"><div class="empty"><div class="empty-icon"></div><p>Không tìm thấy tài khoản nào</p></div></td></tr>`;
     return;
   }
 
@@ -452,14 +452,14 @@ function updateTableAndFilters() {
     const st = getLoginStatus(u);
     const loginTimeTitle = u.lastLogin ? `Đăng nhập gần nhất: ${new Date(u.lastLogin).toLocaleString('vi-VN')}` : '';
     const statusBadge = u.role === 'giaovien'
-      ? '<span class="badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0">🟢 Đang hoạt động</span>'
+      ? '<span class="badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0">Đang hoạt động</span>'
       : st === 'logged_in'
-      ? `<span class="badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-weight:700" title="${loginTimeTitle}">🟢 Đã đăng nhập</span>`
+      ? `<span class="badge" style="background:#dcfce7;color:#166534;border:1px solid #bbf7d0;font-weight:700" title="${loginTimeTitle}">Đã đăng nhập</span>`
       : st === 'ready_gmail'
-      ? '<span class="badge" style="background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe;font-weight:600" title="Đã có @gmail.com, sẵn sàng đăng nhập Google">🔵 Có Gmail (chưa vào)</span>'
+      ? '<span class="badge" style="background:#dbeafe;color:#1e40af;border:1px solid #bfdbfe;font-weight:600" title="Đã có @gmail.com, sẵn sàng đăng nhập Google">Có Gmail (chưa vào)</span>'
       : st === 'pending'
-      ? '<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:700">⏳ Chờ duyệt</span>'
-      : '<span class="badge" style="background:#f3f4f6;color:#4b5563;border:1px solid #e5e7eb" title="Chưa có @gmail.com, cần bổ sung hoặc SV tự nhập MSSV">⚪ Chưa có Gmail</span>';
+      ? '<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:700">Chờ duyệt</span>'
+      : '<span class="badge" style="background:#f3f4f6;color:#4b5563;border:1px solid #e5e7eb" title="Chưa có @gmail.com, cần bổ sung hoặc SV tự nhập MSSV">Chưa có Gmail</span>';
 
     return `<tr>
       <td class="text-muted">${idx + 1}</td>
@@ -480,10 +480,10 @@ function updateTableAndFilters() {
       <td>
         ${u.role === 'giaovien'
           ? '<span class="text-xs text-muted">Giảng viên</span>'
-          : (cls ? `<span class="badge badge-outline">🏫 ${cls.name}</span>` : 
+          : (cls ? `<span class="badge badge-outline">${cls.name}</span>` : 
              (u.requestedClassId && DB.findClass(u.requestedClassId) 
-               ? `<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:700">⏳ Xin vào: ${DB.findClass(u.requestedClassId).name}</span>`
-               : '<span class="badge badge-warning" style="font-weight:700">⏳ Chờ duyệt lớp</span>'))}
+               ? `<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;font-weight:700">Xin vào: ${DB.findClass(u.requestedClassId).name}</span>`
+               : '<span class="badge badge-warning" style="font-weight:700">Chờ duyệt lớp</span>'))}
       </td>
       <td>${statusBadge}</td>
       <td>
@@ -497,13 +497,13 @@ function updateTableAndFilters() {
       <td>
         <div class="flex gap-1" style="flex-wrap:wrap">
           ${!cls && u.role !== 'giaovien' ? `
-            <button class="btn btn-primary btn-sm" onclick="openApproveModal('${u.id}')" title="Phê duyệt sinh viên vào lớp học">🏫 Duyệt lớp</button>
-            <button class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')" title="Chỉnh sửa thông tin">✏️ Sửa</button>
+            <button class="btn btn-primary btn-sm" onclick="openApproveModal('${u.id}')" title="Phê duyệt sinh viên vào lớp học">Duyệt lớp</button>
+            <button class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')" title="Chỉnh sửa thông tin">Sửa</button>
           ` : `
-            <button class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')">✏️ Sửa</button>
+            <button class="btn btn-secondary btn-sm" onclick="openUserModal('${u.id}')">Sửa</button>
           `}
           ${u.id !== user.id ? `
-            <button class="btn btn-danger btn-sm btn-icon-sm" onclick="delUser('${u.id}')" title="Xóa tài khoản">🗑️</button>
+            <button class="btn btn-danger btn-sm btn-icon-sm" onclick="delUser('${u.id}')" title="Xóa tài khoản">Xóa</button>
           ` : ''}
         </div>
       </td>
@@ -513,13 +513,13 @@ function updateTableAndFilters() {
 
 window.manualSync = async function() {
   const btn = document.getElementById('btn-manual-sync');
-  if (btn) btn.innerHTML = '⏳ Đang tải...';
+  if (btn) btn.innerHTML = 'Đang tải...';
   if (typeof window.syncFromSQLite === 'function') {
     await window.syncFromSQLite();
   }
   updateTableAndFilters();
-  if (btn) btn.innerHTML = '🔄 Làm mới';
-  showToast('✅ Đã đồng bộ tài khoản mới nhất từ hệ thống!', 'success');
+  if (btn) btn.innerHTML = 'Làm mới';
+  showToast('Đã đồng bộ tài khoản mới nhất từ hệ thống!', 'success');
 };
 
 window.openApproveModal = function(uidVal) {
@@ -572,7 +572,7 @@ window.confirmApproveUser = function(e) {
   // Gỡ khỏi nhóm cũ nếu nhóm cũ khác nhóm mới chọn
   const curGrp = DB.groupOfUser(uid);
   if (curGrp && curGrp.id !== groupId) {
-    DB.updateGroup({ id: curGrp.id, members: curGrp.members.filter(m => m !== uid) });
+    DB.updateGroup({ id: curGrp.id, members: curGrp.members.filter(m =>m !== uid) });
   }
 
   // Nếu chọn nhóm, thêm sinh viên vào nhóm
@@ -585,7 +585,7 @@ window.confirmApproveUser = function(e) {
   }
 
   closeModal('m-approve-user');
-  showToast(`✅ Đã phê duyệt sinh viên ${u.name} vào lớp ${clsName}!`, 'success');
+  showToast(`Đã phê duyệt sinh viên ${u.name} vào lớp ${clsName}!`, 'success');
   updateTableAndFilters();
 };
 
@@ -614,7 +614,7 @@ window.onUserClassChange = function(classId, selectedGroupId = '') {
 
 window.openUserModal = function(uidVal = '') {
   const u = uidVal ? DB.findUserById(uidVal) : null;
-  document.getElementById('m-user-title').textContent = u ? '✏️ Sửa tài khoản' : '➕ Thêm tài khoản mới';
+  document.getElementById('m-user-title').textContent = u ? 'Sửa tài khoản' : 'Thêm tài khoản mới';
   document.getElementById('u-id').value = uidVal;
   document.getElementById('u-name').value = u?.name || '';
   document.getElementById('u-email').value = u?.email || '';
@@ -654,7 +654,7 @@ window.saveUser = function(e) {
 
   // Kiểm tra trùng email (chỉ so khớp chính xác với user khác, không dùng fuzzy matching)
   const normEmail = email.toLowerCase();
-  const exist = DB.users().find(u => u.email && u.email.toLowerCase() === normEmail && u.id !== id);
+  const exist = DB.users().find(u =>u.email && u.email.toLowerCase() === normEmail && u.id !== id);
   if (exist) {
     showToast('Email này đã được sử dụng bởi tài khoản khác!', 'error');
     return;
@@ -665,19 +665,19 @@ window.saveUser = function(e) {
     const upd = { id, name, email, role, classId, mssv: mssv || null, originalEmail: originalEmail || null };
     if (pwd) upd.password = pwd;
     DB.updateUser(upd);
-    showToast('✅ Đã cập nhật tài khoản!', 'success');
+    showToast('Đã cập nhật tài khoản!', 'success');
   } else {
     if (!pwd) { showToast('Vui lòng nhập mật khẩu cho tài khoản mới!', 'error'); return; }
     finalId = uid();
     DB.addUser({ id: finalId, name, email, password: pwd, role, classId, mssv: mssv || null, originalEmail: originalEmail || null });
-    showToast('✅ Đã thêm tài khoản mới vào lớp!', 'success');
+    showToast('Đã thêm tài khoản mới vào lớp!', 'success');
   }
 
   // Xử lý phân vào nhóm
   if (role !== 'giaovien') {
     const curGrp = DB.groupOfUser(finalId);
     if (curGrp && curGrp.id !== targetGid) {
-      DB.updateGroup({ id: curGrp.id, members: curGrp.members.filter(m => m !== finalId) });
+      DB.updateGroup({ id: curGrp.id, members: curGrp.members.filter(m =>m !== finalId) });
     }
     if (targetGid) {
       const targetGrp = DB.findGroup(targetGid);
@@ -698,7 +698,7 @@ window.delUser = function(id) {
   const u = DB.findUserById(id);
   if (!confirm(`Xóa tài khoản ${u?.name || ''}?`)) return;
   DB.deleteUser(id);
-  showToast('✅ Đã xóa tài khoản!', 'success');
+  showToast('Đã xóa tài khoản!', 'success');
   render();
 };
 
@@ -760,7 +760,7 @@ window.handleImportFile = function(file) {
               }
             }
           });
-          if (count > maxGmails) {
+          if (count >maxGmails) {
             maxGmails = count;
             targetSheet = sName;
             raw = sRaw;
@@ -891,7 +891,7 @@ window.handleImportFile = function(file) {
             (mssv && u.mssv && u.mssv === mssv) ||
             (targetNorm && normImportName(u.name) === targetNorm && (!mssv || !u.mssv || u.mssv === mssv))
           ));
-          const matchedInClass = allUsers.find(u => DB.userClassId(u) && u.role !== 'giaovien' && (
+          const matchedInClass = allUsers.find(u =>DB.userClassId(u) && u.role !== 'giaovien' && (
             (email && ((u.email && u.email.toLowerCase() === email) || (u.originalEmail && u.originalEmail.toLowerCase() === email))) ||
             (mssv && u.mssv && u.mssv === mssv) ||
             (targetClassId && u.classId === targetClassId && targetNorm && normImportName(u.name) === targetNorm)
@@ -948,20 +948,20 @@ window.handleImportFile = function(file) {
 
 function renderImportPreview(noEmailCount = 0) {
   const newCount     = importRows.filter(r => !r.exists && !r.matchPending).length;
-  const dupCount     = importRows.filter(r => r.exists).length;
-  const pendingCount = importRows.filter(r => r.matchPending).length;
-  const uniqueGroups = new Set(importRows.map(r => r.groupName).filter(Boolean));
-  const leaderCount  = importRows.filter(r => r.role === 'nhomt').length;
+  const dupCount     = importRows.filter(r =>r.exists).length;
+  const pendingCount = importRows.filter(r =>r.matchPending).length;
+  const uniqueGroups = new Set(importRows.map(r =>r.groupName).filter(Boolean));
+  const leaderCount  = importRows.filter(r =>r.role === 'nhomt').length;
 
   // Summary
   document.getElementById('import-summary').innerHTML = `
     <div class="is-item"><strong>${importRows.length}</strong>Sinh viên trong file</div>
-    ${noEmailCount > 0 ? `<div class="is-item" style="color:#d97706"><strong>${noEmailCount}</strong>Chưa có email (vẫn import vào lớp)</div>` : ''}
-    ${pendingCount > 0 ? `<div class="is-item" style="color:#7c3aed"><strong>${pendingCount}</strong>Khớp SV đang chờ duyệt</div>` : ''}
+    ${noEmailCount >0 ? `<div class="is-item" style="color:#d97706"><strong>${noEmailCount}</strong>Chưa có email (vẫn import vào lớp)</div>` : ''}
+    ${pendingCount >0 ? `<div class="is-item" style="color:#7c3aed"><strong>${pendingCount}</strong>Khớp SV đang chờ duyệt</div>` : ''}
     <div class="is-item" style="color:#15803d"><strong>${newCount}</strong>Tài khoản mới sẽ tạo</div>
     <div class="is-item" style="color:#2563eb"><strong>${uniqueGroups.size}</strong>Nhóm sẽ tạo/phân vào</div>
     <div class="is-item" style="color:#b45309"><strong>${leaderCount}</strong>Nhóm trưởng (người đầu tiên)</div>
-    ${dupCount > 0 ? `<div class="is-item" style="color:#dc2626"><strong>${dupCount}</strong>Đã có trong lớp (cập nhật)</div>` : ''}
+    ${dupCount >0 ? `<div class="is-item" style="color:#dc2626"><strong>${dupCount}</strong>Đã có trong lớp (cập nhật)</div>` : ''}
   `;
 
   // Table
@@ -973,11 +973,11 @@ function renderImportPreview(noEmailCount = 0) {
       <td style="font-family:monospace">${r.email ? r.email : (r.pendingEmail ? `<span style="color:#7c3aed" title="Lấy từ tài khoản Google đang chờ">${r.pendingEmail}</span>` : '<span style="color:#d97706;font-style:italic">Chưa có email</span>')}</td>
       <td>${r.groupName ? `<span class="chip font-bold">${r.groupName}</span>` : '<span class="text-muted">—</span>'}</td>
       <td>${r.role === 'nhomt'
-        ? '<span class="badge badge-black">👑 Nhóm trưởng</span>'
-        : '<span class="badge badge-outline">🎓 Thành viên</span>'}</td>
+        ? '<span class="badge badge-black">Nhóm trưởng</span>'
+        : '<span class="badge badge-outline">Thành viên</span>'}</td>
       <td style="font-size:11px;max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${r.projectName}">${r.projectName || '—'}</td>
       <td>${r.matchPending
-        ? '<span class="badge-new" style="background:#ede9fe;color:#6d28d9">⚡ Khớp chờ duyệt</span>'
+        ? '<span class="badge-new" style="background:#ede9fe;color:#6d28d9">Khớp chờ duyệt</span>'
         : (r.exists ? '<span class="badge-dup">Cập nhật</span>' : '<span class="badge-new">Mới</span>')}</td>
     </tr>
   `).join('');
@@ -985,7 +985,7 @@ function renderImportPreview(noEmailCount = 0) {
   document.getElementById('import-step1').style.display = 'none';
   document.getElementById('import-step2').style.display = '';
   document.getElementById('import-btn-back').style.display = '';
-  document.getElementById('import-btn-confirm').style.display = importRows.length > 0 ? '' : 'none';
+  document.getElementById('import-btn-confirm').style.display = importRows.length >0 ? '' : 'none';
 }
 
 window.confirmImport = function() {
@@ -1006,7 +1006,7 @@ window.confirmImport = function() {
     const allUsers = DB.users();
     const targetNorm = normImportName(r.name);
 
-    const userInClass = allUsers.find(u => DB.userClassId(u) && u.role !== 'giaovien' && (
+    const userInClass = allUsers.find(u =>DB.userClassId(u) && u.role !== 'giaovien' && (
       (r.email && ((u.email && u.email.toLowerCase() === r.email.toLowerCase()) || (u.originalEmail && u.originalEmail.toLowerCase() === r.email.toLowerCase()))) ||
       (r.mssv && u.mssv && u.mssv === r.mssv) ||
       (u.classId === classId && targetNorm && normImportName(u.name) === targetNorm)
@@ -1021,7 +1021,7 @@ window.confirmImport = function() {
     let finalEmail = r.email;
 
     if (userInClass && pendingUser && userInClass.id !== pendingUser.id) {
-      // Cả 2 đều tồn tại (VD: trước đó import chưa có email, SV đã đăng nhập Google tạo bản ghi chờ) -> Gộp và kích hoạt!
+      // Cả 2 đều tồn tại (VD: trước đó import chưa có email, SV đã đăng nhập Google tạo bản ghi chờ) ->Gộp và kích hoạt!
       const googleEmail = r.email || pendingUser.originalEmail || pendingUser.email;
       DB.deleteUser(pendingUser.id);
       const updEmail = (userInClass.email && userInClass.email.endsWith('@noemail.local')) ? googleEmail : userInClass.email;
@@ -1038,7 +1038,7 @@ window.confirmImport = function() {
       finalEmail = googleEmail;
       matchedPendingCount++;
     } else if (pendingUser) {
-      // SV đã đăng nhập Google và nằm trong hàng chờ -> Cập nhật lớp, MSSV, vai trò để vào hệ thống ngay!
+      // SV đã đăng nhập Google và nằm trong hàng chờ ->Cập nhật lớp, MSSV, vai trò để vào hệ thống ngay!
       const googleEmail = r.email || pendingUser.originalEmail || pendingUser.email;
       DB.updateUser({
         id:               pendingUser.id,
@@ -1128,12 +1128,12 @@ window.confirmImport = function() {
 
   Object.values(groupsMap).forEach(gInfo => {
     // Nếu leaderId chưa có (do không có ai role 'nhomt'), chọn người đầu tiên làm nhóm trưởng
-    if (!gInfo.leaderId && gInfo.members.length > 0) {
+    if (!gInfo.leaderId && gInfo.members.length >0) {
       gInfo.leaderId = gInfo.members[0];
       DB.updateUser({ id: gInfo.leaderId, role: 'nhomt' });
     }
 
-    const existGrp = existingClassGroups.find(eg => eg.name.toLowerCase() === gInfo.name.toLowerCase());
+    const existGrp = existingClassGroups.find(eg =>eg.name.toLowerCase() === gInfo.name.toLowerCase());
     if (existGrp) {
       // Cập nhật nhóm đã có: gộp thành viên, cập nhật đề tài và nhóm trưởng
       const mergedMembers = Array.from(new Set([...existGrp.members, ...gInfo.members]));
@@ -1164,8 +1164,8 @@ window.confirmImport = function() {
   // Xuất file Excel danh sách tài khoản vừa tạo & phân nhóm
   exportAccountsExcel(createdList, cls?.name || 'DanhSach');
 
-  const pendingMsg = matchedPendingCount > 0 ? ` (đã tự động kích hoạt ${matchedPendingCount} SV chờ duyệt)` : '';
-  showToast(`✅ Đã xử lý ${importRows.length} sinh viên${pendingMsg}, tạo/gán ${Object.keys(groupsMap).length} nhóm và xuất file Excel!`, 'success');
+  const pendingMsg = matchedPendingCount >0 ? ` (đã tự động kích hoạt ${matchedPendingCount} SV chờ duyệt)` : '';
+  showToast(`Đã xử lý ${importRows.length} sinh viên${pendingMsg}, tạo/gán ${Object.keys(groupsMap).length} nhóm và xuất file Excel!`, 'success');
   closeModal('m-import');
   render();
 };
@@ -1208,18 +1208,18 @@ function exportAccountsExcel(list, className) {
 window.exportCurrentUsers = function() {
   if (!window.XLSX) { showToast('Thư viện XLSX chưa sẵn sàng!', 'error'); return; }
 
-  let users = DB.users().filter(u => u.role !== 'giaovien');
+  let users = DB.users().filter(u =>u.role !== 'giaovien');
   let labelClass = 'TatCaLop';
 
   if (filterClassId !== 'all') {
-    users = users.filter(u => DB.userClassId(u) === filterClassId);
+    users = users.filter(u =>DB.userClassId(u) === filterClassId);
     const cls = DB.findClass(filterClassId);
     labelClass = cls?.name || filterClassId;
   }
 
   if (users.length === 0) { showToast('Không có sinh viên nào để xuất!', 'warning'); return; }
 
-  const roleLabel = r => r === 'nhomt' ? 'Nhóm trưởng' : 'Sinh viên';
+  const roleLabel = r =>r === 'nhomt' ? 'Nhóm trưởng' : 'Sinh viên';
   const wsData = [
     ['STT', 'Họ và tên', 'MSSV', 'Tài khoản (@gmail.com)', 'Email gốc', 'Vai trò', 'Lớp học', 'Số nhóm', 'Tên đề tài', 'Mật khẩu'],
     ...users.map((u, i) => {
@@ -1251,7 +1251,7 @@ window.exportCurrentUsers = function() {
   const now = new Date();
   const dateStr = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}`;
   XLSX.writeFile(wb, `DanhSachTK_${labelClass.replace(/[^a-zA-Z0-9]/g,'_')}_${dateStr}.xlsx`);
-  showToast(`✅ Đã xuất ${users.length} tài khoản ra file Excel!`, 'success');
+  showToast(`Đã xuất ${users.length} tài khoản ra file Excel!`, 'success');
 };
 
 // Drag-and-drop cho import dropzone
@@ -1259,7 +1259,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const dz = document.getElementById('import-dropzone');
   if (!dz) return;
   dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
-  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+  dz.addEventListener('dragleave', () =>dz.classList.remove('drag'));
   dz.addEventListener('drop', e => {
     e.preventDefault(); dz.classList.remove('drag');
     const file = e.dataTransfer.files[0];

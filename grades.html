@@ -24,7 +24,7 @@ function render() {
   const group = DB.groupOfUser(user.id);
 
   if (!group) {
-    el.innerHTML = '<div class="empty" style="padding:60px"><div class="empty-icon">👥</div><h3>Bạn chưa có nhóm</h3></div>';
+    el.innerHTML = '<div class="empty" style="padding:60px"><div class="empty-icon"></div><h3>Bạn chưa có nhóm</h3></div>';
     return;
   }
 
@@ -32,17 +32,17 @@ function render() {
   const lecturer = cls ? DB.findUserById(cls.lecturerId) : null;
   const grade = DB.gradeByGroup(group.id);
   const reports = DB.reportsByGroup(group.id);
-  const gradedReports = reports.filter(r => r.status === 'graded');
-  const avgReports = gradedReports.length > 0 ?
-    (gradedReports.reduce((s, r) => s + r.grade, 0) / gradedReports.length).toFixed(1) : null;
+  const gradedReports = reports.filter(r =>r.status === 'graded');
+  const avgReports = gradedReports.length >0 ?
+    (gradedReports.reduce((s, r) =>s + r.grade, 0) / gradedReports.length).toFixed(1) : null;
 
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1>🏆 Bảng điểm – ${group.name}</h1>
+        <h1>Bảng điểm – ${group.name}</h1>
         <p class="page-desc">${cls ? cls.name + ' · ' : ''}Dự án: ${group.project} · GV: ${lecturer?.name || '—'}</p>
       </div>
-      <button class="btn btn-primary" onclick="exportPersonalExcel()">📥 Xuất bảng điểm (.xlsx)</button>
+      <button class="btn btn-primary" onclick="exportPersonalExcel()">Xuất bảng điểm (.xlsx)</button>
     </div>
 
     <!-- Overview Grade Cards -->
@@ -86,7 +86,7 @@ function render() {
           ` : ''}
         ` : `
           <div class="empty" style="padding:40px 0">
-            <div class="empty-icon">⏳</div>
+            <div class="empty-icon"></div>
             <p>Giảng viên chưa hoàn tất nhập điểm tổng kết</p>
           </div>
         `}
@@ -98,7 +98,7 @@ function render() {
         <div class="flex items-end gap-1" style="height:100px;margin-bottom:12px;border-bottom:1px solid var(--border);padding-bottom:6px">
           ${Array.from({ length: 16 }, (_, i) => {
             const w = i + 1;
-            const r = reports.find(x => x.week === w);
+            const r = reports.find(x =>x.week === w);
             const h = r?.grade != null ? Math.max(12, Math.round((r.grade / 10) * 85)) : 4;
             return `
               <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
@@ -111,8 +111,8 @@ function render() {
         </div>
 
         <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">
-          <div>• <strong>Công thức tính:</strong> ĐQT = 30%, ĐGK = 20%, ĐCK = 50%</div>
-          <div>• <strong>Thang điểm:</strong> A+ (≥9.0), A (≥8.5), B+ (≥8.0), B (≥7.0), C+ (≥6.5), C (≥5.5), D+ (≥5.0), D (≥4.0), F (&lt;4.0)</div>
+          <div>• <strong>Công thức tính:</strong>ĐQT = 30%, ĐGK = 20%, ĐCK = 50%</div>
+          <div>• <strong>Thang điểm:</strong>A+ (≥9.0), A (≥8.5), B+ (≥8.0), B (≥7.0), C+ (≥6.5), C (≥5.5), D+ (≥5.0), D (≥4.0), F (&lt;4.0)</div>
         </div>
       </div>
     </div>
@@ -120,7 +120,7 @@ function render() {
     <!-- Detailed Weekly Table -->
     <div class="card">
       <div class="card-header">
-        <div class="card-title">📋 Chi tiết điểm từng tuần báo cáo</div>
+        <div class="card-title">Chi tiết điểm từng tuần báo cáo</div>
       </div>
       <div class="table-wrap mt-2">
         <table>
@@ -138,7 +138,7 @@ function render() {
           <tbody>
             ${Array.from({ length: 16 }, (_, i) => {
               const w = i + 1;
-              const r = reports.find(x => x.week === w);
+              const r = reports.find(x =>x.week === w);
               return `
                 <tr>
                   <td><span class="badge badge-gray font-bold">Tuần ${w}</span></td>
@@ -147,8 +147,8 @@ function render() {
                   <td>${r?.files?.map(f => `<span class="chip" style="margin:2px">${fileIcon(f.name)} ${f.name}</span>`).join('') || '<span class="text-muted text-xs">—</span>'}</td>
                   <td>
                     ${!r ? '<span class="badge badge-gray">Chưa nộp</span>' :
-                      r.status === 'graded' ? '<span class="badge badge-success">✅ Đã chấm</span>' :
-                      '<span class="badge badge-warning">⏳ Chờ chấm</span>'}
+                      r.status === 'graded' ? '<span class="badge badge-success">Đã chấm</span>' :
+                      '<span class="badge badge-warning">Chờ chấm</span>'}
                   </td>
                   <td>
                     ${r?.grade != null ? `<span class="font-bold ${scoreClass(r.grade)}">${r.grade}/10</span>` : '<span class="text-muted">—</span>'}
@@ -188,13 +188,13 @@ window.exportPersonalExcel = function() {
 
   const weeklyData = Array.from({ length: 16 }, (_, i) => {
     const w = i + 1;
-    const r = reports.find(x => x.week === w);
+    const r = reports.find(x =>x.week === w);
     return {
       'Tuần': `Tuần ${w}`,
       'Trạng thái': r ? (r.status === 'graded' ? 'Đã chấm' : 'Chờ chấm') : 'Chưa nộp',
       'Nội dung': r?.summary || '',
       'Thời gian nộp': r?.submittedAt ? fmtDateTime(r.submittedAt) : '',
-      'File đính kèm': r?.files?.map(f => f.name).join(', ') || '',
+      'File đính kèm': r?.files?.map(f =>f.name).join(', ') || '',
       'Điểm': r?.grade ?? '',
       'Nhận xét của GV': r?.feedback || '',
     };
@@ -212,7 +212,7 @@ window.exportPersonalExcel = function() {
 
   const fileName = `BangDiem_${user.name.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.xlsx`;
   XLSX.writeFile(wb, fileName);
-  showToast('✅ Đã xuất bảng điểm cá nhân ra Excel!', 'success');
+  showToast('Đã xuất bảng điểm cá nhân ra Excel!', 'success');
 };
 
 render();

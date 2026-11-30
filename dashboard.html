@@ -23,8 +23,8 @@ function render() {
 function renderGV(el) {
   const cid = DB.curClassId();
   const cls = cid ? DB.findClass(cid) : null;
-  const myClasses = DB.classes().filter(c => c.lecturerId === user.id);
-  const groups = cid ? DB.groupsByClass(cid) : DB.groups().filter(g => myClasses.some(c=>c.id===g.classId));
+  const myClasses = DB.classes().filter(c =>c.lecturerId === user.id);
+  const groups = cid ? DB.groupsByClass(cid) : DB.groups().filter(g =>myClasses.some(c=>c.id===g.classId));
   const reports = DB.reports();
   const week = currentWeek(cid);
 
@@ -33,28 +33,28 @@ function renderGV(el) {
   const graded  = reports.filter(r=>groups.some(g=>g.id===r.groupId)&&r.status==='graded').length;
   const submitted = reports.filter(r=>groups.some(g=>g.id===r.groupId)).length;
   const expected  = groups.length * week;
-  const rate = expected > 0 ? Math.round(submitted/expected*100) : 0;
+  const rate = expected >0 ? Math.round(submitted/expected*100) : 0;
 
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1 class="page-header" style="margin-bottom:2px">Xin chào, ${user.name.split(' ').pop()}! 👋</h1>
+        <h1 class="page-header" style="margin-bottom:2px">Xin chào, ${user.name.split(' ').pop()}! </h1>
         <p class="text-secondary text-sm">${cls ? cls.name+' · '+cls.semester : 'Tất cả lớp'} · Tuần ${week}/16</p>
       </div>
-      <button class="btn btn-primary" onclick="navigate('classes.html')">🏫 Quản lý lớp học</button>
+      <button class="btn btn-primary" onclick="navigate('classes.html')">Quản lý lớp học</button>
     </div>
 
     <div class="stat-grid">
-      <div class="stat-card"><div class="stat-icon si-black">🏫</div>
+      <div class="stat-card"><div class="stat-icon si-black"></div>
         <div><div class="stat-val">${myClasses.length}</div><div class="stat-lbl">Lớp phụ trách</div></div>
       </div>
-      <div class="stat-card"><div class="stat-icon si-gray">👥</div>
+      <div class="stat-card"><div class="stat-icon si-gray"></div>
         <div><div class="stat-val">${groups.length}</div><div class="stat-lbl">Nhóm dự án</div></div>
       </div>
-      <div class="stat-card"><div class="stat-icon si-gray">🎓</div>
+      <div class="stat-card"><div class="stat-icon si-gray"></div>
         <div><div class="stat-val">${totalSV}</div><div class="stat-lbl">Sinh viên</div></div>
       </div>
-      <div class="stat-card"><div class="stat-icon si-white">📋</div>
+      <div class="stat-card"><div class="stat-icon si-white"></div>
         <div><div class="stat-val">${pending}</div><div class="stat-lbl">BC chờ chấm</div></div>
       </div>
     </div>
@@ -62,10 +62,10 @@ function renderGV(el) {
     <div class="grid-2" style="margin-bottom:20px">
       <div class="card">
         <div class="card-header">
-          <div><div class="card-title">📊 Tiến độ nộp báo cáo – Tuần ${week}</div></div>
+          <div><div class="card-title">Tiến độ nộp báo cáo – Tuần ${week}</div></div>
           <button class="btn btn-sm btn-secondary" onclick="navigate('reports.html')">Xem tất cả</button>
         </div>
-        ${groups.length === 0 ? '<div class="empty"><div class="empty-icon">📭</div><p>Chưa có nhóm nào</p></div>' :
+        ${groups.length === 0 ? '<div class="empty"><div class="empty-icon"></div><p>Chưa có nhóm nào</p></div>' :
           groups.map(g => {
             const r = DB.reportByGroupWeek(g.id, week);
             const allR = DB.reportsByGroup(g.id);
@@ -76,7 +76,7 @@ function renderGV(el) {
                   <span class="font-semibold text-sm">${g.name}</span>
                   <span class="text-muted text-xs" style="margin-left:6px">${g.project.length>30?g.project.slice(0,30)+'…':g.project}</span>
                 </div>
-                ${r ? (r.status==='graded'?'<span class="badge badge-success">✅ Đã chấm</span>':r.status==='submitted'?'<span class="badge badge-warning">⏳ Chờ chấm</span>':'<span class="badge badge-gray">Nháp</span>') : '<span class="badge badge-danger">❌ Chưa nộp</span>'}
+                ${r ? (r.status==='graded'?'<span class="badge badge-success">Đã chấm</span>':r.status==='submitted'?'<span class="badge badge-warning">Chờ chấm</span>':'<span class="badge badge-gray">Nháp</span>') : '<span class="badge badge-danger">Chưa nộp</span>'}
               </div>
               <div class="progress"><div class="progress-bar" style="width:${prog}%"></div></div>
               <div class="text-xs text-muted mt-1">${allR.filter(x=>x.status!=='draft').length}/${week} tuần · ${prog}%</div>
@@ -87,12 +87,12 @@ function renderGV(el) {
       <div style="display:flex;flex-direction:column;gap:16px">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🔔 Hoạt động gần đây</div>
+            <div class="card-title">Thông báo Hoạt động gần đây</div>
           </div>
           ${reports.filter(r=>groups.some(g=>g.id===r.groupId)).slice(-6).reverse().map(r=>{
             const g = DB.findGroup(r.groupId);
             return `<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)">
-              <span style="font-size:18px">${r.status==='graded'?'✅':r.status==='submitted'?'📋':'📝'}</span>
+              <span style="font-size:18px">${r.status==='graded'?'':r.status==='submitted'?'':''}</span>
               <div style="flex:1;min-width:0">
                 <div class="text-sm font-semibold truncate">${g?.name} – Tuần ${r.week}</div>
                 <div class="text-xs text-muted">${fmtDateTime(r.submittedAt)}</div>
@@ -103,7 +103,7 @@ function renderGV(el) {
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">📈 Tỉ lệ nộp báo cáo</div></div>
+          <div class="card-header"><div class="card-title">Tỉ lệ nộp báo cáo</div></div>
           <div style="text-align:center;padding:12px 0">
             <div style="font-size:48px;font-weight:900;color:var(--gray-900)">${rate}<span style="font-size:20px;font-weight:600;color:var(--gray-500)">%</span></div>
             <div class="text-muted text-sm mt-1">${submitted} / ${expected} báo cáo đã nộp</div>
@@ -130,8 +130,8 @@ function renderSV(el) {
           if (curUser && DB.userClassId(curUser)) {
             clearInterval(window._checkApproveTimer);
             window._checkApproveTimer = null;
-            showToast('🎉 Chúc mừng! Thầy đã phê duyệt bạn vào lớp học!', 'success');
-            setTimeout(() => location.reload(), 500);
+            showToast('Chúc mừng! Thầy đã phê duyệt bạn vào lớp học!', 'success');
+            setTimeout(() =>location.reload(), 500);
           }
         }
       }, 4000);
@@ -155,22 +155,22 @@ function renderSV(el) {
       return;
     }
 
-    const classes = DB.classes().filter(c => c.active !== false);
+    const classes = DB.classes().filter(c =>c.active !== false);
     const reqCls = user.requestedClassId ? DB.findClass(user.requestedClassId) : null;
     el.innerHTML = `
       <div class="card" style="max-width:760px;margin:30px auto;padding:36px 28px;text-align:center">
-        <div style="width:68px;height:68px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px">⏳</div>
+        <div style="width:68px;height:68px;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 16px"></div>
         <h2 style="font-size:22px;font-weight:800;color:var(--gray-900);margin-bottom:8px">Tài khoản Google đang chờ xác nhận</h2>
         <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:20px">
-          Xin chào <strong>${user.name}</strong> (<code style="background:var(--gray-100);padding:2px 6px;border-radius:4px;font-family:monospace">${user.email}</code>),<br/>
-          Tài khoản của bạn đã được đăng ký thành công qua Google. Tuy nhiên, bạn <strong>chưa được xác nhận vào Lớp học hoặc Nhóm dự án</strong> nào nên tạm thời chưa thể thực hiện các thao tác trên hệ thống.
+          Xin chào <strong>${user.name}</strong>(<code style="background:var(--gray-100);padding:2px 6px;border-radius:4px;font-family:monospace">${user.email}</code>),<br/>
+          Tài khoản của bạn đã được đăng ký thành công qua Google. Tuy nhiên, bạn <strong>chưa được xác nhận vào Lớp học hoặc Nhóm dự án</strong>nào nên tạm thời chưa thể thực hiện các thao tác trên hệ thống.
         </p>
 
         <!-- Form gửi thông tin xin vào Lớp học -->
         <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;text-align:left;margin-bottom:20px;box-shadow:0 1px 3px rgba(0,0,0,0.05)">
-          <div style="font-weight:700;color:var(--gray-900);margin-bottom:12px;font-size:15px">📝 Đăng ký thông tin xin vào Lớp học:</div>
+          <div style="font-weight:700;color:var(--gray-900);margin-bottom:12px;font-size:15px">Đăng ký thông tin xin vào Lớp học:</div>
           <div id="req-success-msg" style="${reqCls ? '' : 'display:none;'}padding:10px 14px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:6px;color:#065f46;font-size:13px;margin-bottom:14px">
-            ✅ Bạn đã gửi yêu cầu xin vào lớp <strong>${reqCls ? reqCls.name : ''}</strong> (MSSV: <strong>${user.mssv || ''}</strong>). Vui lòng chờ Giảng viên phê duyệt hoặc báo Nhóm trưởng thêm bạn vào nhóm!
+            Bạn đã gửi yêu cầu xin vào lớp <strong>${reqCls ? reqCls.name : ''}</strong>(MSSV: <strong>${user.mssv || ''}</strong>). Vui lòng chờ Giảng viên phê duyệt hoặc báo Nhóm trưởng thêm bạn vào nhóm!
           </div>
           <form onsubmit="submitClassRequest(event)">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
@@ -186,20 +186,20 @@ function renderSV(el) {
               </div>
             </div>
             <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-req">
-              ${reqCls ? '🔄 Cập nhật yêu cầu vào lớp' : '🚀 Gửi yêu cầu xin vào lớp'}
+              ${reqCls ? 'Cập nhật yêu cầu vào lớp' : 'Gửi yêu cầu xin vào lớp'}
             </button>
           </form>
         </div>
 
         <div style="background:var(--gray-50);border:1px solid var(--border);border-radius:var(--radius-md);padding:20px;text-align:left;margin-bottom:24px;font-size:13px;line-height:1.8">
-          <div style="font-weight:700;color:var(--gray-900);margin-bottom:8px">📌 Để kích hoạt tài khoản của bạn, vui lòng:</div>
-          <div style="margin-bottom:6px">1️⃣ <strong>Gửi MSSV & Chọn Lớp ở form trên:</strong> Hệ thống sẽ tự nhận diện nếu MSSV của bạn đã có trong danh sách lớp của Thầy, hoặc gửi thông báo để Thầy duyệt ngay.</div>
-          <div style="margin-bottom:6px">2️⃣ <strong>Nhóm trưởng thêm vào nhóm:</strong> Nhóm trưởng của bạn có thể vào mục <em>Thành viên nhóm</em> và thêm bạn vào nhóm dự án.</div>
-          <div>3️⃣ <strong>Giảng viên duyệt trực tiếp:</strong> Giảng viên có thể vào mục <em>Quản lý tài khoản</em> và bấm duyệt bạn vào lớp học tương ứng.</div>
+          <div style="font-weight:700;color:var(--gray-900);margin-bottom:8px">Để kích hoạt tài khoản của bạn, vui lòng:</div>
+          <div style="margin-bottom:6px">1️⃣ <strong>Gửi MSSV & Chọn Lớp ở form trên:</strong>Hệ thống sẽ tự nhận diện nếu MSSV của bạn đã có trong danh sách lớp của Thầy, hoặc gửi thông báo để Thầy duyệt ngay.</div>
+          <div style="margin-bottom:6px">2️⃣ <strong>Nhóm trưởng thêm vào nhóm:</strong>Nhóm trưởng của bạn có thể vào mục <em>Thành viên nhóm</em>và thêm bạn vào nhóm dự án.</div>
+          <div>3️⃣ <strong>Giảng viên duyệt trực tiếp:</strong>Giảng viên có thể vào mục <em>Quản lý tài khoản</em>và bấm duyệt bạn vào lớp học tương ứng.</div>
         </div>
 
         <div class="flex gap-2 justify-center flex-wrap">
-          <button class="btn btn-secondary" onclick="checkApprovalNow()" id="btn-check-appr">🔄 Kiểm tra duyệt ngay</button>
+          <button class="btn btn-secondary" onclick="checkApprovalNow()" id="btn-check-appr">Kiểm tra duyệt ngay</button>
           <a href="guide.html" class="btn btn-primary">Xem Giới thiệu & Hướng dẫn sử dụng</a>
           <button class="btn btn-secondary" onclick="logout()">Đăng xuất</button>
         </div>
@@ -211,10 +211,10 @@ function renderSV(el) {
   const group = DB.groupOfUser(user.id);
   if (!group) {
     el.innerHTML = `<div class="empty" style="padding:60px">
-      <div class="empty-icon">👥</div>
+      <div class="empty-icon"></div>
       <h3>Bạn chưa tham gia nhóm dự án nào</h3>
       <p>Bạn đã được xếp vào lớp học. Vui lòng tự khởi tạo nhóm dự án mới hoặc nhờ Nhóm trưởng thêm vào nhóm.</p>
-      <button class="btn btn-primary mt-3" onclick="navigate('mygroup.html')">➕ Tạo nhóm mới & Thêm thành viên</button>
+      <button class="btn btn-primary mt-3" onclick="navigate('mygroup.html')">Tạo nhóm mới & Thêm thành viên</button>
     </div>`;
     return;
   }
@@ -224,39 +224,39 @@ function renderSV(el) {
   const week = currentWeek(group.classId);
   const grade = DB.gradeByGroup(group.id);
   const graded = reports.filter(r=>r.status==='graded');
-  const avg = graded.length > 0 ? (graded.reduce((s,r)=>s+r.grade,0)/graded.length).toFixed(1) : null;
+  const avg = graded.length >0 ? (graded.reduce((s,r)=>s+r.grade,0)/graded.length).toFixed(1) : null;
   const myTasks = tasks.filter(t=>t.assignee===user.id);
   const doneTasks = myTasks.filter(t=>t.status==='done').length;
-  const myProgress = myTasks.length > 0 ? Math.round(doneTasks/myTasks.length*100) : 0;
+  const myProgress = myTasks.length >0 ? Math.round(doneTasks/myTasks.length*100) : 0;
   const overdue = myTasks.filter(t=>t.status!=='done'&&t.deadline&&new Date(t.deadline)<new Date()).length;
 
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1 class="page-header" style="margin-bottom:2px">Xin chào, ${user.name.split(' ').pop()}! 👋</h1>
+        <h1 class="page-header" style="margin-bottom:2px">Xin chào, ${user.name.split(' ').pop()}! </h1>
         <p class="text-secondary text-sm">${group.name} · ${cls?.name||''} · Tuần ${week}/16</p>
       </div>
-      ${user.role==='nhomt'?`<button class="btn btn-primary" onclick="navigate('reports.html')">📝 Nộp báo cáo tuần ${week}</button>`:''}
+      ${user.role==='nhomt'?`<button class="btn btn-primary" onclick="navigate('reports.html')">Nộp báo cáo tuần ${week}</button>`:''}
     </div>
 
     <div class="stat-grid">
-      <div class="stat-card"><div class="stat-icon si-black">📋</div>
+      <div class="stat-card"><div class="stat-icon si-black"></div>
         <div><div class="stat-val">${reports.filter(r=>r.status!=='draft').length}/${week}</div><div class="stat-lbl">Báo cáo đã nộp</div></div>
       </div>
-      <div class="stat-card"><div class="stat-icon si-gray">⭐</div>
+      <div class="stat-card"><div class="stat-icon si-gray"></div>
         <div><div class="stat-val">${avg??'—'}</div><div class="stat-lbl">Điểm TB báo cáo</div></div>
       </div>
-      <div class="stat-card"><div class="stat-icon si-gray">✅</div>
+      <div class="stat-card"><div class="stat-icon si-gray"></div>
         <div><div class="stat-val">${doneTasks}/${myTasks.length}</div><div class="stat-lbl">Công việc hoàn thành</div></div>
       </div>
-      <div class="stat-card"><div class="stat-icon si-white" style="${overdue>0?'background:var(--danger-bg)':''}">⚠️</div>
+      <div class="stat-card"><div class="stat-icon si-white" style="${overdue>0?'background:var(--danger-bg)':''}"></div>
         <div><div class="stat-val" style="${overdue>0?'color:var(--danger)':''}">${overdue}</div><div class="stat-lbl">Việc trễ hạn</div></div>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <div class="card-header"><div class="card-title">📅 Tiến độ 16 tuần</div></div>
+        <div class="card-header"><div class="card-title">Tiến độ 16 tuần</div></div>
         <div class="week-row mt-2">
           ${Array.from({length:16},(_,i)=>{
             const w=i+1, r=reports.find(x=>x.week===w);
@@ -280,7 +280,7 @@ function renderSV(el) {
 
       <div style="display:flex;flex-direction:column;gap:16px">
         <div class="card">
-          <div class="card-header"><div class="card-title">🎯 Tiến độ cá nhân</div></div>
+          <div class="card-header"><div class="card-title">Tiến độ cá nhân</div></div>
           <div style="text-align:center;padding:8px 0">
             <div style="font-size:42px;font-weight:900">${myProgress}<span style="font-size:16px;color:var(--gray-500)">%</span></div>
             <div class="text-xs text-muted">${doneTasks}/${myTasks.length} công việc hoàn thành</div>
@@ -289,7 +289,7 @@ function renderSV(el) {
         </div>
 
         <div class="card">
-          <div class="card-header"><div class="card-title">🏆 Điểm số</div></div>
+          <div class="card-header"><div class="card-title">Điểm số</div></div>
           ${grade ? `
             <div class="flex gap-2 mt-1">
               ${[['QT',grade.processScore,'var(--gray-900)'],['GK',grade.midtermScore,'var(--gray-600)'],['CK',grade.finalScore,'var(--gray-400)']].map(([l,v,c])=>`
@@ -317,12 +317,12 @@ window.submitClassRequest = async function(e) {
   if (!mssv || !classId) return;
 
   const btn = document.getElementById('btn-submit-req');
-  if (btn) btn.innerHTML = '⏳ Đang xử lý...';
+  if (btn) btn.innerHTML = 'Đang xử lý...';
 
   // 1. Kiểm tra xem MSSV này có trùng với sinh viên/nhóm trưởng nào đã có trên hệ thống không
-  const allStudents = DB.users().filter(u => u.role !== 'giaovien' && u.id !== user.id);
-  const matchedStudent = allStudents.find(s => s.mssv && s.mssv.trim() === mssv && DB.userClassId(s))
-                      || allStudents.find(s => s.mssv && s.mssv.trim() === mssv);
+  const allStudents = DB.users().filter(u =>u.role !== 'giaovien' && u.id !== user.id);
+  const matchedStudent = allStudents.find(s =>s.mssv && s.mssv.trim() === mssv && DB.userClassId(s))
+                      || allStudents.find(s =>s.mssv && s.mssv.trim() === mssv);
 
   if (matchedStudent) {
     // Tự động gộp / liên kết tài khoản luôn!
@@ -335,8 +335,8 @@ window.submitClassRequest = async function(e) {
       DB.deleteUser(user.id);
     }
     DB.setSession(matchedStudent);
-    showToast(`✅ Đã nhận diện thành công sinh viên ${matchedStudent.name}! Đang chuyển vào lớp...`, 'success');
-    setTimeout(() => location.reload(), 800);
+    showToast(`Đã nhận diện thành công sinh viên ${matchedStudent.name}! Đang chuyển vào lớp...`, 'success');
+    setTimeout(() =>location.reload(), 800);
     return;
   }
 
@@ -344,29 +344,29 @@ window.submitClassRequest = async function(e) {
   const upd = { ...user, mssv, requestedClassId: classId };
   DB.updateUser(upd);
   DB.setSession(upd);
-  showToast('✅ Đã gửi yêu cầu vào lớp thành công! Vui lòng chờ Giảng viên hoặc Nhóm trưởng phê duyệt.', 'success');
+  showToast('Đã gửi yêu cầu vào lớp thành công! Vui lòng chờ Giảng viên hoặc Nhóm trưởng phê duyệt.', 'success');
   const msgEl = document.getElementById('req-success-msg');
   if (msgEl) {
     const cls = DB.findClass(classId);
-    msgEl.innerHTML = `✅ Bạn đã gửi yêu cầu xin vào lớp <strong>${cls ? cls.name : ''}</strong> (MSSV: <strong>${mssv}</strong>). Vui lòng chờ Giảng viên phê duyệt hoặc báo Nhóm trưởng thêm bạn vào nhóm!`;
+    msgEl.innerHTML = `Bạn đã gửi yêu cầu xin vào lớp <strong>${cls ? cls.name : ''}</strong>(MSSV: <strong>${mssv}</strong>). Vui lòng chờ Giảng viên phê duyệt hoặc báo Nhóm trưởng thêm bạn vào nhóm!`;
     msgEl.style.display = 'block';
   }
-  if (btn) btn.innerHTML = '💾 Cập nhật yêu cầu vào lớp';
+  if (btn) btn.innerHTML = 'Cập nhật yêu cầu vào lớp';
 };
 
 window.checkApprovalNow = async function() {
   const btn = document.getElementById('btn-check-appr');
-  if (btn) btn.innerHTML = '⏳ Đang kiểm tra...';
+  if (btn) btn.innerHTML = 'Đang kiểm tra...';
   if (typeof window.syncFromSQLite === 'function') {
     await window.syncFromSQLite();
   }
   const curUser = DB.session();
   if (curUser && DB.userClassId(curUser)) {
-    showToast('🎉 Bạn đã được phê duyệt vào lớp học!', 'success');
-    setTimeout(() => location.reload(), 500);
+    showToast('Bạn đã được phê duyệt vào lớp học!', 'success');
+    setTimeout(() =>location.reload(), 500);
   } else {
     showToast('Tài khoản vẫn đang trong hàng chờ duyệt. Hệ thống sẽ tự động cập nhật ngay khi Thầy duyệt!', 'info');
-    if (btn) btn.innerHTML = '🔄 Kiểm tra duyệt ngay';
+    if (btn) btn.innerHTML = 'Kiểm tra duyệt ngay';
   }
 };
 

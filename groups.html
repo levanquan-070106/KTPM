@@ -13,7 +13,7 @@
 <div class="modal-overlay" id="m-group">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <div class="modal-title" id="m-group-title">➕ Tạo nhóm dự án mới</div>
+      <div class="modal-title" id="m-group-title">Tạo nhóm dự án mới</div>
       <button class="modal-close" onclick="closeModal('m-group')">✕</button>
     </div>
     <form onsubmit="saveGroup(event)">
@@ -50,10 +50,10 @@
       <!-- Chọn thành viên nhóm -->
       <div class="form-group">
         <div class="flex items-center justify-between mb-1">
-          <label class="form-label" id="member-class-label" style="margin-bottom:0">👥 Chọn thành viên trong nhóm</label>
+          <label class="form-label" id="member-class-label" style="margin-bottom:0">Chọn thành viên trong nhóm</label>
           <span class="text-xs text-muted" id="selected-count">0 thành viên đã chọn</span>
         </div>
-        <input type="text" id="member-search" class="form-control mb-2" placeholder="🔍 Tìm nhanh sinh viên trong lớp này..." oninput="filterMemberList(this.value)" style="font-size:12px;padding:6px 10px"/>
+        <input type="text" id="member-search" class="form-control mb-2" placeholder="Tìm nhanh sinh viên trong lớp này..." oninput="filterMemberList(this.value)" style="font-size:12px;padding:6px 10px"/>
         <div id="member-checklist" style="max-height:190px;overflow-y:auto;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px;background:var(--gray-50);display:flex;flex-direction:column;gap:6px">
         </div>
         <div class="form-hint">Chỉ hiển thị sinh viên thuộc lớp học đang chọn. Muốn thêm sinh viên mới vào lớp, vào mục <strong>Tài khoản</strong>.</div>
@@ -66,7 +66,7 @@
 
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-group')">Hủy</button>
-        <button type="submit" class="btn btn-primary">💾 Lưu nhóm dự án</button>
+        <button type="submit" class="btn btn-primary">Lưu nhóm dự án</button>
       </div>
     </form>
   </div>
@@ -76,7 +76,7 @@
 <div class="modal-overlay" id="m-members">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title" id="m-mem-title">👥 Thành viên nhóm</div>
+      <div class="modal-title" id="m-mem-title">Thành viên nhóm</div>
       <button class="modal-close" onclick="closeModal('m-members')">✕</button>
     </div>
     <input type="hidden" id="mem-gid"/>
@@ -84,7 +84,7 @@
 
     <div class="divider"></div>
     <div class="form-group">
-      <label class="form-label">➕ Thêm sinh viên vào nhóm này</label>
+      <label class="form-label">Thêm sinh viên vào nhóm này</label>
       <div class="flex gap-2">
         <select id="mem-add-sel" class="form-control" style="flex:1">
           <option value="">-- Chọn sinh viên --</option>
@@ -104,8 +104,8 @@ if (user.role !== 'giaovien') navigate('dashboard.html');
 function render() {
   const el = document.getElementById('page-content');
   const cid = DB.curClassId();
-  const myClasses = DB.classes().filter(c => c.lecturerId === user.id);
-  const allMyGroups = DB.groups().filter(g => myClasses.some(c => c.id === g.classId));
+  const myClasses = DB.classes().filter(c =>c.lecturerId === user.id);
+  const allMyGroups = DB.groups().filter(g =>myClasses.some(c =>c.id === g.classId));
   const groups = cid ? DB.groupsByClass(cid) : allMyGroups;
   const reports = DB.reports();
   const week = currentWeek();
@@ -121,52 +121,52 @@ function render() {
   el.innerHTML = `
     <div class="page-header-row">
       <div>
-        <h1>👥 Quản lý Nhóm dự án</h1>
+        <h1>Quản lý Nhóm dự án</h1>
         <p class="page-desc">${groups.length} nhóm · ${cid ? (DB.findClass(cid)?.name || '') : 'Tất cả các lớp'}</p>
       </div>
-      <button class="btn btn-primary" onclick="openGroupModal()">➕ Tạo nhóm & Thêm thành viên</button>
+      <button class="btn btn-primary" onclick="openGroupModal()">Tạo nhóm & Thêm thành viên</button>
     </div>
 
     <!-- Bộ lọc nhanh theo Lớp học -->
     <div class="flex gap-2 mb-4" style="flex-wrap:wrap">
       <button class="btn ${!cid ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="switchClass('all')">
-        🌐 Tất cả các lớp (${allMyGroups.length})
+        Tất cả các lớp (${allMyGroups.length})
       </button>
       ${myClasses.map(c => {
         const cnt = DB.groupsByClass(c.id).length;
         return `<button class="btn ${cid === c.id ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="switchClass('${c.id}')">
-          🏫 ${c.name} (${cnt})
+          ${c.name} (${cnt})
         </button>`;
       }).join('')}
     </div>
 
     <div class="stat-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
-      <div class="stat-card"><div class="stat-icon si-black">👥</div><div><div class="stat-val">${groups.length}</div><div class="stat-lbl">Tổng nhóm</div></div></div>
-      <div class="stat-card"><div class="stat-icon si-gray">🎓</div><div><div class="stat-val">${groups.reduce((s,g)=>s+g.members.length,0)}</div><div class="stat-lbl">Sinh viên</div></div></div>
-      <div class="stat-card"><div class="stat-icon si-gray">📋</div><div><div class="stat-val">${reports.filter(r=>groups.some(g=>g.id===r.groupId)&&r.status==='submitted').length}</div><div class="stat-lbl">BC chờ chấm</div></div></div>
-      <div class="stat-card"><div class="stat-icon si-white">🏆</div><div><div class="stat-val">${groups.filter(g=>DB.gradeByGroup(g.id)?.totalScore!=null).length}</div><div class="stat-lbl">Đã có điểm</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-black"></div><div><div class="stat-val">${groups.length}</div><div class="stat-lbl">Tổng nhóm</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-gray"></div><div><div class="stat-val">${groups.reduce((s,g)=>s+g.members.length,0)}</div><div class="stat-lbl">Sinh viên</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-gray"></div><div><div class="stat-val">${reports.filter(r=>groups.some(g=>g.id===r.groupId)&&r.status==='submitted').length}</div><div class="stat-lbl">BC chờ chấm</div></div></div>
+      <div class="stat-card"><div class="stat-icon si-white"></div><div><div class="stat-val">${groups.filter(g=>DB.gradeByGroup(g.id)?.totalScore!=null).length}</div><div class="stat-lbl">Đã có điểm</div></div></div>
     </div>
 
     ${groups.length === 0 ? `
       <div class="empty" style="padding:60px">
-        <div class="empty-icon">👥</div>
+        <div class="empty-icon"></div>
         <h3>Chưa có nhóm dự án nào${cid ? ' trong lớp ' + (DB.findClass(cid)?.name || '') : ''}</h3>
-        <p>${cid && allMyGroups.length > 0
-          ? `Hiện có <strong>${allMyGroups.length} nhóm</strong> đang nằm ở lớp học khác. Bạn có thể bấm xem tất cả các lớp hoặc tạo nhóm mới cho lớp này.`
+        <p>${cid && allMyGroups.length >0
+          ? `Hiện có <strong>${allMyGroups.length} nhóm</strong>đang nằm ở lớp học khác. Bạn có thể bấm xem tất cả các lớp hoặc tạo nhóm mới cho lớp này.`
           : 'Hãy bấm nút bên dưới để tạo nhóm và phân công thành viên'}</p>
         <div class="flex gap-2 justify-center mt-3">
-          ${cid && allMyGroups.length > 0 ? `<button class="btn btn-secondary" onclick="switchClass('all')">🌐 Xem tất cả các lớp (${allMyGroups.length} nhóm)</button>` : ''}
-          <button class="btn btn-primary" onclick="openGroupModal()">➕ Tạo nhóm đầu tiên</button>
+          ${cid && allMyGroups.length >0 ? `<button class="btn btn-secondary" onclick="switchClass('all')">Xem tất cả các lớp (${allMyGroups.length} nhóm)</button>` : ''}
+          <button class="btn btn-primary" onclick="openGroupModal()">Tạo nhóm đầu tiên</button>
         </div>
       </div>
     ` : `
       <div class="grid-auto">
         ${groups.map(g => {
           const leader = DB.findUserById(g.leaderId);
-          const members = g.members.map(id => DB.findUserById(id)).filter(Boolean);
-          const gReps = reports.filter(r => r.groupId === g.id);
-          const submitted = gReps.filter(r => r.status !== 'draft').length;
-          const pending = gReps.filter(r => r.status === 'submitted').length;
+          const members = g.members.map(id =>DB.findUserById(id)).filter(Boolean);
+          const gReps = reports.filter(r =>r.groupId === g.id);
+          const submitted = gReps.filter(r =>r.status !== 'draft').length;
+          const pending = gReps.filter(r =>r.status === 'submitted').length;
           const grade = DB.gradeByGroup(g.id);
           const gWeek = currentWeek(g.classId);
           const prog = Math.min(100, Math.round(submitted / gWeek * 100));
@@ -179,13 +179,13 @@ function render() {
                 <div class="card-subtitle">${cls?.name || ''} · NT: <strong>${leader?.name || 'Chưa chọn'}</strong></div>
               </div>
               <div class="flex gap-1">
-                ${pending > 0 ? `<span class="badge badge-warning" title="${pending} báo cáo tuần của nhóm đang chờ Giảng viên chấm điểm">📋 ${pending} BC chờ chấm</span>` : ''}
+                ${pending >0 ? `<span class="badge badge-warning" title="${pending} báo cáo tuần của nhóm đang chờ Giảng viên chấm điểm">${pending} BC chờ chấm</span>` : ''}
                 ${grade?.totalScore != null ? `<span class="font-black ${scoreClass(grade.totalScore)}">${grade.totalScore}</span>` : ''}
               </div>
             </div>
 
             <div class="text-sm font-semibold mb-1 truncate" title="${g.project}">${g.project}</div>
-            <div class="chip mb-3" style="font-size:11px">⚙️ ${g.tech || 'Chưa cập nhật'}</div>
+            <div class="chip mb-3" style="font-size:11px">${g.tech || 'Chưa cập nhật'}</div>
 
             <!-- Danh sách thành viên hiển thị rõ tên -->
             <div style="background:var(--gray-50);padding:8px 10px;border-radius:var(--radius-sm);margin-bottom:12px">
@@ -196,7 +196,7 @@ function render() {
               <div style="display:flex;flex-wrap:wrap;gap:4px">
                 ${members.map(m => `
                   <span class="chip" style="background:#fff;border:1px solid var(--border);font-size:11px">
-                    ${m.id === g.leaderId ? '👑 ' : ''}${m.name}
+                    ${m.id === g.leaderId ? '' : ''}${m.name}
                   </span>
                 `).join('') || '<span class="text-xs text-muted">Chưa có thành viên</span>'}
               </div>
@@ -208,10 +208,10 @@ function render() {
             <div class="progress mb-3"><div class="progress-bar" style="width:${prog}%"></div></div>
 
             <div class="flex gap-2">
-              <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openGroupModal('${g.id}')">✏️ Sửa nhóm</button>
-              <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openMembersModal('${g.id}')">👥 Thành viên</button>
-              <button class="btn btn-primary btn-sm" onclick="navigate('reports.html')" title="Xem báo cáo">📋</button>
-              <button class="btn btn-danger btn-sm btn-icon-sm" onclick="delGroup('${g.id}')" title="Xóa nhóm">🗑️</button>
+              <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openGroupModal('${g.id}')">Sửa nhóm</button>
+              <button class="btn btn-secondary btn-sm" style="flex:1" onclick="openMembersModal('${g.id}')">Thành viên</button>
+              <button class="btn btn-primary btn-sm" onclick="navigate('reports.html')" title="Xem báo cáo"></button>
+              <button class="btn btn-danger btn-sm btn-icon-sm" onclick="delGroup('${g.id}')" title="Xóa nhóm">Xóa</button>
             </div>
           </div>`;
         }).join('')}
@@ -227,7 +227,7 @@ let selectedMemberIds = new Set();
 window.openGroupModal = function(id = '') {
   currentEditingGroupId = id;
   const g = id ? DB.findGroup(id) : null;
-  document.getElementById('m-group-title').textContent = g ? `✏️ Sửa ${g.name}` : '➕ Tạo nhóm dự án mới';
+  document.getElementById('m-group-title').textContent = g ? `Sửa ${g.name}` : 'Tạo nhóm dự án mới';
   document.getElementById('g-id').value = id;
   document.getElementById('g-name').value = g?.name || '';
   document.getElementById('g-project').value = g?.project || '';
@@ -235,7 +235,7 @@ window.openGroupModal = function(id = '') {
   document.getElementById('g-desc').value = g?.description || '';
   document.getElementById('member-search').value = '';
 
-  const cls = DB.classes().filter(c => c.lecturerId === user.id);
+  const cls = DB.classes().filter(c =>c.lecturerId === user.id);
   const selectedClassId = g?.classId || DB.curClassId() || cls[0]?.id || '';
   const cSel = document.getElementById('g-class');
   cSel.innerHTML = cls.map(c => `<option value="${c.id}" ${c.id === selectedClassId ? 'selected' : ''}>${c.name}</option>`).join('');
@@ -253,7 +253,7 @@ window.onModalClassChange = function(classId) {
 function populateModalStudentsByClass(classId, defaultLeaderId = '') {
   const clsObj = DB.findClass(classId);
   const lbl = document.getElementById('member-class-label');
-  if (lbl) lbl.textContent = `👥 Chọn thành viên trong nhóm (${clsObj?.name || 'Lớp hiện tại'})`;
+  if (lbl) lbl.textContent = `Chọn thành viên trong nhóm (${clsObj?.name || 'Lớp hiện tại'})`;
 
   // Chỉ lấy sinh viên thuộc đúng lớp này
   const students = DB.studentsByClass(classId);
@@ -314,7 +314,7 @@ function renderMemberChecklist(query = '') {
   container.innerHTML = filtered.map(u => {
     const isChecked = selectedMemberIds.has(u.id);
     const isLeader = u.id === leaderId;
-    const otherGroup = classGroups.find(grp => grp.id !== currentEditingGroupId && grp.members.includes(u.id));
+    const otherGroup = classGroups.find(grp =>grp.id !== currentEditingGroupId && grp.members.includes(u.id));
 
     return `
       <label style="display:flex;align-items:center;justify-content:space-between;padding:6px 8px;background:#fff;border:1px solid ${isChecked ? 'var(--gray-900)' : 'var(--border)'};border-radius:5px;cursor:pointer;font-size:12px">
@@ -324,7 +324,7 @@ function renderMemberChecklist(query = '') {
           <span class="text-muted">(${u.email})</span>
         </div>
         <div class="flex gap-1">
-          ${isLeader ? '<span class="badge badge-black">👑 Nhóm trưởng</span>' : ''}
+          ${isLeader ? '<span class="badge badge-black">Nhóm trưởng</span>' : ''}
           ${otherGroup
             ? `<span class="badge badge-gray">Đang ở ${otherGroup.name}</span>`
             : '<span class="badge badge-outline">Chưa có nhóm</span>'}
@@ -351,7 +351,7 @@ window.saveGroup = function(e) {
 
   // Tự động gỡ các thành viên được chọn khỏi nhóm cũ trong lớp (nếu trước đó đang ở nhóm khác)
   DB.groups().forEach(oldGrp => {
-    if (oldGrp.id !== id && oldGrp.members.some(m => members.includes(m))) {
+    if (oldGrp.id !== id && oldGrp.members.some(m =>members.includes(m))) {
       const remain = oldGrp.members.filter(m => !members.includes(m));
       const newOldLeader = remain.includes(oldGrp.leaderId) ? oldGrp.leaderId : (remain[0] || '');
       DB.updateGroup({ id: oldGrp.id, members: remain, leaderId: newOldLeader });
@@ -374,10 +374,10 @@ window.saveGroup = function(e) {
 
   if (id) {
     DB.updateGroup({ id, ...obj });
-    showToast(`✅ Đã cập nhật ${name} (${members.length} thành viên)!`, 'success');
+    showToast(`Đã cập nhật ${name} (${members.length} thành viên)!`, 'success');
   } else {
     DB.addGroup({ id: uid(), ...obj, createdAt: new Date().toISOString() });
-    showToast(`✅ Đã tạo ${name} với ${members.length} thành viên!`, 'success');
+    showToast(`Đã tạo ${name} với ${members.length} thành viên!`, 'success');
   }
   closeModal('m-group');
   render();
@@ -389,9 +389,9 @@ window.openMembersModal = function(gid) {
   if (!g) return;
   const cls = DB.findClass(g.classId);
   document.getElementById('mem-gid').value = gid;
-  document.getElementById('m-mem-title').textContent = `👥 Thành viên – ${g.name} (${cls?.name || ''})`;
+  document.getElementById('m-mem-title').textContent = `Thành viên – ${g.name} (${cls?.name || ''})`;
 
-  const members = g.members.map(id => DB.findUserById(id)).filter(Boolean);
+  const members = g.members.map(id =>DB.findUserById(id)).filter(Boolean);
   document.getElementById('m-mem-list').innerHTML = members.length === 0 ?
     '<div class="empty"><p>Chưa có thành viên nào</p></div>' :
     `<div style="display:flex;flex-direction:column;gap:8px">
@@ -402,13 +402,13 @@ window.openMembersModal = function(gid) {
             <div class="flex items-center gap-2">
               <div class="avatar" style="width:28px;height:28px;font-size:10px;background:${avatarBg(m.name)}">${getInitials(m.name)}</div>
               <div>
-                <div class="font-semibold text-sm">${m.name} ${isLeader ? '<span class="badge badge-black" style="margin-left:4px">👑 NT</span>' : ''}</div>
+                <div class="font-semibold text-sm">${m.name} ${isLeader ? '<span class="badge badge-black" style="margin-left:4px">NT</span>' : ''}</div>
                 <div class="text-xs text-muted">${m.email}</div>
               </div>
             </div>
             <div class="flex gap-1">
               ${!isLeader ? `
-                <button class="btn btn-secondary btn-sm" onclick="setAsLeader('${g.id}','${m.id}')" title="Đặt làm Nhóm trưởng">👑 Đặt làm NT</button>
+                <button class="btn btn-secondary btn-sm" onclick="setAsLeader('${g.id}','${m.id}')" title="Đặt làm Nhóm trưởng">Đặt làm NT</button>
                 <button class="btn btn-danger btn-sm btn-icon-sm" onclick="quickRemoveMember('${g.id}','${m.id}')" title="Xóa khỏi nhóm">✕</button>
               ` : ''}
             </div>
@@ -439,14 +439,14 @@ window.quickAddMember = function() {
   // Gỡ khỏi nhóm cũ nếu có
   DB.groups().forEach(oldGrp => {
     if (oldGrp.id !== gid && oldGrp.members.includes(uid)) {
-      const remain = oldGrp.members.filter(m => m !== uid);
+      const remain = oldGrp.members.filter(m =>m !== uid);
       DB.updateGroup({ id: oldGrp.id, members: remain });
     }
   });
 
   const updated = [...g.members, uid];
   DB.updateGroup({ id: gid, members: updated });
-  showToast('✅ Đã thêm thành viên vào nhóm!', 'success');
+  showToast('Đã thêm thành viên vào nhóm!', 'success');
   openMembersModal(gid);
   render();
 };
@@ -454,9 +454,9 @@ window.quickAddMember = function() {
 window.quickRemoveMember = function(gid, uid) {
   const g = DB.findGroup(gid);
   if (!g) return;
-  const updated = g.members.filter(id => id !== uid);
+  const updated = g.members.filter(id =>id !== uid);
   DB.updateGroup({ id: gid, members: updated });
-  showToast('✅ Đã xóa thành viên khỏi nhóm!', 'success');
+  showToast('Đã xóa thành viên khỏi nhóm!', 'success');
   openMembersModal(gid);
   render();
 };
@@ -467,7 +467,7 @@ window.setAsLeader = function(gid, uid) {
   if (g.leaderId) DB.updateUser({ id: g.leaderId, role: 'sinhvien' });
   DB.updateUser({ id: uid, role: 'nhomt' });
   DB.updateGroup({ id: gid, leaderId: uid });
-  showToast('✅ Đã đổi Nhóm trưởng!', 'success');
+  showToast('Đã đổi Nhóm trưởng!', 'success');
   openMembersModal(gid);
   render();
 };
@@ -475,7 +475,7 @@ window.setAsLeader = function(gid, uid) {
 window.delGroup = function(id) {
   if (!confirm('Xóa nhóm này? Toàn bộ báo cáo và công việc sẽ bị xóa!')) return;
   DB.deleteGroup(id);
-  showToast('✅ Đã xóa nhóm!', 'success');
+  showToast('Đã xóa nhóm!', 'success');
   render();
 };
 

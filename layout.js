@@ -8,7 +8,7 @@ function getNavConfig(userOrRole) {
   const isConfirmed = role === 'giaovien' || Boolean(DB.userClassId(user));
 
   const all = [
-    { id:'dashboard', icon:'⊞', label:'Tổng quan', href:'dashboard.html' },
+    { id:'dashboard', icon:'', label:'Tổng quan', href:'dashboard.html' },
   ];
 
   // Nếu tài khoản Google chưa được xác nhận qua file Excel hoặc Giảng viên/Nhóm trưởng
@@ -16,52 +16,52 @@ function getNavConfig(userOrRole) {
     return [
       ...all,
       { section:'HƯỚNG DẪN' },
-      { id:'guide', icon:'📖', label:'HD sử dụng & Giới thiệu', href:'guide.html' }
+      { id:'guide', icon:'', label:'HD sử dụng & Giới thiệu', href:'guide.html' }
     ];
   }
 
   const gvItems = [
     { section:'QUẢN LÝ LỚP' },
-    { id:'classes',  icon:'🏫', label:'Lớp học',        href:'classes.html' },
-    { id:'groups',   icon:'👥', label:'Nhóm dự án',     href:'groups.html' },
-    { id:'students', icon:'🎓', label:'Sinh viên',       href:'students.html' },
+    { id:'classes',  icon:'', label:'Lớp học',        href:'classes.html' },
+    { id:'groups',   icon:'', label:'Nhóm dự án',     href:'groups.html' },
+    { id:'students', icon:'', label:'Sinh viên',       href:'students.html' },
     { section:'BÁO CÁO & ĐIỂM' },
-    { id:'reports',  icon:'📋', label:'Báo cáo tuần',   href:'reports.html' },
-    { id:'demo',     icon:'🚀', label:'Sản phẩm Demo',  href:'demo.html' },
-    { id:'product',  icon:'📦', label:'Sản phẩm cuối kỳ', href:'product.html' },
-    { id:'grading',  icon:'✍️', label:'Nhập điểm',      href:'grading.html' },
-    { id:'gradebook',icon:'📊', label:'Bảng điểm',      href:'gradebook.html' },
+    { id:'reports',  icon:'', label:'Báo cáo tuần',   href:'reports.html' },
+    { id:'demo',     icon:'', label:'Sản phẩm Demo',  href:'demo.html' },
+    { id:'product',  icon:'', label:'Sản phẩm cuối kỳ', href:'product.html' },
+    { id:'grading',  icon:'', label:'Nhập điểm',      href:'grading.html' },
+    { id:'gradebook',icon:'', label:'Bảng điểm',      href:'gradebook.html' },
     { section:'HỆ THỐNG' },
-    { id:'users',    icon:'⚙️', label:'Tài khoản',      href:'users.html' },
+    { id:'users',    icon:'', label:'Tài khoản',      href:'users.html' },
     { section:'TRỢ GIÚP' },
-    { id:'guide',    icon:'📖', label:'HD sử dụng & Giới thiệu', href:'guide.html' },
+    { id:'guide',    icon:'', label:'HD sử dụng & Giới thiệu', href:'guide.html' },
   ];
   const ntItems = [
     { section:'NHÓM CỦA TÔI' },
-    { id:'mygroup',  icon:'👥', label:'Nhóm của tôi',   href:'mygroup.html' },
-    { id:'kanban',   icon:'⬜', label:'Kanban Board',    href:'kanban.html' },
-    { id:'members',  icon:'👤', label:'Thành viên',      href:'members.html' },
+    { id:'mygroup',  icon:'', label:'Nhóm của tôi',   href:'mygroup.html' },
+    { id:'kanban',   icon:'', label:'Kanban Board',    href:'kanban.html' },
+    { id:'members',  icon:'', label:'Thành viên',      href:'members.html' },
     { section:'BÁO CÁO' },
-    { id:'reports',  icon:'📋', label:'Báo cáo tuần',   href:'reports.html' },
-    { id:'demo',     icon:'🚀', label:'Sản phẩm Demo',  href:'demo.html' },
-    { id:'product',  icon:'📦', label:'Sản phẩm cuối kỳ', href:'product.html' },
+    { id:'reports',  icon:'', label:'Báo cáo tuần',   href:'reports.html' },
+    { id:'demo',     icon:'', label:'Sản phẩm Demo',  href:'demo.html' },
+    { id:'product',  icon:'', label:'Sản phẩm cuối kỳ', href:'product.html' },
     { section:'KẾT QUẢ' },
-    { id:'grades',   icon:'🏆', label:'Điểm số',        href:'grades.html' },
+    { id:'grades',   icon:'', label:'Điểm số',        href:'grades.html' },
     { section:'TRỢ GIÚP' },
-    { id:'guide',    icon:'📖', label:'HD sử dụng & Giới thiệu', href:'guide.html' },
+    { id:'guide',    icon:'', label:'HD sử dụng & Giới thiệu', href:'guide.html' },
   ];
   const svItems = [
     { section:'DỰ ÁN' },
-    { id:'mygroup',  icon:'👥', label:'Nhóm của tôi',   href:'mygroup.html' },
-    { id:'kanban',   icon:'⬜', label:'Kanban Board',    href:'kanban.html' },
+    { id:'mygroup',  icon:'', label:'Nhóm của tôi',   href:'mygroup.html' },
+    { id:'kanban',   icon:'', label:'Kanban Board',    href:'kanban.html' },
     { section:'BÁO CÁO' },
-    { id:'reports',  icon:'📋', label:'Báo cáo tuần',   href:'reports.html' },
-    { id:'demo',     icon:'🚀', label:'Sản phẩm Demo',  href:'demo.html' },
-    { id:'product',  icon:'📦', label:'Sản phẩm cuối kỳ', href:'product.html' },
+    { id:'reports',  icon:'', label:'Báo cáo tuần',   href:'reports.html' },
+    { id:'demo',     icon:'', label:'Sản phẩm Demo',  href:'demo.html' },
+    { id:'product',  icon:'', label:'Sản phẩm cuối kỳ', href:'product.html' },
     { section:'KẾT QUẢ' },
-    { id:'grades',   icon:'🏆', label:'Điểm số',        href:'grades.html' },
+    { id:'grades',   icon:'', label:'Điểm số',        href:'grades.html' },
     { section:'TRỢ GIÚP' },
-    { id:'guide',    icon:'📖', label:'HD sử dụng & Giới thiệu', href:'guide.html' },
+    { id:'guide',    icon:'', label:'HD sử dụng & Giới thiệu', href:'guide.html' },
   ];
   const byRole = { giaovien:[...all,...gvItems], nhomt:[...all,...ntItems], sinhvien:[...all,...svItems] };
   return byRole[role] || all;
@@ -83,7 +83,7 @@ function buildSidebar(user, pageId) {
   return `
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-logo">
-        <div class="logo-mark">📐</div>
+        <div class="logo-mark"></div>
         <div>
           <div class="logo-text">KTPMUD</div>
           <div class="logo-sub">Quản lý Dự án</div>
@@ -97,7 +97,7 @@ function buildSidebar(user, pageId) {
             <div class="su-name">${user.name}</div>
             <div class="su-role">${roleLabel(user.role)}</div>
           </div>
-          <button class="btn-logout" onclick="logout()" title="Đăng xuất">⏻</button>
+          <button class="btn-logout" onclick="logout()" title="Đăng xuất">Thoát</button>
         </div>
       </div>
     </aside>`;
@@ -110,11 +110,11 @@ function getNotifications(user) {
 
   if (isGV) {
     // 1. Sinh viên / tài khoản chờ duyệt
-    const unassigned = DB.users().filter(u => u.role !== 'giaovien' && !DB.userClassId(u));
-    if (unassigned.length > 0) {
+    const unassigned = DB.users().filter(u =>u.role !== 'giaovien' && !DB.userClassId(u));
+    if (unassigned.length >0) {
       notifs.push({
         id: 'unassigned-users',
-        icon: '⏳',
+        icon: '',
         title: 'Tài khoản chờ phê duyệt',
         desc: `Có ${unassigned.length} tài khoản mới xin vào lớp đang chờ duyệt`,
         link: 'users.html',
@@ -123,11 +123,11 @@ function getNotifications(user) {
     }
 
     // 2. Báo cáo tuần chờ chấm
-    const pendingReports = DB.reports().filter(r => r.status === 'submitted');
-    if (pendingReports.length > 0) {
+    const pendingReports = DB.reports().filter(r =>r.status === 'submitted');
+    if (pendingReports.length >0) {
       notifs.push({
         id: 'pending-reports',
-        icon: '📋',
+        icon: '',
         title: 'Báo cáo tuần chờ chấm điểm',
         desc: `Có ${pendingReports.length} báo cáo tuần từ các nhóm sinh viên đang chờ chấm`,
         link: 'reports.html',
@@ -137,10 +137,10 @@ function getNotifications(user) {
 
     // 3. Sản phẩm cuối kỳ chờ nghiệm thu
     const products = DB.products().filter(p => !p.grade);
-    if (products.length > 0) {
+    if (products.length >0) {
       notifs.push({
         id: 'pending-products',
-        icon: '📦',
+        icon: '',
         title: 'Sản phẩm cuối kỳ chờ chấm',
         desc: `Có ${products.length} nhóm đã nộp sản phẩm cuối kỳ`,
         link: 'grading.html',
@@ -149,11 +149,11 @@ function getNotifications(user) {
     }
 
     // 4. Sản phẩm Demo nhóm vừa cập nhật / báo đã sửa xong
-    const updatedDemos = (typeof DB.demos === 'function' ? DB.demos() : []).filter(d => d.status === 'updated' || d.status === 'pending');
-    if (updatedDemos.length > 0) {
+    const updatedDemos = (typeof DB.demos === 'function' ? DB.demos() : []).filter(d =>d.status === 'updated' || d.status === 'pending');
+    if (updatedDemos.length >0) {
       notifs.push({
         id: 'demo-updates',
-        icon: '🚀',
+        icon: '',
         title: 'Sản phẩm Demo cần xem',
         desc: `Có ${updatedDemos.length} nhóm đã gắn link hoặc báo vừa sửa xong Demo`,
         link: 'demo.html',
@@ -169,7 +169,7 @@ function getNotifications(user) {
     if (cls) {
       notifs.push({
         id: 'cls-info',
-        icon: '🏫',
+        icon: '',
         title: 'Lớp học hiện tại',
         desc: `Bạn đang ở lớp ${cls.name} (${cls.semester})`,
         link: 'dashboard.html',
@@ -178,12 +178,12 @@ function getNotifications(user) {
     }
 
     if (myGrp) {
-      const graded = DB.reportsByGroup(myGrp.id).filter(r => r.status === 'graded');
-      if (graded.length > 0) {
+      const graded = DB.reportsByGroup(myGrp.id).filter(r =>r.status === 'graded');
+      if (graded.length >0) {
         const last = graded[graded.length - 1];
         notifs.push({
           id: `grade-w${last.week}`,
-          icon: '⭐',
+          icon: '',
           title: `Đã có điểm báo cáo tuần ${last.week}`,
           desc: `Giảng viên đã chấm: ${last.grade}/10${last.feedback ? ` - "${last.feedback}"` : ''}`,
           link: 'reports.html',
@@ -195,7 +195,7 @@ function getNotifications(user) {
       if (myDemo && myDemo.status === 'need_fix') {
         notifs.push({
           id: 'demo-need-fix',
-          icon: '🛠️',
+          icon: '',
           title: 'Giảng viên yêu cầu chỉnh sửa Demo',
           desc: 'Thầy đã để lại nhận xét mới ở mục Sản phẩm Demo. Vui lòng kiểm tra và báo lại sau khi sửa!',
           link: 'demo.html',
@@ -204,7 +204,7 @@ function getNotifications(user) {
       } else if (myDemo && myDemo.status === 'approved') {
         notifs.push({
           id: 'demo-approved',
-          icon: '✅',
+          icon: '',
           title: 'Sản phẩm Demo đã đạt yêu cầu',
           desc: 'Giảng viên đã kiểm tra và duyệt phiên bản Demo của nhóm bạn!',
           link: 'demo.html',
@@ -217,7 +217,7 @@ function getNotifications(user) {
       if (!rep || rep.status === 'draft') {
         notifs.push({
           id: `remind-w${w}`,
-          icon: '⏰',
+          icon: '',
           title: `Nhắc nộp báo cáo tuần ${w}`,
           desc: `Tuần ${w} chưa nộp báo cáo. Hãy hoàn thành báo cáo đính kèm file!`,
           link: 'reports.html',
@@ -228,7 +228,7 @@ function getNotifications(user) {
       const rCls = DB.findClass(user.requestedClassId);
       notifs.push({
         id: 'pending-cls',
-        icon: '⏳',
+        icon: '',
         title: 'Đang chờ duyệt vào lớp',
         desc: `Yêu cầu xin vào lớp ${rCls ? rCls.name : ''} đang chờ Giảng viên phê duyệt`,
         link: 'dashboard.html',
@@ -243,21 +243,21 @@ function buildTopbar(user, title) {
   // Class selector for lecturer
   let classEl = '';
   if (user.role === 'giaovien') {
-    const classes = DB.classes().filter(c => c.lecturerId === user.id);
+    const classes = DB.classes().filter(c =>c.lecturerId === user.id);
     const rawCur = localStorage.getItem(K.CUR_CLASS);
-    const curId = (rawCur === 'all' || classes.some(c => c.id === rawCur)) ? rawCur : (classes[0]?.id || 'all');
+    const curId = (rawCur === 'all' || classes.some(c =>c.id === rawCur)) ? rawCur : (classes[0]?.id || 'all');
     if (!rawCur && classes[0]) DB.setCurClass(classes[0].id);
     classEl = `<div class="topbar-class">
-      🏫
+      
       <select id="class-switcher" onchange="switchClass(this.value)">
         ${classes.map(c => `<option value="${c.id}" ${c.id===curId?'selected':''}>${c.name}</option>`).join('')}
-        <option value="all" ${curId==='all'?'selected':''}>🌐 Tất cả các lớp (${classes.length})</option>
+        <option value="all" ${curId==='all'?'selected':''}>Tất cả các lớp (${classes.length})</option>
       </select>
     </div>`;
   } else {
     const uCid = DB.userClassId(user);
     const cls = uCid ? DB.findClass(uCid) : null;
-    if (cls) classEl = `<div class="topbar-class">🏫 <span>${cls.name}</span></div>`;
+    if (cls) classEl = `<div class="topbar-class"><span>${cls.name}</span></div>`;
   }
 
   const notifs = getNotifications(user);
@@ -272,18 +272,18 @@ function buildTopbar(user, title) {
         </a>
         <div style="position:relative">
           <button class="topbar-icon-btn" onclick="toggleNotifications(event)" title="Thông báo" style="position:relative">
-            🔔
-            ${notifs.length > 0 ? `<span style="position:absolute;top:5px;right:5px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:1.5px solid #fff"></span>` : ''}
+            
+            ${notifs.length >0 ? `<span style="position:absolute;top:5px;right:5px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:1.5px solid #fff"></span>` : ''}
           </button>
           <div id="notif-dropdown" style="display:none;position:absolute;right:0;top:44px;width:320px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:0 12px 30px rgba(0,0,0,0.15);z-index:9999;overflow:hidden">
             <div style="padding:12px 16px;background:var(--gray-50);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:13px;color:var(--gray-900)">🔔 Thông báo (${notifs.length})</strong>
-              <span class="badge ${notifs.length > 0 ? 'badge-black' : 'badge-gray'}" style="font-size:10px">${notifs.length > 0 ? 'Mới' : 'Trống'}</span>
+              <strong style="font-size:13px;color:var(--gray-900)">Thông báo Thông báo (${notifs.length})</strong>
+              <span class="badge ${notifs.length >0 ? 'badge-black' : 'badge-gray'}" style="font-size:10px">${notifs.length >0 ? 'Mới' : 'Trống'}</span>
             </div>
             <div style="max-height:360px;overflow-y:auto">
               ${notifs.length === 0 ? `
                 <div style="padding:28px 16px;text-align:center;color:var(--text-muted);font-size:13px">
-                  🎉 Không có thông báo mới nào
+                  Không có thông báo mới nào
                 </div>
               ` : notifs.map(n => `
                 <div onclick="navigate('${n.link}')" style="padding:11px 16px;display:flex;gap:12px;cursor:pointer;border-bottom:1px solid var(--border);transition:background .15s" onmouseover="this.style.background='var(--gray-50)'" onmouseout="this.style.background='transparent'">
@@ -368,7 +368,7 @@ function exportExcel(data, headers, filename, sheetName='Sheet1') {
     showToast('Đang tải thư viện Excel...', 'info');
     const s = document.createElement('script');
     s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
-    s.onload = () => doExport(data, headers, filename, sheetName);
+    s.onload = () =>doExport(data, headers, filename, sheetName);
     document.head.appendChild(s);
     return;
   }
@@ -392,10 +392,10 @@ function doExport(data, headers, filename, sheetName) {
   }
 
   // Auto column width
-  ws['!cols'] = headers.map(h => ({ wch: Math.max(h.length + 4, 14) }));
+  ws['!cols'] = headers.map(h =>({ wch: Math.max(h.length + 4, 14) }));
 
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, sheetName);
   XLSX.writeFile(wb, filename);
-  showToast(`✅ Đã xuất file ${filename}`, 'success');
+  showToast(`Đã xuất file ${filename}`, 'success');
 }

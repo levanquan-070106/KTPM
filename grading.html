@@ -13,7 +13,7 @@
 <div class="modal-overlay" id="m-grade">
   <div class="modal modal-md">
     <div class="modal-header">
-      <div class="modal-title" id="m-grade-title">🏆 Nhập điểm nhóm</div>
+      <div class="modal-title" id="m-grade-title">Nhập điểm nhóm</div>
       <button class="modal-close" onclick="closeModal('m-grade')">✕</button>
     </div>
     <div id="m-grade-info" style="margin-bottom:16px"></div>
@@ -46,7 +46,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeModal('m-grade')">Hủy</button>
-        <button type="submit" class="btn btn-primary">💾 Lưu điểm</button>
+        <button type="submit" class="btn btn-primary">Lưu điểm</button>
       </div>
     </form>
   </div>
@@ -70,10 +70,10 @@ function render() {
 
   el.innerHTML = `
     <div class="page-header-row">
-      <div><h1>✍️ Nhập điểm tổng kết</h1><p class="page-desc">Nhập điểm quá trình, giữa kỳ, cuối kỳ cho từng nhóm</p></div>
+      <div><h1>Nhập điểm tổng kết</h1><p class="page-desc">Nhập điểm quá trình, giữa kỳ, cuối kỳ cho từng nhóm</p></div>
       <div class="flex gap-2">
-        <button class="btn btn-secondary" onclick="exportExcelGrades()">📥 Xuất Excel (.xlsx)</button>
-        <button class="btn btn-primary" onclick="exportExcelFull()">📊 Xuất đầy đủ</button>
+        <button class="btn btn-secondary" onclick="exportExcelGrades()">Xuất Excel (.xlsx)</button>
+        <button class="btn btn-primary" onclick="exportExcelFull()">Xuất đầy đủ</button>
       </div>
     </div>
 
@@ -115,7 +115,7 @@ function render() {
               <td>${grade?.finalScore!=null?`<span style="font-weight:700">${grade.finalScore}</span>`:'<span class="text-muted">—</span>'}</td>
               <td>${grade?.totalScore!=null?`<span class="font-black ${scoreClass(grade.totalScore)}" style="font-size:16px">${grade.totalScore}</span>`:'<span class="badge badge-gray">Chưa có</span>'}</td>
               <td>${grade?.totalScore!=null?`<span class="font-black ${scoreClass(grade.totalScore)}">${gradeLetterFromScore(grade.totalScore)}</span>`:'—'}</td>
-              <td><button class="btn btn-primary btn-sm" onclick="openGradeModal('${g.id}')">${grade?.totalScore!=null?'✏️':'📝'} Điểm</button></td>
+              <td><button class="btn btn-primary btn-sm" onclick="openGradeModal('${g.id}')">${grade?.totalScore!=null?'':''} Điểm</button></td>
             </tr>`;
           }).join('')}
         </tbody>
@@ -128,7 +128,7 @@ window.calcTotal = function() {
   const m = parseFloat(document.getElementById('g-mid').value)||0;
   const f = parseFloat(document.getElementById('g-final').value)||0;
   const t = (p*0.3 + m*0.2 + f*0.5).toFixed(2);
-  document.getElementById('g-total').value = t > 0 ? t : '';
+  document.getElementById('g-total').value = t >0 ? t : '';
 };
 
 window.openGradeModal = function(gid) {
@@ -137,7 +137,7 @@ window.openGradeModal = function(gid) {
   const reps = DB.reportsByGroup(gid).filter(r=>r.status==='graded');
   const avg = reps.length>0?(reps.reduce((s,r)=>s+r.grade,0)/reps.length).toFixed(1):null;
 
-  document.getElementById('m-grade-title').textContent = `🏆 Nhập điểm – ${g.name}`;
+  document.getElementById('m-grade-title').textContent = `Nhập điểm – ${g.name}`;
   document.getElementById('gid').value = gid;
   document.getElementById('g-proc').value = grade?.processScore ?? (avg||'');
   document.getElementById('g-mid').value  = grade?.midtermScore ?? '';
@@ -150,10 +150,10 @@ window.openGradeModal = function(gid) {
     <div class="card card-sm" style="background:var(--gray-50)">
       <div class="font-bold mb-1">${g.name} – ${g.project}</div>
       <div class="flex gap-3 text-xs text-muted flex-wrap">
-        <span>👑 ${leader?.name||'—'}</span>
-        <span>👥 ${g.members.length} thành viên</span>
-        <span>📋 ${reps.length} báo cáo đã chấm</span>
-        ${avg?`<span>⭐ TB BC: <strong>${avg}/10</strong></span>`:''}
+        <span>${leader?.name||'—'}</span>
+        <span>${g.members.length} thành viên</span>
+        <span>${reps.length} báo cáo đã chấm</span>
+        ${avg?`<span>TB BC: <strong>${avg}/10</strong></span>`:''}
       </div>
     </div>`;
   openModal('m-grade');
@@ -169,7 +169,7 @@ window.saveGradeGroup = function(e) {
   if (isNaN(p)||p<0||p>10) { showToast('Điểm quá trình phải từ 0–10!','error'); return; }
   const total = m!=null&&f!=null ? parseFloat((p*0.3+m*0.2+f*0.5).toFixed(2)) : null;
   DB.setGrade({ groupId:gid, processScore:p, midtermScore:m, finalScore:f, totalScore:total, note, gradedBy:user.id, gradedAt:new Date().toISOString() });
-  showToast('✅ Đã lưu điểm!','success');
+  showToast('Đã lưu điểm!','success');
   closeModal('m-grade');
   render();
 };
@@ -240,7 +240,7 @@ window.exportExcelGrades = function() {
   const clsName = cls?.name?.replace(/[\\/:*?"<>|]/g,'_')||'TatCaLop';
   const date = new Date().toISOString().split('T')[0];
   XLSX.writeFile(wb, `BangDiem_${clsName}_${date}.xlsx`);
-  showToast('✅ Đã xuất file Excel!', 'success');
+  showToast('Đã xuất file Excel!', 'success');
 };
 
 window.exportExcelFull = function() {
@@ -270,7 +270,7 @@ window.exportExcelFull = function() {
 
   const date = new Date().toISOString().split('T')[0];
   XLSX.writeFile(wb, `BaoCaoTuan_DayDu_${date}.xlsx`);
-  showToast('✅ Đã xuất file Excel đầy đủ!','success');
+  showToast('Đã xuất file Excel đầy đủ!','success');
 };
 
 render();
