@@ -33,11 +33,13 @@
 | ✅ Đã làm | Cơ chế duyệt tài khoản Google và phân vào lớp học / nhóm dự án tương ứng |
 | ✅ Đã làm | Quản lý danh mục lớp học, nhóm đồ án, đề tài và phân công thành viên |
 | ✅ Đã làm | Bảng Kanban quản lý công việc theo 4 trạng thái kèm đo lường tỷ lệ đóng góp |
-| ✅ Đã làm | Nộp báo cáo tuần 1–16 kèm đính kèm tệp minh chứng (.docx, .pdf, .pptx) |
+| ✅ Đã làm | Nộp báo cáo tuần 1–16 kèm đính kèm & xem trực tiếp tài liệu (.docx, .pdf, .xlsx) trên web |
+| ✅ Đã làm | Mục Sản phẩm Demo với trao đổi 2 chiều giữa Giảng viên và Nhóm trưởng |
+| ✅ Đã làm | Import danh sách Excel linh hoạt (kể cả chưa có email), tự đối chiếu danh sách chờ & theo dõi trạng thái đăng nhập |
+| ✅ Đã làm | Bộ kiểm thử tự động `tests/run_tests.js` (10/10 PASS) & Báo cáo kiểm thử `report/TEST_REPORT.md` |
 | ✅ Đã làm | Chấm điểm thành phần (ĐQT, ĐGK, ĐCK) và xuất file Excel (.xlsx) qua SheetJS |
 | ✅ Đã làm | Triển khai phiên bản trực tuyến hoạt động liên tục trên nền tảng Render |
-| 🚧 Đang làm | Bộ lọc thống kê nâng cao và cảnh báo tự động công việc sắp đến hạn qua email |
-| 🚧 Đang làm | Bổ sung bộ kiểm thử tự động (Unit Test / Integration Test) cho các API trọng yếu |
+| 🚧 Đang làm | Rà soát bảo mật (XSS, SQLi, phân quyền) và báo cáo đánh giá sử dụng AI |
 | ⬜ Chưa làm | Tích hợp xác thực Single Sign-On (SSO) trực tiếp qua cổng thông tin trường |
 | 🚫 Ngoài phạm vi | Hệ thống gọi video hoặc chat trực tuyến thời gian thực giữa các thành viên |
 
@@ -73,8 +75,8 @@ npm install
 npm start
 # Ứng dụng chạy tại địa chỉ: http://localhost:3000
 
-# 3. Chạy kiểm tra hệ thống
-node -e "require('./db'); console.log('Database connected successfully');"
+# 3. Chạy bộ kiểm thử tự động (10 test cases)
+node tests/run_tests.js
 ```
 
 **Dữ liệu/tài khoản mẫu (synthetic):**
@@ -93,8 +95,8 @@ node -e "require('./db'); console.log('Database connected successfully');"
 | Tuần | Mục tiêu | Đầu việc chính | Phụ trách (MSSV) | Tiêu chí hoàn thành | Trạng thái |
 |:---:|---|---|---|---|:---:|
 | 11 (từ 18/11) | Chốt MVP & CI | Chuẩn hóa tài liệu README đủ 6 mục, cấu hình submission.json và CI nộp bài | 202414324, 202414288 | PR #1 hợp lệ, CI validate báo [PASSED] | ✅ |
-| 12 | Kiểm thử & tích hợp | Xây dựng bộ kiểm thử API cho nộp báo cáo và Kanban; chuẩn bị Test Report v1 | 202414324 | Hoàn thành Test Report v1 trong thư mục report/ | 🚧 |
-| 13 | Bảo mật, hiệu năng & AI | Rà soát bảo mật (XSS, SQL Injection, Auth), phân tích tính năng với AI | 202414288 | Hoàn thiện báo cáo bảo mật và đánh giá AI trong report/ | ⬜ |
+| 12 | Kiểm thử & tích hợp | Xây dựng bộ kiểm thử tự động `tests/run_tests.js` (10/10 PASS) và hoàn thành Test Report v1 | 202414324 | Hoàn thành `report/TEST_REPORT.md` | ✅ |
+| 13 | Bảo mật, hiệu năng & AI | Rà soát bảo mật (XSS, SQL Injection, Auth), phân tích tính năng với AI | 202414288 | Hoàn thiện báo cáo bảo mật và đánh giá AI trong report/ | 🚧 |
 | 14 | Review chéo & code freeze | Đóng băng mã nguồn (code freeze), hoàn thiện video demo 3–5 phút, review chéo nhóm bạn | 202414324, 202414288 | Link video demo hoạt động, hoàn thành review chéo 1 nhóm | ⬜ |
 | 15 | Nghiệm thu & bảo vệ | Tổng hợp slide báo cáo, chuẩn bị bài thuyết trình và hoàn tất nghiệm thu sản phẩm | 202414324, 202414288 | Bộ slide hoàn chỉnh, bảo vệ đồ án thành công | ⬜ |
 
