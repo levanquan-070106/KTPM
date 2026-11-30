@@ -27,6 +27,7 @@ function getNavConfig(userOrRole) {
     { id:'students', icon:'🎓', label:'Sinh viên',       href:'students.html' },
     { section:'BÁO CÁO & ĐIỂM' },
     { id:'reports',  icon:'📋', label:'Báo cáo tuần',   href:'reports.html' },
+    { id:'demo',     icon:'🚀', label:'Sản phẩm Demo',  href:'demo.html' },
     { id:'product',  icon:'📦', label:'Sản phẩm cuối kỳ', href:'product.html' },
     { id:'grading',  icon:'✍️', label:'Nhập điểm',      href:'grading.html' },
     { id:'gradebook',icon:'📊', label:'Bảng điểm',      href:'gradebook.html' },
@@ -42,6 +43,7 @@ function getNavConfig(userOrRole) {
     { id:'members',  icon:'👤', label:'Thành viên',      href:'members.html' },
     { section:'BÁO CÁO' },
     { id:'reports',  icon:'📋', label:'Báo cáo tuần',   href:'reports.html' },
+    { id:'demo',     icon:'🚀', label:'Sản phẩm Demo',  href:'demo.html' },
     { id:'product',  icon:'📦', label:'Sản phẩm cuối kỳ', href:'product.html' },
     { section:'KẾT QUẢ' },
     { id:'grades',   icon:'🏆', label:'Điểm số',        href:'grades.html' },
@@ -54,6 +56,7 @@ function getNavConfig(userOrRole) {
     { id:'kanban',   icon:'⬜', label:'Kanban Board',    href:'kanban.html' },
     { section:'BÁO CÁO' },
     { id:'reports',  icon:'📋', label:'Báo cáo tuần',   href:'reports.html' },
+    { id:'demo',     icon:'🚀', label:'Sản phẩm Demo',  href:'demo.html' },
     { id:'product',  icon:'📦', label:'Sản phẩm cuối kỳ', href:'product.html' },
     { section:'KẾT QUẢ' },
     { id:'grades',   icon:'🏆', label:'Điểm số',        href:'grades.html' },
@@ -144,6 +147,19 @@ function getNotifications(user) {
         time: 'Cuối kỳ'
       });
     }
+
+    // 4. Sản phẩm Demo nhóm vừa cập nhật / báo đã sửa xong
+    const updatedDemos = (typeof DB.demos === 'function' ? DB.demos() : []).filter(d => d.status === 'updated' || d.status === 'pending');
+    if (updatedDemos.length > 0) {
+      notifs.push({
+        id: 'demo-updates',
+        icon: '🚀',
+        title: 'Sản phẩm Demo cần xem',
+        desc: `Có ${updatedDemos.length} nhóm đã gắn link hoặc báo vừa sửa xong Demo`,
+        link: 'demo.html',
+        time: 'Demo mới'
+      });
+    }
   } else {
     // Sinh viên & Nhóm trưởng
     const myGrp = DB.groupOfUser(user.id);
@@ -172,6 +188,27 @@ function getNotifications(user) {
           desc: `Giảng viên đã chấm: ${last.grade}/10${last.feedback ? ` - "${last.feedback}"` : ''}`,
           link: 'reports.html',
           time: 'Điểm mới'
+        });
+      }
+
+      const myDemo = typeof DB.demoByGroup === 'function' ? DB.demoByGroup(myGrp.id) : null;
+      if (myDemo && myDemo.status === 'need_fix') {
+        notifs.push({
+          id: 'demo-need-fix',
+          icon: '🛠️',
+          title: 'Giảng viên yêu cầu chỉnh sửa Demo',
+          desc: 'Thầy đã để lại nhận xét mới ở mục Sản phẩm Demo. Vui lòng kiểm tra và báo lại sau khi sửa!',
+          link: 'demo.html',
+          time: 'Cần sửa'
+        });
+      } else if (myDemo && myDemo.status === 'approved') {
+        notifs.push({
+          id: 'demo-approved',
+          icon: '✅',
+          title: 'Sản phẩm Demo đã đạt yêu cầu',
+          desc: 'Giảng viên đã kiểm tra và duyệt phiên bản Demo của nhóm bạn!',
+          link: 'demo.html',
+          time: 'Đã duyệt'
         });
       }
 

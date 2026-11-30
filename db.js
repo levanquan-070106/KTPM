@@ -114,6 +114,28 @@ function initSchema() {
       graded_at TEXT
     );
 
+    CREATE TABLE IF NOT EXISTS demos (
+      id TEXT PRIMARY KEY,
+      group_id TEXT UNIQUE NOT NULL,
+      demo_url TEXT,
+      repo_url TEXT,
+      title TEXT,
+      status TEXT DEFAULT 'pending',
+      updated_at TEXT,
+      updated_by TEXT
+    );
+
+    CREATE TABLE IF NOT EXISTS demo_comments (
+      id TEXT PRIMARY KEY,
+      group_id TEXT NOT NULL,
+      author_id TEXT NOT NULL,
+      author_name TEXT NOT NULL,
+      author_role TEXT NOT NULL,
+      content TEXT NOT NULL,
+      action_type TEXT DEFAULT 'comment',
+      created_at TEXT NOT NULL
+    );
+
     CREATE TABLE IF NOT EXISTS meta (
       key TEXT PRIMARY KEY,
       value TEXT

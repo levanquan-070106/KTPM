@@ -8,9 +8,11 @@ const K = {
   GROUPS:    'ktpmud_groups',      // Nhóm (thuộc 1 lớp)
   REPORTS:   'ktpmud_reports',     // Báo cáo tuần (file đính kèm)
   TASKS:     'ktpmud_tasks',       // Công việc (Kanban)
-  PRODUCTS:  'ktpmud_products',    // Sản phẩm cuối kỳ
-  GRADES:    'ktpmud_grades',      // Điểm
-  SESSION:   'ktpmud_session',     // Người dùng hiện tại
+  PRODUCTS:     'ktpmud_products',    // Sản phẩm cuối kỳ
+  GRADES:       'ktpmud_grades',      // Điểm
+  DEMOS:        'ktpmud_demos',       // Sản phẩm Demo & Trạng thái
+  DEMO_COMMENTS:'ktpmud_demo_comments', // Trao đổi 2 chiều về Demo
+  SESSION:      'ktpmud_session',     // Người dùng hiện tại
   CUR_CLASS: 'ktpmud_cur_class',   // Lớp đang xem
   UPDATED_AT:'ktpmud_updated_at',  // Dấu thời gian đồng bộ dữ liệu
 };
@@ -269,6 +271,43 @@ const DB = {
     else { arr.push(upd); }
     _set(K.GRADES, arr);
     _api('/api/grades', 'POST', upd);
+  },
+
+  // ─ Sản phẩm Demo & Trao đổi 2 chiều ─
+  demos() { return _get(K.DEMOS); },
+  demoByGroup(gid) { return this.demos().find(d => d.groupId === gid) || null; },
+  saveDemo(d) {
+    const arr = this.demos();
+    const i = arr.findIndex(x => x.groupId === d.groupId);
+    const now = d.updatedAt || new Date().toISOString();
+    const rec = { id: d.id || ('demo_' + Date.now()), ...d, updatedAt: now };
+    if (i >= 0) { arr[i] = { ...arr[i], ...rec }; }
+    else { arr.push(rec); }
+    _set(K.DEMOS, arr);
+    _api('/api/demos', 'POST', rec);
+  },
+  demoComments(gid) {
+    const all = _get(K.DEMO_COMMENTS);
+    return gid ? all.filter(c => c.groupId === gid) : all;
+  },
+  addDemoComment(c) {
+    const arr = _get(K.DEMO_COMMENTS);
+    const now = c.createdAt || new Date().toISOString();
+    const rec = { id: c.id || ('dc_' + Date.now() + Math.random().toString(36).slice(2, 5)), ...c, createdAt: now };
+    arr.push(rec);
+    _set(K.DEMO_COMMENTS, arr);
+    if (c.newStatus) {
+      const demos = this.demos();
+      const idx = demos.findIndex(d => d.groupId === c.groupId);
+      if (idx >= 0) {
+        demos[idx].status = c.newStatus;
+        demos[idx].updatedAt = now;
+      } else {
+        demos.push({ id: 'demo_' + Date.now(), groupId: c.groupId, demoUrl: '', repoUrl: '', title: '', status: c.newStatus, updatedAt: now, updatedBy: c.authorId });
+      }
+      _set(K.DEMOS, demos);
+    }
+    _api('/api/demos/comments', 'POST', rec);
   },
 
   // ─ Session (sessionStorage để mỗi tab là một tài khoản riêng biệt) ─
@@ -978,7 +1017,9 @@ async function syncFromSQLite(silent = false) {
             tasks: DB.tasks(),
             reports: DB.reports(),
             products: DB.products(),
-            grades: DB.grades()
+            grades: DB.grades(),
+            demos: DB.demos(),
+            demoComments: DB.demoComments()
           }
         });
       } else {
@@ -994,6 +1035,8 @@ async function syncFromSQLite(silent = false) {
         _set(K.REPORTS, res.data.reports);
         _set(K.PRODUCTS, res.data.products);
         _set(K.GRADES, res.data.grades);
+        if (Array.isArray(res.data.demos)) _set(K.DEMOS, res.data.demos);
+        if (Array.isArray(res.data.demoComments)) _set(K.DEMO_COMMENTS, res.data.demoComments);
         if (serverTs > 0) {
           localStorage.setItem(K.UPDATED_AT, String(serverTs));
         }

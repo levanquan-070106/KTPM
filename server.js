@@ -84,11 +84,13 @@ app.get('/api/bootstrap', (req, res) => {
       .map(r => ({ ...r, files: JSON.parse(r.files || '[]') }));
     const products = db.prepare('SELECT id, group_id as groupId, name, description, github, demo, video, self_score as selfScore, files, submitted_at as submittedAt, submitted_by as submittedBy, grade, feedback, graded_at as gradedAt FROM products').all();
     const grades = db.prepare('SELECT group_id as groupId, process_score as processScore, midterm_score as midtermScore, final_score as finalScore, total_score as totalScore, note, graded_by as gradedBy, graded_at as gradedAt FROM grades').all();
+    const demos = db.prepare('SELECT id, group_id as groupId, demo_url as demoUrl, repo_url as repoUrl, title, status, updated_at as updatedAt, updated_by as updatedBy FROM demos').all();
+    const demoComments = db.prepare('SELECT id, group_id as groupId, author_id as authorId, author_name as authorName, author_role as authorRole, content, action_type as actionType, created_at as createdAt FROM demo_comments ORDER BY created_at ASC').all();
 
     res.json({
       success: true,
       updatedAt: db.getUpdatedAt(),
-      data: { users, classes, groups, tasks, reports, products, grades }
+      data: { users, classes, groups, tasks, reports, products, grades, demos, demoComments }
     });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });
@@ -177,6 +179,18 @@ app.post('/api/restore', (req, res) => {
         db.prepare('DELETE FROM grades').run();
         const insGr = db.prepare('INSERT INTO grades (group_id, process_score, midterm_score, final_score, total_score, note, graded_by, graded_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
         data.grades.forEach(gr => insGr.run(gr.groupId, gr.processScore ?? null, gr.midtermScore ?? null, gr.finalScore ?? null, gr.totalScore ?? null, gr.note || '', gr.gradedBy || '', gr.gradedAt ?? null));
+      }
+
+      if (Array.isArray(data.demos)) {
+        db.prepare('DELETE FROM demos').run();
+        const insD = db.prepare('INSERT INTO demos (id, group_id, demo_url, repo_url, title, status, updated_at, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+        data.demos.forEach(d => insD.run(d.id, d.groupId, d.demoUrl || '', d.repoUrl || '', d.title || '', d.status || 'pending', d.updatedAt || new Date().toISOString(), d.updatedBy || ''));
+      }
+
+      if (Array.isArray(data.demoComments)) {
+        db.prepare('DELETE FROM demo_comments').run();
+        const insDc = db.prepare('INSERT INTO demo_comments (id, group_id, author_id, author_name, author_role, content, action_type, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
+        data.demoComments.forEach(c => insDc.run(c.id, c.groupId, c.authorId, c.authorName || '', c.authorRole || 'sinhvien', c.content || '', c.actionType || 'comment', c.createdAt || new Date().toISOString()));
       }
 
       db.setUpdatedAt(clientTs);
@@ -598,6 +612,51 @@ app.post('/api/grades', (req, res) => {
     } else {
       db.prepare('INSERT INTO grades (group_id, process_score, midterm_score, final_score, total_score, note, graded_by, graded_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
         .run(groupId, processScore ?? null, midtermScore ?? null, finalScore ?? null, totalScore ?? null, note ?? '', gradedBy ?? '', gradedAt || new Date().toISOString());
+    }
+    const ts = db.setUpdatedAt();
+    res.json({ success: true, updatedAt: ts });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// 9b. Sản phẩm Demo & Trao đổi 2 chiều (Thầy <-> Nhóm)
+app.post('/api/demos', (req, res) => {
+  try {
+    const { id, groupId, demoUrl, repoUrl, title, status, updatedAt, updatedBy } = req.body;
+    if (!groupId) return res.status(400).json({ success: false, message: 'Thiếu groupId' });
+    const now = updatedAt || new Date().toISOString();
+    const exists = db.prepare('SELECT id FROM demos WHERE group_id = ?').get(groupId);
+    if (exists) {
+      db.prepare('UPDATE demos SET demo_url = ?, repo_url = ?, title = ?, status = ?, updated_at = ?, updated_by = ? WHERE group_id = ?')
+        .run(demoUrl || '', repoUrl || '', title || '', status || 'pending', now, updatedBy || '', groupId);
+    } else {
+      db.prepare('INSERT INTO demos (id, group_id, demo_url, repo_url, title, status, updated_at, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+        .run(id || ('demo_' + Date.now()), groupId, demoUrl || '', repoUrl || '', title || '', status || 'pending', now, updatedBy || '');
+    }
+    const ts = db.setUpdatedAt();
+    res.json({ success: true, updatedAt: ts });
+  } catch (err) {
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+app.post('/api/demos/comments', (req, res) => {
+  try {
+    const { id, groupId, authorId, authorName, authorRole, content, actionType, newStatus, createdAt } = req.body;
+    if (!groupId || !content) return res.status(400).json({ success: false, message: 'Thiếu thông tin bình luận' });
+    const now = createdAt || new Date().toISOString();
+    db.prepare('INSERT INTO demo_comments (id, group_id, author_id, author_name, author_role, content, action_type, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+      .run(id || ('dc_' + Date.now()), groupId, authorId || '', authorName || '', authorRole || 'sinhvien', content, actionType || 'comment', now);
+
+    if (newStatus) {
+      const exists = db.prepare('SELECT id FROM demos WHERE group_id = ?').get(groupId);
+      if (exists) {
+        db.prepare('UPDATE demos SET status = ?, updated_at = ? WHERE group_id = ?').run(newStatus, now, groupId);
+      } else {
+        db.prepare('INSERT INTO demos (id, group_id, demo_url, repo_url, title, status, updated_at, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+          .run('demo_' + Date.now(), groupId, '', '', '', newStatus, now, authorId || '');
+      }
     }
     const ts = db.setUpdatedAt();
     res.json({ success: true, updatedAt: ts });
