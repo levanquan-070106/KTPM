@@ -272,12 +272,12 @@ function buildTopbar(user, title) {
         </a>
         <div style="position:relative">
           <button class="topbar-icon-btn" onclick="toggleNotifications(event)" title="Thông báo" style="position:relative">
-            
+            Thông báo
             ${notifs.length >0 ? `<span style="position:absolute;top:5px;right:5px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:1.5px solid #fff"></span>` : ''}
           </button>
           <div id="notif-dropdown" style="display:none;position:absolute;right:0;top:44px;width:320px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:0 12px 30px rgba(0,0,0,0.15);z-index:9999;overflow:hidden">
             <div style="padding:12px 16px;background:var(--gray-50);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
-              <strong style="font-size:13px;color:var(--gray-900)">Thông báo Thông báo (${notifs.length})</strong>
+              <strong style="font-size:13px;color:var(--gray-900)">Thông báo (${notifs.length})</strong>
               <span class="badge ${notifs.length >0 ? 'badge-black' : 'badge-gray'}" style="font-size:10px">${notifs.length >0 ? 'Mới' : 'Trống'}</span>
             </div>
             <div style="max-height:360px;overflow-y:auto">
